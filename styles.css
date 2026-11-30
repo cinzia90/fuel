@@ -67,6 +67,10 @@ h1.page { font-size: 25px; margin: 4px 0 2px; font-style: italic; text-transform
 .macro li { padding: 3px 0 3px 18px; position: relative; }
 .macro li::before { content: "•"; color: var(--primary); position: absolute; left: 4px; }
 .eaa { color: var(--mute); font-size: 13px; font-style: italic; }
+.today-wk { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.today-wk .tw-lbl { font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--primary); font-weight:800; }
+.today-wk .tw-name { font-weight:800; font-size:16px; margin-top:3px; }
+.today-wk .tw-go { color:var(--primary); font-weight:800; white-space:nowrap; }
 
 /* ---- Allenamento ---- */
 .daypick { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }

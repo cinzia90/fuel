@@ -89,6 +89,15 @@ function renderOggi() {
   h += `<div class="switcher">` + pills.map(p =>
     `<button class="${(oggiSel || null) === p.id ? 'active' : ''}" data-sel="${p.id ?? ''}">${ESC(p.label)}</button>`).join('') + `</div>`;
   h += `<div class="card"><h2>${ESC(g.nome)}</h2><div class="meta">${ESC(g.sottotitolo)}</div></div>`;
+  // allenamento di oggi (per giorno della settimana; lun G1, mar G2, gio G3, ven G4)
+  const wmap = { 1: 'g1', 2: 'g2', 4: 'g3', 5: 'g4' };
+  const gid = wmap[new Date().getDay()];
+  if (gid) {
+    const gw = DATA.allenamento.giorni.find(x => x.id === gid);
+    h += `<div class="card today-wk" data-gid="${gid}"><div class="tw-l"><div class="tw-lbl">Allenamento di oggi</div><div class="tw-name">${ESC(gw.nome)}</div></div><span class="tw-go">Apri &rsaquo;</span></div>`;
+  } else {
+    h += `<div class="card"><div class="meta">😴 Oggi riposo (nessun allenamento)</div></div>`;
+  }
   for (const pasto of g.pasti) {
     h += `<div class="card meal"><h2>${ESC(pasto.nome)}</h2>`;
     h += macroBlock('Proteine', pasto.proteine) + macroBlock('Carboidrati', pasto.carboidrati) + macroBlock('Grassi', pasto.grassi);
@@ -97,6 +106,8 @@ function renderOggi() {
   h += `<p class="eaa">${ESC(DATA.alimentazione.eaa)}</p>`;
   view().innerHTML = h;
   view().querySelectorAll('.switcher button').forEach(b => b.onclick = () => { oggiSel = b.dataset.sel || null; renderOggi(); });
+  const tw = view().querySelector('.today-wk');
+  if (tw) tw.onclick = () => { selGiorno = DATA.allenamento.giorni.find(x => x.id === tw.dataset.gid); window.scrollTo(0, 0); go('allenamento'); };
 }
 function macroBlock(label, items) {
   if (!items || !items.length) return '';
