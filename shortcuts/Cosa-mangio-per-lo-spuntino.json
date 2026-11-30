@@ -1,0 +1,97 @@
+{
+  "WFWorkflowName": "Cosa mangio per lo spuntino",
+  "WFWorkflowClientVersion": "1302.1",
+  "WFWorkflowMinimumClientVersion": 900,
+  "WFWorkflowIcon": {
+    "WFWorkflowIconStartColor": -1263359489,
+    "WFWorkflowIconGlyphNumber": 59511
+  },
+  "WFWorkflowTypes": [
+    "Watch"
+  ],
+  "WFWorkflowInputContentItemClasses": [
+    "WFStringContentItem",
+    "WFURLContentItem"
+  ],
+  "WFWorkflowActions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.date",
+      "WFWorkflowActionParameters": {
+        "UUID": "A0000001-AAAA-AAAA-AAAA-AAAAAAAAAAAA"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.format.date",
+      "WFWorkflowActionParameters": {
+        "UUID": "A0000002-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+        "WFDateFormatStyle": "Custom",
+        "WFDateFormat": "yyyy-MM-dd",
+        "WFDate": {
+          "WFSerializationType": "WFTextTokenAttachment",
+          "Value": {
+            "Type": "ActionOutput",
+            "OutputUUID": "A0000001-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+            "OutputName": "Data"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "A0000003-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+        "WFTextActionText": {
+          "WFSerializationType": "WFTextTokenString",
+          "Value": {
+            "string": "https://cinzia90.github.io/fuel/data/siri/spuntino/￼.txt",
+            "attachmentsByRange": {
+              "{51, 1}": {
+                "Type": "ActionOutput",
+                "OutputUUID": "A0000002-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+                "OutputName": "Data formattata"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
+      "WFWorkflowActionParameters": {
+        "UUID": "A0000004-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+        "WFURL": {
+          "WFSerializationType": "WFTextTokenString",
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Type": "ActionOutput",
+                "OutputUUID": "A0000003-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+                "OutputName": "URL"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.speaktext",
+      "WFWorkflowActionParameters": {
+        "UUID": "A0000005-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+        "WFText": {
+          "WFSerializationType": "WFTextTokenString",
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Type": "ActionOutput",
+                "OutputUUID": "A0000004-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+                "OutputName": "Contenuto"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
