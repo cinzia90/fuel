@@ -223,6 +223,8 @@ function renderSiri() {
   // ---- COMANDI SIRI PRONTI (un tocco, link iCloud firmati) ----
   const ICLOUD = [
     ['Cosa mangio a colazione', 'https://www.icloud.com/shortcuts/60bc154ede134003b21bf505e16958af'],
+    ['Cosa mangio per lo spuntino', 'https://www.icloud.com/shortcuts/d8a5f078f74a4cb3bb1f554f12e2d119'],
+    ['Cosa alleno oggi', 'https://www.icloud.com/shortcuts/e506811dff2048c8bd776edd34c309c4'],
   ];
   if (ICLOUD.length) {
     h += `<div class="card"><h2>🎙 Comandi vocali (un tocco)</h2>
