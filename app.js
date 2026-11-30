@@ -128,7 +128,23 @@ function renderAllenamento() {
     h += `<div class="card"><h2>${ESC(c.titolo)}</h2><div class="meta">${ESC(c.sottotitolo)}</div>`;
     for (const v of c.voci) h += `<div class="intg"><span class="n">${ESC(v.nome)}</span><span class="dose">${ESC(v.volume)} &middot; ${ESC(v.note)}</span></div>`;
     h += `</div>`;
+    // Appunti vocali (salvati dal comando Siri "Segna", nel cloud)
+    const note = Object.keys(Store.v).filter(k => k.startsWith('nota-')).map(k => ({ k, v: Store.v[k] })).filter(x => x.v);
+    h += `<div class="card"><h2>🎙 Appunti vocali</h2>`;
+    if (note.length) {
+      h += `<ul class="nlist">`;
+      for (const nt of note.reverse()) h += `<li><div class="t">${ESC(nt.v)}</div><button class="nota-del" data-k="${ESC(nt.k)}" aria-label="Elimina">✕</button></li>`;
+      h += `</ul>`;
+    } else {
+      h += `<div class="meta">Vuoto. Di’ a Siri <b>“Segna…”</b> (es. “Segna leg curl 40”) e l’appunto compare qui.</div>`;
+    }
+    h += `</div>`;
     view().innerHTML = h;
+    view().querySelectorAll('.nota-del').forEach(btn => btn.onclick = () => {
+      const k = btn.dataset.k; delete Store.v[k]; Store.persist();
+      if (cloudOn) cloudPut(k, '').catch(() => {});
+      renderAllenamento();
+    });
     view().querySelectorAll('.daypick button').forEach(b => b.onclick = () => { selGiorno = DATA.allenamento.giorni.find(x => x.id === b.dataset.g); window.scrollTo(0, 0); renderAllenamento(); });
     return;
   }

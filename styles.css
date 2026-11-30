@@ -120,6 +120,8 @@ h1.page { font-size: 25px; margin: 4px 0 2px; font-style: italic; text-transform
 .nlist { margin:0; padding:0; list-style:none; }
 .nlist li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .nlist li:last-child { border-bottom: none; }
+.nlist li:has(.nota-del) { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.nota-del { background:none; border:1px solid var(--line); color:var(--mute); border-radius:8px; padding:4px 10px; font-size:14px; flex:0 0 auto; font-family:var(--font); }
 .nlist .t { font-weight: 700; }
 .nlist .d { color: var(--mute); font-size: 13px; margin-top: 2px; }
 .intg { display:flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
