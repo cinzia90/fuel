@@ -46,7 +46,7 @@ function pesiJson(d) {
   const gid = wmap[d.getDay()];
   if (!gid) return { giorno: 'riposo', esercizi: [] };
   const g = alle.giorni.find(x => x.id === gid);
-  return { giorno: g.nome, esercizi: g.esercizi.map(e => ({ nome: e.nome, serie: e.serie, peso: pesoOf(e), ultimo: e.ultimo || '' })) };
+  return { giorno: g.nome, gid, esercizi: g.esercizi.map(e => ({ id: e.id, nome: e.nome, serie: e.serie, peso: pesoOf(e), ultimo: e.ultimo || '' })) };
 }
 const integTxt = 'Integrazione consigliata. ' + integ.integratori.map(x => `${x.nome}: ${x.dosaggio}.`).join(' ');
 

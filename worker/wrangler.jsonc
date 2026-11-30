@@ -1,0 +1,8 @@
+{
+  "name": "fuel-worker",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01"
+  // Variabili segrete da impostare dopo il deploy:
+  //   npx wrangler secret put SUPABASE_URL
+  //   npx wrangler secret put SUPABASE_KEY   (la service key, dopo averla rigenerata)
+}
