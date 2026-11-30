@@ -208,22 +208,27 @@ function renderSiri() {
     ['Cosa mangio per lo spuntino', 'spuntino/'],
     ['Cosa mangio per cena', 'cena/'],
   ];
-  let h = `<h1 class="page">Siri</h1><p class="sub">I comandi vanno creati una volta nell’app Comandi rapidi (iOS non accetta comandi “esterni” non firmati da Apple). Poi li chiedi a Siri, anche dall’Apple Watch.</p>`;
-  // VIA MANUALE
-  h += `<div class="card"><h2>Come si crea (una volta, poi duplichi)</h2><ul class="nlist">
+  let h = `<h1 class="page">Voce & Calendario</h1><p class="sub">Due modi per avere il piano su iPhone e Apple Watch, anche a voce.</p>`;
+  // ---- OPZIONE 1: CALENDARIO (consigliata) ----
+  h += `<div class="card"><h2>📅 Calendario (consigliato)</h2>
+    <p class="meta" style="margin:4px 0 12px">Un tocco e il piano entra nel Calendario dell’iPhone <b>e dell’Apple Watch</b>: colazione, spuntino, pranzo, cena e allenamento del giorno. A Siri dici <b>“cosa ho in calendario oggi”</b>. Si aggiorna da solo.</p>
+    <a class="dl-btn" href="webcal://cinzia90.github.io/fuel/fuel.ics"><span class="plus">+</span><span class="lbl">Abbonati al calendario</span></a>
+    <p class="eaa" style="margin-top:10px">Se il pulsante non apre il Calendario: Impostazioni → Calendario → Account → Aggiungi account → Altro → <b>Aggiungi calendario con sottoscrizione</b> → incolla:<br><span class="siri-url" style="display:inline-block;margin-top:6px">https://cinzia90.github.io/fuel/fuel.ics</span></p>
+  </div>`;
+  // ---- OPZIONE 2: COMANDI SIRI (su misura) ----
+  h += `<div class="card"><h2>🎙 Comandi Siri su misura</h2>
+    <p class="meta" style="margin:4px 0 10px">Per frasi tipo “Ehi Siri, cosa alleno oggi”. Vanno creati <b>una volta</b> nell’app Comandi rapidi (iOS non accetta comandi fatti fuori dal telefono). Poi si duplicano.</p>
+    <ul class="nlist">
     <li><div class="t">1. Comandi rapidi → <b>+</b> → Aggiungi azione</div></li>
-    <li><div class="t">2. Aggiungi <b>Data</b></div><div class="d">(cerca “Data”, lascia “Data corrente”)</div></li>
-    <li><div class="t">3. Aggiungi <b>Formatta data</b></div><div class="d">Formato → <b>Personalizzato</b> → scrivi <b>yyyy-MM-dd</b></div></li>
-    <li><div class="t">4. Aggiungi <b>Testo</b></div><div class="d">Incolla il link copiato qui sotto, poi tocca e inserisci la variabile <b>Data formattata</b>, infine scrivi <b>.txt</b></div></li>
-    <li><div class="t">5. Aggiungi <b>Ottieni contenuti di URL</b></div></li>
-    <li><div class="t">6. Aggiungi <b>Pronuncia testo</b></div></li>
-    <li><div class="t">7. Rinomina col nome della domanda → Fine</div></li>
+    <li><div class="t">2. Aggiungi <b>Data</b> (lascia “Data corrente”)</div></li>
+    <li><div class="t">3. Aggiungi <b>Formatta data</b> → Personalizzato → <b>yyyy-MM-dd</b></div></li>
+    <li><div class="t">4. Aggiungi <b>Testo</b>: incolla il link sotto, inserisci la variabile <b>Data formattata</b>, poi <b>.txt</b></div></li>
+    <li><div class="t">5. <b>Ottieni contenuti di URL</b> → 6. <b>Pronuncia testo</b> → 7. rinomina → Fine</div></li>
   </ul></div>`;
-  h += `<h2 class="cs-day-title" style="font-size:15px;color:var(--mute);margin:4px 2px 8px">Domande con la data (link da copiare)</h2>`;
+  h += `<h2 class="cs-day-title" style="font-size:15px;color:var(--mute);margin:4px 2px 8px">Link da copiare (per i comandi)</h2>`;
   for (const [name, sub] of dateItems) {
     h += siriRow(name, SIRI_BASE + sub, true);
   }
-  h += `<h2 class="cs-day-title" style="font-size:15px;color:var(--mute);margin:16px 2px 8px">Integrazione (senza data: salta i passi 2-3-4, usa solo Testo col link intero)</h2>`;
   h += siriRow('Qual e l’integrazione', SIRI_BASE + 'integrazione.txt', false);
   view().innerHTML = h;
   view().querySelectorAll('.copy-url').forEach(btn => btn.onclick = async () => {
