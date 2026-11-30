@@ -223,7 +223,9 @@ function renderSiri() {
   // ---- COMANDI SIRI PRONTI (un tocco, link iCloud firmati) ----
   const ICLOUD = [
     ['Cosa mangio a colazione', 'https://www.icloud.com/shortcuts/60bc154ede134003b21bf505e16958af'],
+    ['Cosa mangio a pranzo', 'https://www.icloud.com/shortcuts/8b88289f184c4d6587b1827e7a470e48'],
     ['Cosa mangio per lo spuntino', 'https://www.icloud.com/shortcuts/d8a5f078f74a4cb3bb1f554f12e2d119'],
+    ['Cosa mangio per cena', 'https://www.icloud.com/shortcuts/7f8a125ad9b644a4998e18f2c07b0a2a'],
     ['Cosa alleno oggi', 'https://www.icloud.com/shortcuts/e506811dff2048c8bd776edd34c309c4'],
   ];
   if (ICLOUD.length) {
