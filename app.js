@@ -218,6 +218,7 @@ function renderSiri() {
     ['Cosa mangio a pranzo', 'pranzo/'],
     ['Cosa mangio per lo spuntino', 'spuntino/'],
     ['Cosa mangio per cena', 'cena/'],
+    ['Pesi di oggi', 'pesi/'],
   ];
   let h = `<h1 class="page">Voce & Calendario</h1><p class="sub">Due modi per avere il piano su iPhone e Apple Watch, anche a voce.</p>`;
   // ---- COMANDI SIRI PRONTI (un tocco, link iCloud firmati) ----
