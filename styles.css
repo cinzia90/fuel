@@ -96,6 +96,8 @@ h1.page { font-size: 25px; margin: 4px 0 2px; font-style: italic; text-transform
 .ex-info { flex: 1 1 auto; min-width: 0; }
 .ex-info .name { font-weight: 800; font-size: 16px; }
 .ex-info .serie { color: var(--primary); font-weight: 800; font-size: 14px; margin-top: 2px; }
+.sess-oggi { margin-top: 10px; background: rgba(225,29,56,.1); border: 1px solid rgba(225,29,56,.35); border-radius: 10px; padding: 8px 11px; font-size: 13px; color: var(--text); }
+.sess-oggi b { color: var(--primary); }
 .ex-note { color: var(--mute); font-size: 13px; margin-top: 8px; }
 .ex-rec { display:flex; align-items:center; gap:8px; margin-top: 10px; font-size: 13px; }
 .ex-rec label { color: var(--mute); }
