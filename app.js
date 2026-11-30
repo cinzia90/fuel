@@ -220,6 +220,17 @@ function renderSiri() {
     ['Cosa mangio per cena', 'cena/'],
   ];
   let h = `<h1 class="page">Voce & Calendario</h1><p class="sub">Due modi per avere il piano su iPhone e Apple Watch, anche a voce.</p>`;
+  // ---- COMANDI SIRI PRONTI (un tocco, link iCloud firmati) ----
+  const ICLOUD = [
+    ['Cosa mangio a colazione', 'https://www.icloud.com/shortcuts/60bc154ede134003b21bf505e16958af'],
+  ];
+  if (ICLOUD.length) {
+    h += `<div class="card"><h2>🎙 Comandi vocali (un tocco)</h2>
+      <p class="meta" style="margin:4px 0 12px">Tocca per aggiungere il comando, poi di’: <b>“Ehi Siri, cosa mangio a colazione”</b> e Siri te lo legge. Funziona anche sull’Apple Watch.</p>
+      <div class="siri-dl">`;
+    for (const [name, url] of ICLOUD) h += `<a class="dl-btn" href="${url}"><span class="plus">+</span><span class="lbl">${ESC(name)}</span></a>`;
+    h += `</div></div>`;
+  }
   // ---- OPZIONE 1: CALENDARIO (consigliata) ----
   h += `<div class="card"><h2>📅 Calendario (consigliato)</h2>
     <p class="meta" style="margin:4px 0 12px">Un tocco e il piano entra nel Calendario dell’iPhone <b>e dell’Apple Watch</b>: colazione, spuntino, pranzo, cena e allenamento del giorno. A Siri dici <b>“cosa ho in calendario oggi”</b>. Si aggiorna da solo.</p>
