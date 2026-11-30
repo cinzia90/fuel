@@ -228,6 +228,7 @@ function renderSiri() {
     ['Cosa mangio per lo spuntino', 'https://www.icloud.com/shortcuts/d8a5f078f74a4cb3bb1f554f12e2d119'],
     ['Cosa mangio per cena', 'https://www.icloud.com/shortcuts/7f8a125ad9b644a4998e18f2c07b0a2a'],
     ['Cosa alleno oggi', 'https://www.icloud.com/shortcuts/e506811dff2048c8bd776edd34c309c4'],
+    ['Pesi di oggi', 'https://www.icloud.com/shortcuts/086b23a192e34de891f6b6128d956a01'],
     ['Qual è l’integrazione', 'https://www.icloud.com/shortcuts/aa98a67f8c824cb093b0a259f0f95eab'],
   ];
   if (ICLOUD.length) {
