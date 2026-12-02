@@ -254,12 +254,14 @@ function renderSiri() {
     ['Cosa alleno oggi', 'https://www.icloud.com/shortcuts/e506811dff2048c8bd776edd34c309c4'],
     ['Pesi di oggi', 'https://www.icloud.com/shortcuts/086b23a192e34de891f6b6128d956a01'],
     ['Qual è l’integrazione', 'https://www.icloud.com/shortcuts/aa98a67f8c824cb093b0a259f0f95eab'],
+    ['Segna un peso a voce', 'https://www.icloud.com/shortcuts/d6028cffd7e54f3fbb94c69123559296'],
   ];
   if (ICLOUD.length) {
     h += `<div class="card"><h2>🎙 Comandi vocali (un tocco)</h2>
       <p class="meta" style="margin:4px 0 12px">Tocca per aggiungere il comando, poi di’: <b>“Ehi Siri, cosa mangio a colazione”</b> e Siri te lo legge. Funziona anche sull’Apple Watch.</p>
       <div class="siri-dl">`;
     for (const [name, url] of ICLOUD) h += `<a class="dl-btn" href="${url}"><span class="plus">+</span><span class="lbl">${ESC(name)}</span></a>`;
+    h += `<p class="meta" style="margin:12px 0 0"><b>“Segna un peso a voce”</b>: di’ <b>“Ehi Siri, Segna”</b> poi detta <b>“40 alla leg curl”</b> (o “…alla serie 2”). Il peso finisce nell’esercizio di oggi, anche dall’Apple Watch.</p>`;
     h += `</div></div>`;
   }
   // ---- OPZIONE 1: CALENDARIO (consigliata) ----
