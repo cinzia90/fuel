@@ -1,0 +1,32 @@
+{
+  "giorni": {
+    "A": {
+      "nome": "Giorno A — alto",
+      "sottotitolo": "Esempio di giornata con più carboidrati (allenamento).",
+      "pasti": [
+        { "id": "colazione", "nome": "Colazione", "proteine": ["4 albumi + 1 uovo", "150 g yogurt greco 0%"], "carboidrati": ["80 g avena", "2 fette pane integrale + miele"], "grassi": ["10 g mandorle"] },
+        { "id": "spuntino", "nome": "Spuntino", "proteine": ["30 g proteine whey"], "carboidrati": ["1 frutto (mela/banana)"], "grassi": [] },
+        { "id": "pranzo", "nome": "Pranzo", "proteine": ["150 g pollo"], "carboidrati": ["90 g riso basmati"], "grassi": ["10 g olio evo"] },
+        { "id": "cena", "nome": "Cena", "proteine": ["180 g merluzzo"], "carboidrati": ["250 g patate"], "grassi": ["10 g olio evo"] }
+      ]
+    },
+    "B": {
+      "nome": "Giorno B — basso",
+      "sottotitolo": "Esempio di giornata con meno carboidrati (riposo).",
+      "pasti": [
+        { "id": "colazione", "nome": "Colazione", "proteine": ["4 albumi + 1 uovo", "150 g yogurt greco 0%"], "carboidrati": ["40 g avena"], "grassi": ["10 g mandorle"] },
+        { "id": "spuntino", "nome": "Spuntino", "proteine": ["30 g proteine whey"], "carboidrati": [], "grassi": ["15 g noci"] },
+        { "id": "pranzo", "nome": "Pranzo", "proteine": ["150 g pollo"], "carboidrati": ["50 g riso basmati"], "grassi": ["10 g olio evo"] },
+        { "id": "cena", "nome": "Cena", "proteine": ["180 g merluzzo"], "carboidrati": ["verdure a volontà"], "grassi": ["10 g olio evo"] }
+      ]
+    }
+  },
+  "eaa": "Esempio: 10 g di EAA durante l'allenamento nei giorni A.",
+  "noteImportanti": {
+    "idratazione": "Almeno 2 litri d'acqua al giorno.",
+    "sale": "Normale, salvo diversa indicazione.",
+    "verdure": "A volontà a pranzo e cena.",
+    "dolcificantiEBevandeZero": "Consentiti con moderazione.",
+    "approccio": "Questo è un piano DI ESEMPIO per mostrare come appare l'app. Il piano vero lo prepara il coach dai tuoi PDF."
+  }
+}

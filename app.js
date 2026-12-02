@@ -8,7 +8,8 @@
 // ---------------------------------------------------------------------------
 const CFG = window.FUEL_CONFIG || {};
 const cloudOn = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
-const LS = 'fuel.v2';
+let LS = 'fuel.v2';
+let USER = null;   // { code, nome, base } - impostato dopo il login
 
 const Store = {
   v: {},
@@ -54,7 +55,7 @@ async function cloudPut(k, v) {
 const DATA = {};
 async function loadData() {
   const names = ['ciclizzazione', 'alimentazione', 'allenamento', 'integrazione'];
-  const res = await Promise.all(names.map(n => fetch('data/' + n + '.json').then(r => r.json())));
+  const res = await Promise.all(names.map(n => fetch(USER.base + n + '.json').then(r => r.json())));
   names.forEach((n, i) => DATA[n] = res[i]);
 }
 function dayType(date) {
@@ -92,8 +93,8 @@ function renderOggi() {
   // allenamento di oggi (per giorno della settimana; lun G1, mar G2, gio G3, ven G4)
   const wmap = { 1: 'g1', 2: 'g2', 4: 'g3', 5: 'g4' };
   const gid = wmap[new Date().getDay()];
-  if (gid) {
-    const gw = DATA.allenamento.giorni.find(x => x.id === gid);
+  const gw = gid ? DATA.allenamento.giorni.find(x => x.id === gid) : null;
+  if (gw) {
     h += `<div class="card today-wk" data-gid="${gid}"><div class="tw-l"><div class="tw-lbl">Allenamento di oggi</div><div class="tw-name">${ESC(gw.nome)}</div></div><span class="tw-go">Apri &rsaquo;</span></div>`;
   } else {
     h += `<div class="card"><div class="meta">😴 Oggi riposo (nessun allenamento)</div></div>`;
@@ -233,9 +234,8 @@ function setupLightbox() {
 }
 
 // ---- SIRI ----
-const SIRI_BASE = 'https://cinzia90.github.io/fuel/data/siri/';
-const SC_BASE = 'https://cinzia90.github.io/fuel/shortcuts/';
 function renderSiri() {
+  const SIRI_BASE = 'https://cinzia90.github.io/fuel/' + USER.base + 'siri/';
   const dateItems = [
     ['Cosa alleno oggi', 'allenamento/'],
     ['Cosa mangio a colazione', 'colazione/'],
@@ -256,19 +256,23 @@ function renderSiri() {
     ['Qual è l’integrazione', 'https://www.icloud.com/shortcuts/aa98a67f8c824cb093b0a259f0f95eab'],
     ['Segna un peso a voce', 'https://www.icloud.com/shortcuts/d6028cffd7e54f3fbb94c69123559296'],
   ];
-  if (ICLOUD.length) {
+  if (USER.code === 'cinzia') {
     h += `<div class="card"><h2>🎙 Comandi vocali (un tocco)</h2>
       <p class="meta" style="margin:4px 0 12px">Tocca per aggiungere il comando, poi di’: <b>“Ehi Siri, cosa mangio a colazione”</b> e Siri te lo legge. Funziona anche sull’Apple Watch.</p>
       <div class="siri-dl">`;
     for (const [name, url] of ICLOUD) h += `<a class="dl-btn" href="${url}"><span class="plus">+</span><span class="lbl">${ESC(name)}</span></a>`;
     h += `<p class="meta" style="margin:12px 0 0"><b>“Segna un peso a voce”</b>: di’ <b>“Ehi Siri, Segna”</b> poi detta <b>“40 alla leg curl”</b> (o “…alla serie 2”). Il peso finisce nell’esercizio di oggi, anche dall’Apple Watch.</p>`;
     h += `</div></div>`;
+  } else {
+    h += `<div class="card"><h2>🎙 Comandi vocali</h2>
+      <p class="meta">I comandi vocali già pronti del tuo piano te li fornisce il tuo coach. Qui sotto trovi comunque il <b>calendario</b> e la guida per creare i comandi Siri a mano, coi link del tuo piano.</p></div>`;
   }
   // ---- OPZIONE 1: CALENDARIO (consigliata) ----
+  const ICS = 'cinzia90.github.io/fuel/' + USER.base + 'fuel.ics';
   h += `<div class="card"><h2>📅 Calendario (consigliato)</h2>
     <p class="meta" style="margin:4px 0 12px">Un tocco e il piano entra nel Calendario dell’iPhone <b>e dell’Apple Watch</b>: colazione, spuntino, pranzo, cena e allenamento del giorno. A Siri dici <b>“cosa ho in calendario oggi”</b>. Si aggiorna da solo.</p>
-    <a class="dl-btn" href="webcal://cinzia90.github.io/fuel/fuel.ics"><span class="plus">+</span><span class="lbl">Abbonati al calendario</span></a>
-    <p class="eaa" style="margin-top:10px">Se il pulsante non apre il Calendario: Impostazioni → Calendario → Account → Aggiungi account → Altro → <b>Aggiungi calendario con sottoscrizione</b> → incolla:<br><span class="siri-url" style="display:inline-block;margin-top:6px">https://cinzia90.github.io/fuel/fuel.ics</span></p>
+    <a class="dl-btn" href="webcal://${ICS}"><span class="plus">+</span><span class="lbl">Abbonati al calendario</span></a>
+    <p class="eaa" style="margin-top:10px">Se il pulsante non apre il Calendario: Impostazioni → Calendario → Account → Aggiungi account → Altro → <b>Aggiungi calendario con sottoscrizione</b> → incolla:<br><span class="siri-url" style="display:inline-block;margin-top:6px">https://${ICS}</span></p>
   </div>`;
   // ---- OPZIONE 2: COMANDI SIRI (su misura) ----
   h += `<div class="card"><h2>🎙 Comandi Siri su misura</h2>
@@ -308,13 +312,78 @@ function go(tab) {
 }
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => go(t.dataset.tab));
 
-(async function init() {
+// ---- UTENTI / LOGIN ----
+function userBase(code) { return code === 'cinzia' ? 'data/' : 'clienti/' + code + '/'; }
+async function loadProfile(code) {
+  code = (code || '').trim().toLowerCase();
+  if (!code) return null;
+  try {
+    const r = await fetch(userBase(code) + 'profilo.json?x=' + Date.now());
+    if (!r.ok) throw 0;
+    const p = await r.json();
+    return { code, nome: p.nome || code, pin: (p.pin != null ? String(p.pin) : null), base: userBase(code) };
+  } catch { return null; }
+}
+function logout() { try { localStorage.removeItem('fuel.user'); } catch {} location.reload(); }
+function mountUserBar() {
+  const bar = document.querySelector('.topbar');
+  let el = document.getElementById('user-chip');
+  if (!el) { el = document.createElement('button'); el.id = 'user-chip'; el.className = 'user-chip'; bar.appendChild(el); }
+  el.textContent = USER.nome;
+  el.title = 'Cambia utente / esci';
+  el.onclick = () => { if (confirm('Vuoi uscire e tornare alla schermata di accesso?')) logout(); };
+}
+function showLogin(err) {
+  const tb = document.querySelector('.tabbar'); if (tb) tb.style.display = 'none';
+  const uc = document.getElementById('user-chip'); if (uc) uc.remove();
+  const badge = document.getElementById('day-badge'); if (badge) badge.hidden = true;
+  view().innerHTML = `
+    <div class="login">
+      <div class="login-card">
+        <img src="brand/logo.png" alt="" class="login-logo" />
+        <h1 class="page" style="margin:0">Fuel</h1>
+        <p class="sub" style="margin:2px 0 16px">Accedi al tuo piano</p>
+        <label class="lg-lab">Codice</label>
+        <input id="lg-code" class="lg-inp" type="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="es. demo" />
+        <label class="lg-lab">PIN</label>
+        <input id="lg-pin" class="lg-inp" type="tel" inputmode="numeric" autocomplete="off" placeholder="4 cifre" />
+        ${err ? `<div class="login-err">${ESC(err)}</div>` : ''}
+        <button id="lg-go" class="lg-btn">Entra</button>
+        <p class="login-hint">Vuoi solo dare un'occhiata? Prova la demo:<br>codice <b>demo</b> · PIN <b>0000</b></p>
+      </div>
+    </div>`;
+  const submit = async () => {
+    const code = document.getElementById('lg-code').value;
+    const pin = document.getElementById('lg-pin').value;
+    const btn = document.getElementById('lg-go'); btn.disabled = true; btn.textContent = 'Accesso…';
+    const p = await loadProfile(code);
+    if (!p) return showLogin('Codice non trovato. Controlla con il tuo coach.');
+    if (p.pin && p.pin !== String(pin || '').trim()) return showLogin('PIN errato.');
+    try { localStorage.setItem('fuel.user', p.code); } catch {}
+    boot(p);
+  };
+  document.getElementById('lg-go').onclick = submit;
+  document.getElementById('lg-pin').addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+}
+
+async function boot(user) {
+  USER = user;
+  CFG.owner = user.code;
+  LS = 'fuel.v2.' + user.code;
+  const tb = document.querySelector('.tabbar'); if (tb) tb.style.display = '';
+  mountUserBar();
   Store.load();
   try { await loadData(); } catch { view().innerHTML = '<div class="loading">Errore nel caricamento dei dati.</div>'; return; }
   setBadge();
   await Store.syncFromCloud();
   let tab = 'oggi'; try { tab = localStorage.getItem('fuel.tab') || 'oggi'; } catch {}
   go(tab);
-  setupLightbox();
+  if (!window._lbDone) { setupLightbox(); window._lbDone = true; }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+(async function init() {
+  let saved = null; try { saved = localStorage.getItem('fuel.user'); } catch {}
+  if (saved) { const p = await loadProfile(saved); if (p) return boot(p); }
+  showLogin();
 })();

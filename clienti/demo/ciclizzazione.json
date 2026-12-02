@@ -1,0 +1,8 @@
+{
+  "regola": {
+    "dataAncora": "2026-10-26",
+    "tipoAncora": "A",
+    "pattern": ["A", "B", "B", "B"],
+    "nota": "Esempio: 1 giorno alto (A) ogni 4. Si personalizza dal PDF del cliente."
+  }
+}

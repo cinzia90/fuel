@@ -1,0 +1,38 @@
+{
+  "settimaneCount": 4,
+  "giorni": [
+    {
+      "id": "g1",
+      "nome": "G1 Spinta",
+      "focus": "Petto / spalle / tricipiti",
+      "esercizi": [
+        { "id": "g1-e1", "nome": "Panca piana", "note": "Esempio esercizio.", "serie": "4x8", "recupero": "90s", "immagine": "", "ultimo": "", "settimane": {} },
+        { "id": "g1-e2", "nome": "Lento avanti manubri", "note": "", "serie": "3x10", "recupero": "75s", "immagine": "", "ultimo": "", "settimane": {} },
+        { "id": "g1-e3", "nome": "Push down ai cavi", "note": "", "serie": "3x12", "recupero": "60s", "immagine": "", "ultimo": "", "settimane": {} }
+      ]
+    },
+    {
+      "id": "g2",
+      "nome": "G2 Tirata",
+      "focus": "Dorso / bicipiti",
+      "esercizi": [
+        { "id": "g2-e1", "nome": "Lat machine", "note": "", "serie": "4x10", "recupero": "90s", "immagine": "", "ultimo": "", "settimane": {} },
+        { "id": "g2-e2", "nome": "Rematore manubrio", "note": "", "serie": "3x10", "recupero": "75s", "immagine": "", "ultimo": "", "settimane": {} },
+        { "id": "g2-e3", "nome": "Curl bilanciere", "note": "", "serie": "3x12", "recupero": "60s", "immagine": "", "ultimo": "", "settimane": {} }
+      ]
+    }
+  ],
+  "complementare": {
+    "titolo": "Complementare / cardio",
+    "sottotitolo": "Esempio di lavoro extra.",
+    "voci": [
+      { "nome": "Camminata", "volume": "20-30 min", "note": "dopo i pesi" },
+      { "nome": "Addome", "volume": "10 min", "note": "2 volte a settimana" }
+    ]
+  },
+  "noteEsecutive": {
+    "serieDiAvvicinamento": "1-2 serie leggere prima del carico di lavoro.",
+    "caricoInterno": "Fermati a 1-2 ripetizioni dal cedimento.",
+    "recupero": "Rispetta i tempi di recupero indicati."
+  }
+}

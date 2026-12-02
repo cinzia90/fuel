@@ -1,0 +1,8 @@
+{
+  "integratori": [
+    { "nome": "Proteine whey", "dosaggio": "1 misurino post-allenamento" },
+    { "nome": "Creatina", "dosaggio": "5 g al giorno" },
+    { "nome": "Omega 3", "dosaggio": "2 capsule al giorno" },
+    { "nome": "Multivitaminico", "dosaggio": "1 al mattino" }
+  ]
+}
