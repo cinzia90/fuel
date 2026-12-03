@@ -4,7 +4,12 @@ App watchOS (SwiftUI) con i colori Fuel. Mostra **da sola** l'allenamento del gi
 — foto esercizio, serie, peso, note — e ha il **timer di recupero con l'anello**.
 Non devi configurare niente: legge i dati dal sito Fuel (GitHub Pages) già online.
 
-> Per **costruirla** serve un **Mac con Xcode** (gratis dal Mac App Store).
+> 👉 **SENZA MAC (la strada scelta da Cinzia):** compilazione gratis in cloud +
+> TestFlight. Segui **`AL-RITORNO-99EURO.md`** (serve l'account Apple Developer 99€/anno).
+>
+> Questo file qui sotto serve invece se un giorno hai **un Mac fisico** e vuoi costruirla lì.
+
+> Per **costruirla su un Mac** serve Xcode (gratis dal Mac App Store).
 > L'iPad **non può** (lo abbiamo verificato: Xcode non esiste su iPad).
 
 ---

@@ -1,28 +1,41 @@
-# Progetto XcodeGen per FuelWatch (opzionale, via rapida).
-# Sul Mac: `brew install xcodegen` poi, in questa cartella, `xcodegen`.
-# Crea "FuelWatch.xcodeproj" gia pronto. In alternativa vedi README-COSTRUZIONE.md
-# per crearlo a mano dentro Xcode (senza installare nulla).
+# Progetto XcodeGen per FuelWatch.
+# Lo usa sia la compilazione in cloud (GitHub Actions) sia, volendo, il Mac.
+# Genera "FuelWatch.xcodeproj" con: `xcodegen` (dentro questa cartella).
 name: FuelWatch
 options:
   bundleIdPrefix: com.cinzia.fuel
   deploymentTarget:
     watchOS: "9.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    # DEVELOPMENT_TEAM viene passato dalla CI (segreto), non si scrive qui.
 targets:
   FuelWatch:
     type: application
     platform: watchOS
     sources:
       - Sources
-    info:
-      path: Info.plist
-      properties:
-        CFBundleDisplayName: Fuel
-        WKApplication: true
-        UILaunchScreen: {}
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.cinzia.fuel.watch
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        PRODUCT_NAME: Fuel
         GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: Fuel
         INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "4"
+        SWIFT_VERSION: "5.0"
+schemes:
+  FuelWatch:
+    build:
+      targets:
+        FuelWatch: all
+    run:
+      config: Debug
+    archive:
+      config: Release

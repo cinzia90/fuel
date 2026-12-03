@@ -1,0 +1,102 @@
+# ============================================================================
+# FuelWatch -> TestFlight  (compilazione GRATIS su GitHub, zero Mac in casa)
+# ----------------------------------------------------------------------------
+# Si avvia a MANO dalla scheda "Actions" di GitHub (pulsante "Run workflow").
+# Serve prima aver attivato l'account Apple Developer (99 euro/anno) e aver
+# inserito 4 "segreti" nelle impostazioni del repository (vedi
+# FuelWatch/AL-RITORNO-99EURO.md):
+#   ASC_KEY_ID       -> l'ID della chiave API di App Store Connect
+#   ASC_ISSUER_ID    -> l'Issuer ID
+#   ASC_KEY_P8       -> il contenuto del file .p8 (la chiave privata)
+#   APPLE_TEAM_ID    -> il Team ID dell'account Apple Developer
+# La prima volta la lanciamo insieme: e' normale rifinire un dettaglio.
+# ============================================================================
+name: FuelWatch TestFlight
+
+on:
+  workflow_dispatch:        # avvio manuale dal sito di GitHub
+
+jobs:
+  build:
+    runs-on: macos-14       # Mac in cloud fornito gratis da GitHub
+    timeout-minutes: 40
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+
+      - name: Installa XcodeGen
+        run: brew install xcodegen
+
+      - name: Genera il progetto Xcode
+        working-directory: FuelWatch
+        run: xcodegen generate
+
+      - name: Prepara la chiave API Apple
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p ~/.appstoreconnect/private_keys
+          echo "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          echo "KEY_PATH=$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8" >> "$GITHUB_ENV"
+
+      - name: Inserisci il Team ID nelle opzioni di export
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: sed -i '' "s/__TEAM_ID__/${APPLE_TEAM_ID}/g" FuelWatch/ExportOptions.plist
+
+      - name: Compila e archivia (Release, watchOS)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          xcodebuild \
+            -project FuelWatch/FuelWatch.xcodeproj \
+            -scheme FuelWatch \
+            -configuration Release \
+            -destination 'generic/platform=watchOS' \
+            -archivePath "$RUNNER_TEMP/FuelWatch.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            archive
+
+      - name: Esporta il pacchetto (.ipa)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/FuelWatch.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist FuelWatch/ExportOptions.plist \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          ls -la "$RUNNER_TEMP/export"
+
+      - name: Carica su TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          IPA=$(ls "$RUNNER_TEMP/export"/*.ipa | head -n1)
+          echo "Carico: $IPA"
+          # I app watch-only possono richiedere un tipo diverso: proviamo watchos, poi ios.
+          xcrun altool --upload-app --type watchos --file "$IPA" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" \
+          || xcrun altool --upload-app --type ios --file "$IPA" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+
+      - name: Salva l'archivio (per controllo)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuelwatch-build
+          path: |
+            ${{ runner.temp }}/export
+          if-no-files-found: ignore
