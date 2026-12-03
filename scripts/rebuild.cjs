@@ -62,7 +62,12 @@ function build(nome, dataDir, siriDir, icsPath) {
 
   // ---- SIRI ----
   fs.rmSync(siriDir, { recursive: true, force: true });
-  for (const sub of ['colazione', 'pranzo', 'spuntino', 'cena', 'allenamento', 'pesi', 'pesi-json']) fs.mkdirSync(path.join(siriDir, sub), { recursive: true });
+  for (const sub of ['colazione', 'pranzo', 'spuntino', 'cena', 'allenamento', 'pesi', 'pesi-json', 'watch']) fs.mkdirSync(path.join(siriDir, sub), { recursive: true });
+  // dati compatti per la complication (mini-API letta dal quadrante Apple Watch)
+  function watchJson(d) {
+    const t = tipo(d), gid = wmap[d.getDay()], g = gid ? alle.giorni.find(x => x.id === gid) : null;
+    return { data: fmt(d), giorno: t, tipo: t === 'A' ? 'alto' : 'basso', allenamento: g ? g.nome : 'Riposo', riposo: !g };
+  }
   let n = 0;
   for (let d = new Date(START); d <= END; d.setDate(d.getDate() + 1)) {
     const k = fmt(d), t = tipo(d), day = new Date(d);
@@ -73,6 +78,7 @@ function build(nome, dataDir, siriDir, icsPath) {
     fs.writeFileSync(path.join(siriDir, 'allenamento', k + '.txt'), allenTxt(day));
     fs.writeFileSync(path.join(siriDir, 'pesi', k + '.txt'), pesiTxt(day));
     fs.writeFileSync(path.join(siriDir, 'pesi-json', k + '.json'), JSON.stringify(pesiJson(day)));
+    fs.writeFileSync(path.join(siriDir, 'watch', k + '.json'), JSON.stringify(watchJson(day)));
     n++;
   }
   fs.writeFileSync(path.join(siriDir, 'integrazione.txt'), integTxt);

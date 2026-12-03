@@ -152,6 +152,14 @@ export default {
       const msg = await processSet(url.searchParams.get('nome') || '', url.searchParams.get('w') || '', url.searchParams.get('s') || '', env.SUPABASE_URL, env.SUPABASE_KEY, u);
       return new Response(msg, { headers: H });
     }
-    return new Response('Fuel worker attivo. /segna?t=  /lista  /set?nome=&w=', { headers: H });
+    if (url.pathname === '/watch') {
+      // mini-API per le complication del quadrante Apple Watch: dati di OGGI
+      const oggi = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
+      let w = { data: oggi, giorno: '', tipo: '', allenamento: 'Riposo', riposo: true };
+      try { const r = await fetch(`${SITE}/${baseFor(u)}siri/watch/${oggi}.json`); if (r.ok) w = await r.json(); } catch {}
+      if (url.searchParams.get('f') === 'txt') return new Response(`Giorno ${w.giorno} · ${w.allenamento}`, { headers: H });
+      return new Response(JSON.stringify(w), { headers: { ...H, 'content-type': 'application/json; charset=utf-8' } });
+    }
+    return new Response('Fuel worker attivo. /segna?t=  /lista  /set?nome=&w=  /watch', { headers: H });
   }
 };
