@@ -62,7 +62,7 @@ function build(nome, dataDir, siriDir, icsPath) {
 
   // ---- SIRI ----
   fs.rmSync(siriDir, { recursive: true, force: true });
-  for (const sub of ['colazione', 'pranzo', 'spuntino', 'cena', 'allenamento', 'pesi', 'pesi-json', 'watch']) fs.mkdirSync(path.join(siriDir, sub), { recursive: true });
+  for (const sub of ['colazione', 'pranzo', 'spuntino', 'cena', 'allenamento', 'pesi', 'pesi-json', 'watch', 'watchapp']) fs.mkdirSync(path.join(siriDir, sub), { recursive: true });
   // dati compatti per la complication (mini-API letta dal quadrante Apple Watch)
   function dayIcon(s) {
     const n = (s || '').toLowerCase();
@@ -81,6 +81,28 @@ function build(nome, dataDir, siriDir, icsPath) {
     const ic = dayIcon(g ? (g.nome + ' ' + (g.focus || '')) : 'riposo');
     return { data: fmt(d), giorno: t, tipo: t === 'A' ? 'alto' : 'basso', allenamento: allen, riposo: !g, icona: ic, titolo: `${ic} ${allen}`, riga: `${ic} Giorno ${t} · ${allen}` };
   }
+  // Payload COMPLETO per l'app nativa Apple Watch (FuelWatch):
+  // tutto l'allenamento del giorno con foto, serie, peso, note e recupero.
+  const SITE = 'https://cinzia90.github.io/fuel/';
+  function recSec(txt) {
+    const s = (txt || '').toLowerCase(); let m;
+    if (m = s.match(/(\d+(?:[.,]\d+)?)\s*min/)) return Math.round(parseFloat(m[1].replace(',', '.')) * 60);
+    if (m = s.match(/(\d+)\s*sec/)) return parseInt(m[1], 10);
+    return 90; // default consigliato quando non indicato
+  }
+  function watchAppJson(d) {
+    const t = tipo(d), gid = wmap[d.getDay()], g = gid ? alle.giorni.find(x => x.id === gid) : null;
+    const wd = giorniSett[d.getDay()];
+    if (!g) return { data: fmt(d), giornoSett: wd, tipoCarb: t, riposo: true, titolo: 'Riposo', icona: '😴', esercizi: [] };
+    const ic = dayIcon(g.nome + ' ' + (g.focus || ''));
+    return {
+      data: fmt(d), giornoSett: wd, tipoCarb: t, riposo: false, titolo: g.nome, icona: ic,
+      esercizi: g.esercizi.map(e => ({
+        nome: e.nome, serie: e.serie || '', peso: pesoOf(e), note: e.note || '',
+        recupero: recSec(e.recupero), immagine: e.immagine ? SITE + e.immagine : '', superset: !!e.superset
+      }))
+    };
+  }
   let n = 0;
   for (let d = new Date(START); d <= END; d.setDate(d.getDate() + 1)) {
     const k = fmt(d), t = tipo(d), day = new Date(d);
@@ -92,6 +114,7 @@ function build(nome, dataDir, siriDir, icsPath) {
     fs.writeFileSync(path.join(siriDir, 'pesi', k + '.txt'), pesiTxt(day));
     fs.writeFileSync(path.join(siriDir, 'pesi-json', k + '.json'), JSON.stringify(pesiJson(day)));
     fs.writeFileSync(path.join(siriDir, 'watch', k + '.json'), JSON.stringify(watchJson(day)));
+    fs.writeFileSync(path.join(siriDir, 'watchapp', k + '.json'), JSON.stringify(watchAppJson(day)));
     n++;
   }
   fs.writeFileSync(path.join(siriDir, 'integrazione.txt'), integTxt);
