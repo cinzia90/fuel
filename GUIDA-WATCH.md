@@ -21,16 +21,21 @@ mostrano quei dati sul quadrante, aggiornandosi da sole. Fuel ora espone:
 - Versione testo: `…/watch?f=txt` → `Giorno B · G3 Focus Glutei`
 - (per un cliente: aggiungi `?u=<codice>`)
 
-### Come si attiva
-1. Sull'iPhone installa una app di complication che legge un URL JSON, per es.
-   **Complicated**, **Simple Complications** o **ComplicaJSON** (App Store).
-2. Nell'app incolla l'URL `…/workers.dev/watch` e scegli il campo da mostrare
-   (es. `allenamento` oppure `giorno`).
-3. Sul Watch: tieni premuto il quadrante → **Modifica** → aggiungi la
-   complication di quell'app. Vedrai es. **"G3 Focus Glutei"** sul quadrante,
-   aggiornato ogni giorno.
+Campi disponibili nella mini-API `/watch`:
+`giorno` (A/B) · `tipo` (alto/basso) · `allenamento` (es. "G3 Focus Glutei") ·
+`titolo` (= allenamento) · `riga` ("Giorno B · G3 Focus Glutei") · `riposo` (true/false).
 
-> Richiede che il **worker v2** sia pubblicato (vedi `worker/README.md`).
+### Come si attiva (app consigliata: **Complica**)
+1. Sull'iPhone installa **Complica** (App Store) — gratis per 1 fonte e 2 complication.
+   Mappa qualsiasi chiave JSON ai campi della complication.
+2. In Complica aggiungi una **fonte JSON** e incolla l'URL:
+   `https://fuel-worker.cinzia-rosato.workers.dev/watch`
+3. Mappa i campi: **Title** → `titolo` (o `riga`), **Value** → `giorno`. (I "path" sono i nomi dei campi, es. `titolo`.)
+4. Sul Watch: tieni premuto il quadrante → **Modifica** → scorri alle complication →
+   scegli lo slot → seleziona **Complica**. Vedrai es. **"G3 Focus Glutei"**, aggiornato ogni giorno.
+
+> Alternative equivalenti: **Simple Complications** o **ComplicaJSON**.
+> Richiede che il **worker v2** sia pubblicato (vedi `AL-RIENTRO.md` / `worker/README.md`).
 
 ---
 

@@ -66,7 +66,8 @@ function build(nome, dataDir, siriDir, icsPath) {
   // dati compatti per la complication (mini-API letta dal quadrante Apple Watch)
   function watchJson(d) {
     const t = tipo(d), gid = wmap[d.getDay()], g = gid ? alle.giorni.find(x => x.id === gid) : null;
-    return { data: fmt(d), giorno: t, tipo: t === 'A' ? 'alto' : 'basso', allenamento: g ? g.nome : 'Riposo', riposo: !g };
+    const allen = g ? g.nome : 'Riposo';
+    return { data: fmt(d), giorno: t, tipo: t === 'A' ? 'alto' : 'basso', allenamento: allen, riposo: !g, titolo: allen, riga: `Giorno ${t} · ${allen}` };
   }
   let n = 0;
   for (let d = new Date(START); d <= END; d.setDate(d.getDate() + 1)) {
