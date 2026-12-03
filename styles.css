@@ -157,6 +157,7 @@ h1.page { font-size: 25px; margin: 4px 0 2px; font-style: italic; text-transform
 /* ---- record personale + grafico + recupero ---- */
 .pr { color: #ffd166; font-weight: 800; font-size: 13px; margin-top: 3px; }
 .ex-rec .rec-go { background: var(--card2); color: var(--primary); border: 1px solid var(--line); border-radius: 9px; padding: 7px 11px; font-weight: 800; font-family: var(--font); font-size: 13px; flex: 0 0 auto; }
+.add-week { margin-top: 8px; width: 100%; background: var(--card2); color: var(--primary); border: 1px dashed var(--line); border-radius: 10px; padding: 9px; font-weight: 800; font-family: var(--font); font-size: 13px; }
 .spark { width: 100%; height: 44px; display: block; margin-top: 2px; }
 .spark polyline { fill: none; stroke: var(--primary); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .spark circle { fill: var(--primary); }

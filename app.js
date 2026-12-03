@@ -126,6 +126,7 @@ function renderAllenamento() {
     }
     h += `</div>`;
     h += `<div class="card tools"><h2>⏱ Cronometro</h2><div class="tool-btns"><button data-tool="chrono">▶ Avvia cronometro</button></div></div>`;
+    h += `<div class="card"><h2>📄 Invia i pesi al coach</h2><p class="meta" style="margin:4px 0 10px">Crea un PDF con i tuoi pesi aggiornati, pronto da inviare.</p><button class="lg-btn" data-export="1" style="margin:0">Esporta pesi (PDF)</button></div>`;
     const c = DATA.allenamento.complementare;
     h += `<div class="card"><h2>${ESC(c.titolo)}</h2><div class="meta">${ESC(c.sottotitolo)}</div>`;
     for (const v of c.voci) h += `<div class="intg"><span class="n">${ESC(v.nome)}</span><span class="dose">${ESC(v.volume)} &middot; ${ESC(v.note)}</span></div>`;
@@ -149,6 +150,7 @@ function renderAllenamento() {
     });
     view().querySelectorAll('.daypick button').forEach(b => b.onclick = () => { selGiorno = DATA.allenamento.giorni.find(x => x.id === b.dataset.g); window.scrollTo(0, 0); renderAllenamento(); });
     view().querySelectorAll('[data-tool]').forEach(b => b.onclick = () => Timer.startChrono());
+    const expBtn = view().querySelector('[data-export]'); if (expBtn) expBtn.onclick = esportaPesi;
     return;
   }
   const d = selGiorno;
@@ -163,8 +165,9 @@ function renderAllenamento() {
 const DUMBBELL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M4 8.5v7M17.5 6.5v11M20 8.5v7M6.5 12h11"/></svg>`;
 function serieCountApp(serie) { if (!serie) return 0; let n = 0; for (const p of serie.split('+')) { const m = p.match(/(\d+)\s*x/i); if (m) n += parseInt(m[1], 10); } return n; }
 function oggiLocale() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function exWeeks(ex) { return Math.max(DATA.allenamento.settimaneCount || 4, parseInt(Store.raw(ex.id, 'weeks') || '0', 10) || 0); }
 function exerciseCard(ex) {
-  const count = DATA.allenamento.settimaneCount || 4;
+  const count = exWeeks(ex);
   const img = ex.immagine ? `<img src="${ESC(ex.immagine)}" alt="" />` : `<span class="ph">${DUMBBELL}</span>`;
   let h = `<div class="ex" data-ex="${ex.id}">`;
   h += `<div class="ex-top"><div class="ex-img">${img}</div><div class="ex-info">`;
@@ -185,6 +188,7 @@ function exerciseCard(ex) {
   h += `<div class="wrow ultimo"><span class="wlab">Ultimo</span><input type="text" data-f="ultimo" class="winput ref" placeholder="&mdash;" value="${ESC(displayVal(ex, 'ultimo'))}" /></div>`;
   for (let w = 1; w <= count; w++)
     h += `<div class="wrow"><span class="wlab">S${w}</span><input type="text" data-f="w${w}" class="winput" placeholder="&mdash;" value="${ESC(displayVal(ex, 'w' + w))}" /></div>`;
+  h += `<button type="button" class="add-week" data-ex="${ex.id}">+ settimana</button>`;
   const vals = exSerieVals(ex);
   if (vals.length >= 2) h += `<div class="grid-title">📈 Andamento</div>${sparkline(vals)}`;
   h += `<div class="saved-flash" data-flash="${ex.id}"></div></div>`;
@@ -207,6 +211,11 @@ function wireExercise(root) {
   root.querySelectorAll('.rec-go').forEach(btn => btn.onclick = () => {
     const rec = btn.closest('.ex').querySelector('[data-f="recupero"]');
     Timer.startRest(parseSec(rec ? rec.value : '') || 90);
+  });
+  root.querySelectorAll('.add-week').forEach(btn => btn.onclick = () => {
+    const exId = btn.dataset.ex;
+    Store.set(exId, 'weeks', String(Math.max(DATA.allenamento.settimaneCount || 4, parseInt(Store.raw(exId, 'weeks') || '0', 10) || 0) + 1));
+    renderAllenamento();
   });
 }
 function flash(exId) {
@@ -243,7 +252,7 @@ const Timer = {
 
 // ---- PROGRESSI (record personale + grafico) ----
 function extractNums(t) { const o = []; if (t == null) return o; const m = String(t).match(/\d+(?:[.,]\d+)?/g); if (m) for (const x of m) { const v = parseFloat(x.replace(',', '.')); if (v > 0 && v < 1000) o.push(v); } return o; }
-function exSerieVals(ex) { const count = DATA.allenamento.settimaneCount || 4; const fields = ['ultimo']; for (let w = 1; w <= count; w++) fields.push('w' + w); const vals = []; for (const f of fields) { const nums = extractNums(displayVal(ex, f)); if (nums.length) vals.push(Math.max(...nums)); } return vals; }
+function exSerieVals(ex) { const count = exWeeks(ex); const fields = ['ultimo']; for (let w = 1; w <= count; w++) fields.push('w' + w); const vals = []; for (const f of fields) { const nums = extractNums(displayVal(ex, f)); if (nums.length) vals.push(Math.max(...nums)); } return vals; }
 function exPR(ex) { const all = exSerieVals(ex).slice(); for (const k in Store.v) { if (k.startsWith('log|') && k.indexOf('|' + ex.id + '|') >= 0) all.push(...extractNums(Store.v[k])); } return all.length ? Math.max(...all) : null; }
 function sparkline(vals) {
   if (!vals || vals.length < 2) return '';
@@ -252,6 +261,45 @@ function sparkline(vals) {
   const line = pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
   const dots = pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6"/>`).join('');
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${line}"/>${dots}</svg>`;
+}
+
+// ---- ESPORTA PESI (PDF per il coach) ----
+function esportaPesi() {
+  const oggi = new Date().toLocaleDateString('it-IT');
+  let body = '';
+  for (const d of DATA.allenamento.giorni) {
+    let maxW = DATA.allenamento.settimaneCount || 4;
+    for (const ex of d.esercizi) maxW = Math.max(maxW, exWeeks(ex));
+    let head = `<th>Esercizio</th><th>Serie</th><th>Ultimo</th>`;
+    for (let w = 1; w <= maxW; w++) head += `<th>S${w}</th>`;
+    let rows = '';
+    for (const ex of d.esercizi) {
+      let r = `<tr><td class="ex">${ESC(ex.nome)}</td><td>${ESC(ex.serie || '')}</td><td>${ESC(displayVal(ex, 'ultimo'))}</td>`;
+      for (let w = 1; w <= maxW; w++) r += `<td>${ESC(displayVal(ex, 'w' + w))}</td>`;
+      rows += r + `</tr>`;
+    }
+    body += `<h2>${ESC(d.nome)}</h2><div class="sub">${ESC(d.focus || '')}</div><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  const css = `*{box-sizing:border-box}body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;color:#141416;background:#fff}
+.hd{background:#0b0b0c;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.hd .logo{font-weight:800;font-style:italic;letter-spacing:1px;font-size:22px;color:#e11d38}
+.hd .who{font-size:13px;color:#ddd;text-align:right}
+h2{margin:18px 20px 2px;font-size:17px;color:#b30d27}
+.sub{margin:0 20px 8px;color:#666;font-size:12px}
+table{width:calc(100% - 40px);margin:0 20px 12px;border-collapse:collapse;font-size:12px}
+th,td{border:1px solid #ddd;padding:5px 7px;text-align:center}
+th{background:#f3f3f5;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+td.ex{text-align:left;font-weight:600}
+tbody tr:nth-child(even){background:#fafafa;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ft{margin:16px 20px 26px;color:#999;font-size:11px;text-align:center}
+@media print{.hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
+  const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fuel — Pesi ${ESC(USER.nome)}</title><style>${css}</style></head><body><div class="hd"><div class="logo">FUEL</div><div class="who"><b>${ESC(USER.nome)}</b><br>Pesi aggiornati · ${ESC(oggi)}</div></div>${body}<div class="ft">Generato da Fuel — da inviare al coach</div><script>setTimeout(function(){try{window.print()}catch(e){}},500)<\/script></body></html>`;
+  try {
+    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    const w = window.open(url, '_blank');
+    if (!w) location.href = url;
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch { alert('Export non riuscito su questo dispositivo.'); }
 }
 
 // ---- NOTE ----
