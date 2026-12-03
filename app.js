@@ -125,6 +125,7 @@ function renderAllenamento() {
       h += `<button data-g="${d.id}"><span class="g">${ESC(g)}</span><span class="n">${ESC(rest)}</span><span class="f">${ESC(d.focus)}</span></button>`;
     }
     h += `</div>`;
+    h += `<div class="card tools"><h2>🧰 Strumenti</h2><div class="tool-btns"><button data-tool="chrono">⏱ Cronometro</button><button data-tool="dischi">🏋️ Dischi</button><button data-tool="rm">📈 1RM</button></div></div>`;
     const c = DATA.allenamento.complementare;
     h += `<div class="card"><h2>${ESC(c.titolo)}</h2><div class="meta">${ESC(c.sottotitolo)}</div>`;
     for (const v of c.voci) h += `<div class="intg"><span class="n">${ESC(v.nome)}</span><span class="dose">${ESC(v.volume)} &middot; ${ESC(v.note)}</span></div>`;
@@ -147,6 +148,7 @@ function renderAllenamento() {
       renderAllenamento();
     });
     view().querySelectorAll('.daypick button').forEach(b => b.onclick = () => { selGiorno = DATA.allenamento.giorni.find(x => x.id === b.dataset.g); window.scrollTo(0, 0); renderAllenamento(); });
+    view().querySelectorAll('[data-tool]').forEach(b => b.onclick = () => { const t = b.dataset.tool; if (t === 'chrono') Timer.startChrono(); else if (t === 'dischi') toolDischi(); else tool1RM(); });
     return;
   }
   const d = selGiorno;
@@ -168,6 +170,8 @@ function exerciseCard(ex) {
   h += `<div class="ex-top"><div class="ex-img">${img}</div><div class="ex-info">`;
   h += `<div class="name">${ESC(ex.nome)}</div>`;
   if (ex.serie) h += `<div class="serie">${ESC(ex.serie)}</div>`;
+  const pr = exPR(ex);
+  if (pr != null) h += `<div class="pr">👑 Record: ${pr} kg</div>`;
   h += `</div></div>`;
   // Sessione di oggi: pesi registrati a voce ("Segna ...")
   const today = oggiLocale();
@@ -176,27 +180,116 @@ function exerciseCard(ex) {
   for (let i = 1; i <= nSer; i++) { const v = Store.v[`log|${today}|${ex.id}|s${i}`]; if (v) sess.push(`S${i} <b>${ESC(v)}</b>`); }
   if (sess.length) h += `<div class="sess-oggi">🎙 Oggi a voce: ${sess.join(' · ')}</div>`;
   if (ex.note) h += `<div class="ex-note">${ESC(ex.note)}</div>`;
-  h += `<div class="ex-rec"><label>Recupero</label><input type="text" data-f="recupero" placeholder="es. 90s" value="${ESC(displayVal(ex, 'recupero'))}" /></div>`;
+  h += `<div class="ex-rec"><label>Recupero</label><input type="text" data-f="recupero" placeholder="es. 90s" value="${ESC(displayVal(ex, 'recupero'))}" /><button type="button" class="rec-go">⏱ Avvia</button></div>`;
   h += `<div class="grid-title">Pesi &middot; settimana per settimana</div>`;
   h += `<div class="wrow ultimo"><span class="wlab">Ultimo</span><input type="text" data-f="ultimo" class="winput ref" placeholder="&mdash;" value="${ESC(displayVal(ex, 'ultimo'))}" /></div>`;
   for (let w = 1; w <= count; w++)
     h += `<div class="wrow"><span class="wlab">S${w}</span><input type="text" data-f="w${w}" class="winput" placeholder="&mdash;" value="${ESC(displayVal(ex, 'w' + w))}" /></div>`;
+  const vals = exSerieVals(ex);
+  if (vals.length >= 2) h += `<div class="grid-title">📈 Andamento</div>${sparkline(vals)}`;
   h += `<div class="saved-flash" data-flash="${ex.id}"></div></div>`;
   return h;
 }
 function wireExercise(root) {
   root.querySelectorAll('.ex input[data-f]').forEach(inp => {
     inp.addEventListener('change', () => {
-      const exId = inp.closest('.ex').dataset.ex;
-      Store.set(exId, inp.dataset.f, inp.value.trim());
-      flash(exId);
+      const exEl = inp.closest('.ex');
+      Store.set(exEl.dataset.ex, inp.dataset.f, inp.value.trim());
+      flash(exEl.dataset.ex);
+      // avvia il recupero automaticamente quando salvi il peso di una serie
+      if (inp.dataset.f[0] === 'w' && inp.value.trim()) {
+        const rec = exEl.querySelector('[data-f="recupero"]');
+        const sec = parseSec(rec ? rec.value : '');
+        if (sec > 0) Timer.startRest(sec);
+      }
     });
+  });
+  root.querySelectorAll('.rec-go').forEach(btn => btn.onclick = () => {
+    const rec = btn.closest('.ex').querySelector('[data-f="recupero"]');
+    Timer.startRest(parseSec(rec ? rec.value : '') || 90);
   });
 }
 function flash(exId) {
   const el = view().querySelector(`[data-flash="${exId}"]`);
   if (!el) return; el.textContent = cloudOn ? '✓ Salvato (sincronizzato)' : '✓ Salvato';
   clearTimeout(el._t); el._t = setTimeout(() => el.textContent = '', 1500);
+}
+
+// ---- TIMER (recupero automatico + cronometro) ----
+function parseSec(s) {
+  if (!s) return 0;
+  s = String(s).toLowerCase().trim();
+  let m = s.match(/(\d+)\s*[:'′]\s*(\d{1,2})/); if (m) return (+m[1]) * 60 + (+m[2]);
+  m = s.match(/(\d+)\s*m(?:in)?\s*(\d+)?/); if (m) return (+m[1]) * 60 + (m[2] ? +m[2] : 0);
+  m = s.match(/(\d+)\s*s/); if (m) return +m[1];
+  m = s.match(/(\d+(?:[.,]\d+)?)/); if (m) { const n = parseFloat(m[1].replace(',', '.')); return n <= 10 ? Math.round(n * 60) : Math.round(n); }
+  return 0;
+}
+const Timer = {
+  mode: null, remaining: 0, elapsed: 0, running: false, _iv: null, ctx: null,
+  _audio() { try { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); } catch {} },
+  startRest(sec) { if (!(sec > 0)) sec = 90; this._audio(); this.mode = 'rest'; this.remaining = sec; this.running = true; this._run(); },
+  startChrono() { this._audio(); this.mode = 'chrono'; this.elapsed = 0; this.running = true; this._run(); },
+  _run() { this.show(); clearInterval(this._iv); this._iv = setInterval(() => { if (!this.running) return; if (this.mode === 'rest') { this.remaining--; if (this.remaining <= 0) { this.remaining = 0; this._done(); } } else { this.elapsed++; } this._render(); }, 1000); this._render(); },
+  _done() { this.running = false; clearInterval(this._iv); this.beep(); const b = document.getElementById('timerbar'); if (b) b.classList.add('done'); try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch {} setTimeout(() => { if (this.mode === 'rest' && !this.running) this.hide(); }, 6000); },
+  pause() { this.running = !this.running; this._render(); },
+  add(s) { if (this.mode === 'rest') { this.remaining += s; this.running = true; const b = document.getElementById('timerbar'); if (b) b.classList.remove('done'); clearInterval(this._iv); this._run(); } },
+  stop() { this.running = false; clearInterval(this._iv); this.hide(); },
+  beep() { try { this._audio(); const ac = this.ctx; if (!ac) return; [[0, 880], [0.25, 1175], [0.5, 880]].forEach(([t, f]) => { const o = ac.createOscillator(), g = ac.createGain(); o.connect(g); g.connect(ac.destination); o.type = 'sine'; o.frequency.value = f; const st = ac.currentTime + t; g.gain.setValueAtTime(0.0001, st); g.gain.exponentialRampToValueAtTime(0.35, st + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, st + 0.22); o.start(st); o.stop(st + 0.24); }); } catch {} },
+  show() { let b = document.getElementById('timerbar'); if (!b) { b = document.createElement('div'); b.id = 'timerbar'; document.body.appendChild(b); } b.hidden = false; },
+  hide() { const b = document.getElementById('timerbar'); if (b) { b.hidden = true; b.classList.remove('done'); } this.mode = null; clearInterval(this._iv); },
+  _render() { const b = document.getElementById('timerbar'); if (!b || b.hidden) return; const v = this.mode === 'rest' ? this.remaining : this.elapsed; const mm = String(Math.floor(v / 60)).padStart(2, '0'); const ss = String(v % 60).padStart(2, '0'); b.innerHTML = `<div class="tb-l"><span class="tb-lab">${this.mode === 'rest' ? '⏱ Recupero' : '⏱ Cronometro'}</span><span class="tb-time">${mm}:${ss}</span></div><div class="tb-ctrl">${this.mode === 'rest' ? '<button data-act="add">+15s</button>' : ''}<button data-act="pause">${this.running ? '⏸' : '▶'}</button><button data-act="stop">✕</button></div>`; b.querySelectorAll('button').forEach(btn => btn.onclick = () => { const a = btn.dataset.act; if (a === 'add') this.add(15); else if (a === 'pause') this.pause(); else this.stop(); }); }
+};
+
+// ---- STRUMENTI (calcolatori) ----
+function openModal(title, body) {
+  let m = document.getElementById('modal'); if (!m) { m = document.createElement('div'); m.id = 'modal'; document.body.appendChild(m); }
+  m.innerHTML = `<div class="modal-card"><div class="modal-h"><h2>${title}</h2><button class="modal-x" aria-label="Chiudi">&times;</button></div><div class="modal-b">${body}</div></div>`;
+  m.hidden = false;
+  const close = () => { m.hidden = true; };
+  m.onclick = e => { if (e.target === m) close(); };
+  m.querySelector('.modal-x').onclick = close;
+  return m;
+}
+function toolDischi() {
+  const m = openModal('🏋️ Calcolatore dischi', `
+    <label class="lg-lab">Peso totale (kg)</label><input id="cd-peso" class="lg-inp" type="number" inputmode="decimal" placeholder="es. 100" />
+    <label class="lg-lab">Bilanciere (kg)</label><input id="cd-bar" class="lg-inp" type="number" inputmode="decimal" value="20" />
+    <button id="cd-go" class="lg-btn">Calcola</button><div id="cd-out" class="tool-out"></div>`);
+  const go = () => {
+    const tot = parseFloat(m.querySelector('#cd-peso').value), bar = parseFloat(m.querySelector('#cd-bar').value) || 20, out = m.querySelector('#cd-out');
+    if (!(tot > 0)) { out.innerHTML = ''; return; }
+    if (tot < bar) { out.innerHTML = '<div class="tool-res">Il peso è minore del bilanciere.</div>'; return; }
+    let per = (tot - bar) / 2; const used = [];
+    for (const p of [25, 20, 15, 10, 5, 2.5, 1.25]) while (per >= p - 1e-9) { used.push(p); per -= p; }
+    out.innerHTML = `<div class="tool-res">Per lato: <b>${used.length ? used.join(' + ') : '—'}</b> kg${per > 0.01 ? ` <span class="tool-warn">(restano ${Math.round(per * 100) / 100} kg)</span>` : ''}</div>`;
+  };
+  m.querySelector('#cd-go').onclick = go; m.querySelector('#cd-peso').addEventListener('input', go);
+}
+function tool1RM() {
+  const m = openModal('📈 Stima massimale (1RM)', `
+    <label class="lg-lab">Peso (kg)</label><input id="rm-w" class="lg-inp" type="number" inputmode="decimal" placeholder="es. 100" />
+    <label class="lg-lab">Ripetizioni</label><input id="rm-r" class="lg-inp" type="number" inputmode="numeric" placeholder="es. 8" />
+    <button id="rm-go" class="lg-btn">Calcola</button><div id="rm-out" class="tool-out"></div>`);
+  const go = () => {
+    const w = parseFloat(m.querySelector('#rm-w').value), r = parseInt(m.querySelector('#rm-r').value, 10), out = m.querySelector('#rm-out');
+    if (!(w > 0 && r > 0)) { out.innerHTML = ''; return; }
+    out.innerHTML = `<div class="tool-res">Massimale stimato: <b>${Math.round(w * (1 + r / 30) * 10) / 10} kg</b></div><div class="meta" style="margin-top:6px">Stima Epley, indicativa.</div>`;
+  };
+  m.querySelector('#rm-go').onclick = go; m.querySelector('#rm-w').addEventListener('input', go); m.querySelector('#rm-r').addEventListener('input', go);
+}
+
+// ---- PROGRESSI (record personale + grafico) ----
+function extractNums(t) { const o = []; if (t == null) return o; const m = String(t).match(/\d+(?:[.,]\d+)?/g); if (m) for (const x of m) { const v = parseFloat(x.replace(',', '.')); if (v > 0 && v < 1000) o.push(v); } return o; }
+function exSerieVals(ex) { const count = DATA.allenamento.settimaneCount || 4; const fields = ['ultimo']; for (let w = 1; w <= count; w++) fields.push('w' + w); const vals = []; for (const f of fields) { const nums = extractNums(displayVal(ex, f)); if (nums.length) vals.push(Math.max(...nums)); } return vals; }
+function exPR(ex) { const all = exSerieVals(ex).slice(); for (const k in Store.v) { if (k.startsWith('log|') && k.indexOf('|' + ex.id + '|') >= 0) all.push(...extractNums(Store.v[k])); } return all.length ? Math.max(...all) : null; }
+function sparkline(vals) {
+  if (!vals || vals.length < 2) return '';
+  const w = 260, h = 44, pad = 7, mn = Math.min(...vals), mx = Math.max(...vals), rng = (mx - mn) || 1;
+  const pts = vals.map((v, i) => [pad + i * (w - 2 * pad) / (vals.length - 1), h - pad - ((v - mn) / rng) * (h - 2 * pad)]);
+  const line = pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
+  const dots = pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6"/>`).join('');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${line}"/>${dots}</svg>`;
 }
 
 // ---- NOTE ----
