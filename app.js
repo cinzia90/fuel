@@ -125,7 +125,7 @@ function renderAllenamento() {
       h += `<button data-g="${d.id}"><span class="g">${ESC(g)}</span><span class="n">${ESC(rest)}</span><span class="f">${ESC(d.focus)}</span></button>`;
     }
     h += `</div>`;
-    h += `<div class="card tools"><h2>🧰 Strumenti</h2><div class="tool-btns"><button data-tool="chrono">⏱ Cronometro</button><button data-tool="dischi">🏋️ Dischi</button><button data-tool="rm">📈 1RM</button></div></div>`;
+    h += `<div class="card tools"><h2>⏱ Cronometro</h2><div class="tool-btns"><button data-tool="chrono">▶ Avvia cronometro</button></div></div>`;
     const c = DATA.allenamento.complementare;
     h += `<div class="card"><h2>${ESC(c.titolo)}</h2><div class="meta">${ESC(c.sottotitolo)}</div>`;
     for (const v of c.voci) h += `<div class="intg"><span class="n">${ESC(v.nome)}</span><span class="dose">${ESC(v.volume)} &middot; ${ESC(v.note)}</span></div>`;
@@ -148,7 +148,7 @@ function renderAllenamento() {
       renderAllenamento();
     });
     view().querySelectorAll('.daypick button').forEach(b => b.onclick = () => { selGiorno = DATA.allenamento.giorni.find(x => x.id === b.dataset.g); window.scrollTo(0, 0); renderAllenamento(); });
-    view().querySelectorAll('[data-tool]').forEach(b => b.onclick = () => { const t = b.dataset.tool; if (t === 'chrono') Timer.startChrono(); else if (t === 'dischi') toolDischi(); else tool1RM(); });
+    view().querySelectorAll('[data-tool]').forEach(b => b.onclick = () => Timer.startChrono());
     return;
   }
   const d = selGiorno;
@@ -240,44 +240,6 @@ const Timer = {
   hide() { const b = document.getElementById('timerbar'); if (b) { b.hidden = true; b.classList.remove('done'); } this.mode = null; clearInterval(this._iv); },
   _render() { const b = document.getElementById('timerbar'); if (!b || b.hidden) return; const v = this.mode === 'rest' ? this.remaining : this.elapsed; const mm = String(Math.floor(v / 60)).padStart(2, '0'); const ss = String(v % 60).padStart(2, '0'); b.innerHTML = `<div class="tb-l"><span class="tb-lab">${this.mode === 'rest' ? '⏱ Recupero' : '⏱ Cronometro'}</span><span class="tb-time">${mm}:${ss}</span></div><div class="tb-ctrl">${this.mode === 'rest' ? '<button data-act="add">+15s</button>' : ''}<button data-act="pause">${this.running ? '⏸' : '▶'}</button><button data-act="stop">✕</button></div>`; b.querySelectorAll('button').forEach(btn => btn.onclick = () => { const a = btn.dataset.act; if (a === 'add') this.add(15); else if (a === 'pause') this.pause(); else this.stop(); }); }
 };
-
-// ---- STRUMENTI (calcolatori) ----
-function openModal(title, body) {
-  let m = document.getElementById('modal'); if (!m) { m = document.createElement('div'); m.id = 'modal'; document.body.appendChild(m); }
-  m.innerHTML = `<div class="modal-card"><div class="modal-h"><h2>${title}</h2><button class="modal-x" aria-label="Chiudi">&times;</button></div><div class="modal-b">${body}</div></div>`;
-  m.hidden = false;
-  const close = () => { m.hidden = true; };
-  m.onclick = e => { if (e.target === m) close(); };
-  m.querySelector('.modal-x').onclick = close;
-  return m;
-}
-function toolDischi() {
-  const m = openModal('🏋️ Calcolatore dischi', `
-    <label class="lg-lab">Peso totale (kg)</label><input id="cd-peso" class="lg-inp" type="number" inputmode="decimal" placeholder="es. 100" />
-    <label class="lg-lab">Bilanciere (kg)</label><input id="cd-bar" class="lg-inp" type="number" inputmode="decimal" value="20" />
-    <button id="cd-go" class="lg-btn">Calcola</button><div id="cd-out" class="tool-out"></div>`);
-  const go = () => {
-    const tot = parseFloat(m.querySelector('#cd-peso').value), bar = parseFloat(m.querySelector('#cd-bar').value) || 20, out = m.querySelector('#cd-out');
-    if (!(tot > 0)) { out.innerHTML = ''; return; }
-    if (tot < bar) { out.innerHTML = '<div class="tool-res">Il peso è minore del bilanciere.</div>'; return; }
-    let per = (tot - bar) / 2; const used = [];
-    for (const p of [25, 20, 15, 10, 5, 2.5, 1.25]) while (per >= p - 1e-9) { used.push(p); per -= p; }
-    out.innerHTML = `<div class="tool-res">Per lato: <b>${used.length ? used.join(' + ') : '—'}</b> kg${per > 0.01 ? ` <span class="tool-warn">(restano ${Math.round(per * 100) / 100} kg)</span>` : ''}</div>`;
-  };
-  m.querySelector('#cd-go').onclick = go; m.querySelector('#cd-peso').addEventListener('input', go);
-}
-function tool1RM() {
-  const m = openModal('📈 Stima massimale (1RM)', `
-    <label class="lg-lab">Peso (kg)</label><input id="rm-w" class="lg-inp" type="number" inputmode="decimal" placeholder="es. 100" />
-    <label class="lg-lab">Ripetizioni</label><input id="rm-r" class="lg-inp" type="number" inputmode="numeric" placeholder="es. 8" />
-    <button id="rm-go" class="lg-btn">Calcola</button><div id="rm-out" class="tool-out"></div>`);
-  const go = () => {
-    const w = parseFloat(m.querySelector('#rm-w').value), r = parseInt(m.querySelector('#rm-r').value, 10), out = m.querySelector('#rm-out');
-    if (!(w > 0 && r > 0)) { out.innerHTML = ''; return; }
-    out.innerHTML = `<div class="tool-res">Massimale stimato: <b>${Math.round(w * (1 + r / 30) * 10) / 10} kg</b></div><div class="meta" style="margin-top:6px">Stima Epley, indicativa.</div>`;
-  };
-  m.querySelector('#rm-go').onclick = go; m.querySelector('#rm-w').addEventListener('input', go); m.querySelector('#rm-r').addEventListener('input', go);
-}
 
 // ---- PROGRESSI (record personale + grafico) ----
 function extractNums(t) { const o = []; if (t == null) return o; const m = String(t).match(/\d+(?:[.,]\d+)?/g); if (m) for (const x of m) { const v = parseFloat(x.replace(',', '.')); if (v > 0 && v < 1000) o.push(v); } return o; }
