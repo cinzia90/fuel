@@ -17,7 +17,10 @@
           "immagine": "img/exercises/Stiff-Legged_Dumbbell_Deadlift.jpg",
           "ultimo": "30 lat / 27,5 manubri (piu controllo)",
           "settimane": {
-            "1": "32.5/35"
+            "1": "32.5/35",
+            "2": "32.5/35",
+            "3": "35 (con barra 30 a lato)",
+            "4": "35 (con barra 30 a lato)"
           }
         },
         {
@@ -29,7 +32,10 @@
           "immagine": "img/exercises/Thigh_Abductor.jpg",
           "ultimo": "max 140 con 5",
           "settimane": {
-            "1": "max 140 con 7,5"
+            "1": "max 140 con 7,5",
+            "2": "max 140 con 7,5 con 30kg",
+            "3": "max 140 con 7,5 con 40kg",
+            "4": "max 140 con 7,5 con 40kg"
           }
         },
         {
@@ -41,7 +47,10 @@
           "immagine": "img/exercises/Leg_Press.jpg",
           "ultimo": "120 120 120",
           "settimane": {
-            "1": "140 140 150"
+            "1": "140 140 150",
+            "2": "140 140 140",
+            "3": "140",
+            "4": "150"
           }
         },
         {
@@ -53,7 +62,10 @@
           "immagine": "img/exercises/Kettlebell_One-Legged_Deadlift.jpg",
           "ultimo": "35",
           "settimane": {
-            "1": "35"
+            "1": "35",
+            "2": "35",
+            "3": "35",
+            "4": "35"
           }
         },
         {
@@ -65,7 +77,10 @@
           "immagine": "img/exercises/One-Legged_Cable_Kickback.jpg",
           "ultimo": "23,5",
           "settimane": {
-            "1": "23.5"
+            "1": "23.5",
+            "2": "23.5",
+            "3": "23,5",
+            "4": "23,5"
           }
         },
         {
@@ -77,7 +92,10 @@
           "immagine": "img/exercises/Seated_Leg_Curl.jpg",
           "ultimo": "35",
           "settimane": {
-            "1": "35"
+            "1": "35",
+            "2": "35",
+            "3": "35",
+            "4": "35"
           }
         }
       ]
@@ -96,7 +114,10 @@
           "immagine": "img/exercises/Wide-Grip_Lat_Pulldown.jpg",
           "ultimo": "61 - 40",
           "settimane": {
-            "1": "61-40"
+            "1": "61-40",
+            "2": "61-47",
+            "3": "61/54",
+            "4": "61/33"
           }
         },
         {
@@ -108,7 +129,10 @@
           "immagine": "img/exercises/Leverage_Iso_Row.jpg",
           "ultimo": "30 - 20",
           "settimane": {
-            "1": "40-20"
+            "1": "40-20",
+            "2": "40/20",
+            "3": "40/20",
+            "4": "45/25"
           }
         },
         {
@@ -120,7 +144,10 @@
           "immagine": "img/exercises/One_Arm_Lat_Pulldown.jpg",
           "ultimo": "30",
           "settimane": {
-            "1": "30"
+            "1": "30",
+            "2": "30",
+            "3": "39?",
+            "4": "39"
           }
         },
         {
@@ -132,7 +159,10 @@
           "immagine": "img/exercises/Side_Lateral_Raise.jpg",
           "ultimo": "15",
           "settimane": {
-            "1": "15"
+            "1": "15",
+            "2": "15",
+            "3": "15",
+            "4": ""
           }
         },
         {
@@ -144,7 +174,10 @@
           "immagine": "img/exercises/Smith_Machine_Overhead_Shoulder_Press.jpg",
           "ultimo": "15",
           "settimane": {
-            "1": "15"
+            "1": "25 (shoulder)",
+            "2": "25 (shoulder)",
+            "3": "25 (shoulder)",
+            "4": "20 (shoulder)"
           }
         },
         {
@@ -156,7 +189,10 @@
           "immagine": "img/exercises/Side_Lateral_Raise.jpg",
           "ultimo": "26",
           "settimane": {
-            "1": "26"
+            "1": "26",
+            "2": "26",
+            "3": "26",
+            "4": "26"
           }
         },
         {
@@ -169,7 +205,10 @@
           "immagine": "img/exercises/Triceps_Pushdown.jpg",
           "ultimo": "54",
           "settimane": {
-            "1": "54"
+            "1": "54",
+            "2": "54",
+            "3": "54",
+            "4": "54"
           }
         },
         {
@@ -182,7 +221,10 @@
           "immagine": "img/exercises/Standing_Biceps_Cable_Curl.jpg",
           "ultimo": "54",
           "settimane": {
-            "1": "54"
+            "1": "54",
+            "2": "54",
+            "3": "54",
+            "4": "54"
           }
         }
       ]
@@ -202,7 +244,9 @@
           "ultimo": "120",
           "settimane": {
             "1": "125 lenti",
-            "2": "160 con elastico - 140 prova"
+            "2": "160 con elastico - 140 prova",
+            "3": "140 lenti",
+            "4": "140 lenti"
           }
         },
         {
@@ -215,7 +259,9 @@
           "ultimo": "30 (lenti)",
           "settimane": {
             "1": "30 lenti",
-            "2": "35 x8 o 32.5 prova"
+            "2": "35 x8 o 32.5 prova",
+            "3": "35 x8",
+            "4": "35"
           }
         },
         {
@@ -228,7 +274,9 @@
           "ultimo": "60",
           "settimane": {
             "1": "60",
-            "2": "70 (prova) ma meglio 50 molto giu"
+            "2": "70 (prova) ma meglio 50 molto giu",
+            "3": "64 e scendo giu",
+            "4": "70"
           }
         },
         {
@@ -241,7 +289,9 @@
           "ultimo": "max 145 con 0",
           "settimane": {
             "1": "max 145 con 7,5",
-            "2": "max 145 con 7,5"
+            "2": "max 145 con 7,5",
+            "3": "max 145 con 7,5 e 20kg",
+            "4": "max 145 con 7,5 e 20kg"
           }
         },
         {
@@ -253,7 +303,10 @@
           "immagine": "img/exercises/Barbell_Hip_Thrust.jpg",
           "ultimo": "40",
           "settimane": {
-            "1": "40"
+            "1": "40",
+            "2": "40",
+            "3": "50",
+            "4": ""
           }
         },
         {
@@ -265,7 +318,10 @@
           "immagine": "img/exercises/One-Legged_Cable_Kickback.jpg",
           "ultimo": "23,5",
           "settimane": {
-            "1": "26"
+            "1": "26",
+            "2": "26",
+            "3": "56 primi cavi",
+            "4": ""
           }
         }
       ]
@@ -284,7 +340,10 @@
           "immagine": "img/exercises/Side_Lateral_Raise.jpg",
           "ultimo": "26",
           "settimane": {
-            "1": "26"
+            "1": "26",
+            "2": "26",
+            "3": "26",
+            "4": "25"
           }
         },
         {
@@ -296,7 +355,10 @@
           "immagine": "img/exercises/Dumbbell_Shoulder_Press.jpg",
           "ultimo": "12,5 (dolore) - prima 17,5",
           "settimane": {
-            "1": "17,5"
+            "1": "17,5",
+            "2": "17.5",
+            "3": "17.5",
+            "4": "17.5"
           }
         },
         {
@@ -308,7 +370,10 @@
           "immagine": "img/exercises/Side_Lateral_Raise.jpg",
           "ultimo": "10 (dolore) - prima 12,5",
           "settimane": {
-            "2": "12.5"
+            "1": "12.5",
+            "2": "12.5",
+            "3": "12.5",
+            "4": "12.5"
           }
         },
         {
@@ -319,7 +384,12 @@
           "recupero": "",
           "immagine": "img/exercises/Bent_Over_Barbell_Row.jpg",
           "ultimo": "15 a lato, prova ad alzare",
-          "settimane": {}
+          "settimane": {
+            "1": "20",
+            "2": "20",
+            "3": "20",
+            "4": "20"
+          }
         },
         {
           "id": "g4-e5",
@@ -330,7 +400,10 @@
           "immagine": "img/exercises/Seated_Cable_Rows.jpg",
           "ultimo": "54 (non singolo)",
           "settimane": {
-            "1": "54"
+            "1": "54",
+            "2": "54",
+            "3": "54",
+            "4": "54"
           }
         },
         {
@@ -342,7 +415,10 @@
           "immagine": "img/exercises/Wide-Grip_Lat_Pulldown.jpg",
           "ultimo": "54",
           "settimane": {
-            "1": "54"
+            "1": "54",
+            "2": "54",
+            "3": "54",
+            "4": "54"
           }
         },
         {
@@ -353,7 +429,12 @@
           "recupero": "",
           "immagine": "img/exercises/Incline_Dumbbell_Curl.jpg",
           "ultimo": "10",
-          "settimane": {}
+          "settimane": {
+            "1": "10",
+            "2": "10",
+            "3": "10",
+            "4": "10"
+          }
         },
         {
           "id": "g4-e8",
@@ -363,7 +444,12 @@
           "recupero": "",
           "immagine": "img/exercises/Cable_One_Arm_Tricep_Extension.jpg",
           "ultimo": "",
-          "settimane": {}
+          "settimane": {
+            "1": "10",
+            "2": "10",
+            "3": "10",
+            "4": "10"
+          }
         }
       ]
     }
@@ -375,7 +461,7 @@
       {
         "id": "c-cardio",
         "nome": "Cardio",
-        "note": "30 min a digiuno, tutti i giorni tranne la domenica",
+        "note": "30 min a digiuno tutti i giorni tranne la domenica, piu 20 min post allenamento",
         "volume": "30 min"
       },
       {
