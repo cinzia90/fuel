@@ -4,7 +4,7 @@
   "giorni": {
     "A": {
       "nome": "Giorno A - Alto",
-      "sottotitolo": "Carboidrati alti - 1 giorno ogni 4",
+      "sottotitolo": "Carboidrati alti - solo la domenica",
       "pasti": [
         {
           "id": "colazione",
@@ -38,7 +38,7 @@
     },
     "B": {
       "nome": "Giorno B - Basso",
-      "sottotitolo": "Carboidrati bassi - 3 giorni ogni 4",
+      "sottotitolo": "Carboidrati bassi - tutti i giorni tranne la domenica",
       "pasti": [
         {
           "id": "colazione",

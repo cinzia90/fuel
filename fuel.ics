@@ -12,32 +12,32 @@ UID:fuel-cinzia-1@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261026T073000
 DTEND:20261026T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-2@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261026T103000
 DTEND:20261026T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-3@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261026T130000
 DTEND:20261026T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-4@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261026T200000
 DTEND:20261026T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-5@cinzia90.github.io
@@ -164,32 +164,32 @@ UID:fuel-cinzia-20@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261030T073000
 DTEND:20261030T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-21@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261030T103000
 DTEND:20261030T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-22@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261030T130000
 DTEND:20261030T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-23@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261030T200000
 DTEND:20261030T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-24@cinzia90.github.io
@@ -236,32 +236,32 @@ UID:fuel-cinzia-29@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261101T073000
 DTEND:20261101T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-30@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261101T103000
 DTEND:20261101T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-31@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261101T130000
 DTEND:20261101T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-32@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261101T200000
 DTEND:20261101T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-33@cinzia90.github.io
@@ -308,32 +308,32 @@ UID:fuel-cinzia-38@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261103T073000
 DTEND:20261103T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-39@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261103T103000
 DTEND:20261103T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-40@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261103T130000
 DTEND:20261103T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-41@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261103T200000
 DTEND:20261103T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-42@cinzia90.github.io
@@ -460,64 +460,64 @@ UID:fuel-cinzia-57@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261107T073000
 DTEND:20261107T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-58@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261107T103000
 DTEND:20261107T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-59@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261107T130000
 DTEND:20261107T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-60@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261107T200000
 DTEND:20261107T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-61@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261108T073000
 DTEND:20261108T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-62@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261108T103000
 DTEND:20261108T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-63@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261108T130000
 DTEND:20261108T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-64@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261108T200000
 DTEND:20261108T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-65@cinzia90.github.io
@@ -604,32 +604,32 @@ UID:fuel-cinzia-75@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261111T073000
 DTEND:20261111T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-76@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261111T103000
 DTEND:20261111T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-77@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261111T130000
 DTEND:20261111T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-78@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261111T200000
 DTEND:20261111T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-79@cinzia90.github.io
@@ -892,32 +892,32 @@ UID:fuel-cinzia-111@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261119T073000
 DTEND:20261119T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-112@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261119T103000
 DTEND:20261119T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-113@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261119T130000
 DTEND:20261119T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-114@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261119T200000
 DTEND:20261119T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-115@cinzia90.github.io
@@ -1004,64 +1004,64 @@ UID:fuel-cinzia-125@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261122T073000
 DTEND:20261122T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-126@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261122T103000
 DTEND:20261122T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-127@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261122T130000
 DTEND:20261122T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-128@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261122T200000
 DTEND:20261122T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-129@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261123T073000
 DTEND:20261123T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-130@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261123T103000
 DTEND:20261123T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-131@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261123T130000
 DTEND:20261123T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-132@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261123T200000
 DTEND:20261123T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-133@cinzia90.github.io
@@ -1188,32 +1188,32 @@ UID:fuel-cinzia-148@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261127T073000
 DTEND:20261127T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-149@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261127T103000
 DTEND:20261127T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-150@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261127T130000
 DTEND:20261127T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-151@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261127T200000
 DTEND:20261127T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-152@cinzia90.github.io
@@ -1260,32 +1260,32 @@ UID:fuel-cinzia-157@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261129T073000
 DTEND:20261129T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-158@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261129T103000
 DTEND:20261129T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-159@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261129T130000
 DTEND:20261129T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-160@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261129T200000
 DTEND:20261129T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-161@cinzia90.github.io
@@ -1332,32 +1332,32 @@ UID:fuel-cinzia-166@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261201T073000
 DTEND:20261201T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-167@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261201T103000
 DTEND:20261201T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-168@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261201T130000
 DTEND:20261201T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-169@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261201T200000
 DTEND:20261201T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-170@cinzia90.github.io
@@ -1484,64 +1484,64 @@ UID:fuel-cinzia-185@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261205T073000
 DTEND:20261205T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-186@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261205T103000
 DTEND:20261205T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-187@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261205T130000
 DTEND:20261205T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-188@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261205T200000
 DTEND:20261205T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-189@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261206T073000
 DTEND:20261206T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-190@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261206T103000
 DTEND:20261206T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-191@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261206T130000
 DTEND:20261206T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-192@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261206T200000
 DTEND:20261206T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-193@cinzia90.github.io
@@ -1628,32 +1628,32 @@ UID:fuel-cinzia-203@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261209T073000
 DTEND:20261209T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-204@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261209T103000
 DTEND:20261209T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-205@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261209T130000
 DTEND:20261209T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-206@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261209T200000
 DTEND:20261209T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-207@cinzia90.github.io
@@ -1916,32 +1916,32 @@ UID:fuel-cinzia-239@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261217T073000
 DTEND:20261217T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-240@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261217T103000
 DTEND:20261217T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-241@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261217T130000
 DTEND:20261217T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-242@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261217T200000
 DTEND:20261217T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-243@cinzia90.github.io
@@ -2028,64 +2028,64 @@ UID:fuel-cinzia-253@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261220T073000
 DTEND:20261220T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-254@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261220T103000
 DTEND:20261220T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-255@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261220T130000
 DTEND:20261220T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-256@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261220T200000
 DTEND:20261220T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-257@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261221T073000
 DTEND:20261221T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-258@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261221T103000
 DTEND:20261221T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-259@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261221T130000
 DTEND:20261221T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-260@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261221T200000
 DTEND:20261221T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-261@cinzia90.github.io
@@ -2212,32 +2212,32 @@ UID:fuel-cinzia-276@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261225T073000
 DTEND:20261225T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-277@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261225T103000
 DTEND:20261225T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-278@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261225T130000
 DTEND:20261225T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-279@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261225T200000
 DTEND:20261225T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-280@cinzia90.github.io
@@ -2284,32 +2284,32 @@ UID:fuel-cinzia-285@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261227T073000
 DTEND:20261227T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-286@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261227T103000
 DTEND:20261227T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-287@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261227T130000
 DTEND:20261227T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-288@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261227T200000
 DTEND:20261227T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-289@cinzia90.github.io
@@ -2356,32 +2356,32 @@ UID:fuel-cinzia-294@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261229T073000
 DTEND:20261229T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-295@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261229T103000
 DTEND:20261229T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-296@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261229T130000
 DTEND:20261229T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-297@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20261229T200000
 DTEND:20261229T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-298@cinzia90.github.io
@@ -2508,64 +2508,64 @@ UID:fuel-cinzia-313@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270102T073000
 DTEND:20270102T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-314@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270102T103000
 DTEND:20270102T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-315@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270102T130000
 DTEND:20270102T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-316@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270102T200000
 DTEND:20270102T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-317@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270103T073000
 DTEND:20270103T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-318@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270103T103000
 DTEND:20270103T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-319@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270103T130000
 DTEND:20270103T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-320@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270103T200000
 DTEND:20270103T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-321@cinzia90.github.io
@@ -2652,32 +2652,32 @@ UID:fuel-cinzia-331@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270106T073000
 DTEND:20270106T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-332@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270106T103000
 DTEND:20270106T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-333@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270106T130000
 DTEND:20270106T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-334@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270106T200000
 DTEND:20270106T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-335@cinzia90.github.io
@@ -2940,32 +2940,32 @@ UID:fuel-cinzia-367@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270114T073000
 DTEND:20270114T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-368@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270114T103000
 DTEND:20270114T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-369@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270114T130000
 DTEND:20270114T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-370@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270114T200000
 DTEND:20270114T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-371@cinzia90.github.io
@@ -3052,64 +3052,64 @@ UID:fuel-cinzia-381@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270117T073000
 DTEND:20270117T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-382@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270117T103000
 DTEND:20270117T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-383@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270117T130000
 DTEND:20270117T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-384@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270117T200000
 DTEND:20270117T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-385@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270118T073000
 DTEND:20270118T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-386@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270118T103000
 DTEND:20270118T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-387@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270118T130000
 DTEND:20270118T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-388@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270118T200000
 DTEND:20270118T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-389@cinzia90.github.io
@@ -3236,32 +3236,32 @@ UID:fuel-cinzia-404@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270122T073000
 DTEND:20270122T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-405@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270122T103000
 DTEND:20270122T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-406@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270122T130000
 DTEND:20270122T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-407@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270122T200000
 DTEND:20270122T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-408@cinzia90.github.io
@@ -3308,32 +3308,32 @@ UID:fuel-cinzia-413@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270124T073000
 DTEND:20270124T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-414@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270124T103000
 DTEND:20270124T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-415@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270124T130000
 DTEND:20270124T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-416@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270124T200000
 DTEND:20270124T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-417@cinzia90.github.io
@@ -3380,32 +3380,32 @@ UID:fuel-cinzia-422@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270126T073000
 DTEND:20270126T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-423@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270126T103000
 DTEND:20270126T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-424@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270126T130000
 DTEND:20270126T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-425@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270126T200000
 DTEND:20270126T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-426@cinzia90.github.io
@@ -3532,64 +3532,64 @@ UID:fuel-cinzia-441@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270130T073000
 DTEND:20270130T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-442@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270130T103000
 DTEND:20270130T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-443@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270130T130000
 DTEND:20270130T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-444@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270130T200000
 DTEND:20270130T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-445@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270131T073000
 DTEND:20270131T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-446@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270131T103000
 DTEND:20270131T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-447@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270131T130000
 DTEND:20270131T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-448@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270131T200000
 DTEND:20270131T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-449@cinzia90.github.io
@@ -3676,32 +3676,32 @@ UID:fuel-cinzia-459@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270203T073000
 DTEND:20270203T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-460@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270203T103000
 DTEND:20270203T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-461@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270203T130000
 DTEND:20270203T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-462@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270203T200000
 DTEND:20270203T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-463@cinzia90.github.io
@@ -3964,32 +3964,32 @@ UID:fuel-cinzia-495@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270211T073000
 DTEND:20270211T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-496@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270211T103000
 DTEND:20270211T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-497@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270211T130000
 DTEND:20270211T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-498@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270211T200000
 DTEND:20270211T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-499@cinzia90.github.io
@@ -4076,64 +4076,64 @@ UID:fuel-cinzia-509@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270214T073000
 DTEND:20270214T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-510@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270214T103000
 DTEND:20270214T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-511@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270214T130000
 DTEND:20270214T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-512@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270214T200000
 DTEND:20270214T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-513@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270215T073000
 DTEND:20270215T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-514@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270215T103000
 DTEND:20270215T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-515@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270215T130000
 DTEND:20270215T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-516@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270215T200000
 DTEND:20270215T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-517@cinzia90.github.io
@@ -4260,32 +4260,32 @@ UID:fuel-cinzia-532@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270219T073000
 DTEND:20270219T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-533@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270219T103000
 DTEND:20270219T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-534@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270219T130000
 DTEND:20270219T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-535@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270219T200000
 DTEND:20270219T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-536@cinzia90.github.io
@@ -4332,32 +4332,32 @@ UID:fuel-cinzia-541@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270221T073000
 DTEND:20270221T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-542@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270221T103000
 DTEND:20270221T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-543@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270221T130000
 DTEND:20270221T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-544@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270221T200000
 DTEND:20270221T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-545@cinzia90.github.io
@@ -4404,32 +4404,32 @@ UID:fuel-cinzia-550@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270223T073000
 DTEND:20270223T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-551@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270223T103000
 DTEND:20270223T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-552@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270223T130000
 DTEND:20270223T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-553@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270223T200000
 DTEND:20270223T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-554@cinzia90.github.io
@@ -4556,64 +4556,64 @@ UID:fuel-cinzia-569@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270227T073000
 DTEND:20270227T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-570@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270227T103000
 DTEND:20270227T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-571@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270227T130000
 DTEND:20270227T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-572@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270227T200000
 DTEND:20270227T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-573@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270228T073000
 DTEND:20270228T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-574@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270228T103000
 DTEND:20270228T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-575@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270228T130000
 DTEND:20270228T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-576@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270228T200000
 DTEND:20270228T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-577@cinzia90.github.io
@@ -4700,32 +4700,32 @@ UID:fuel-cinzia-587@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270303T073000
 DTEND:20270303T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-588@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270303T103000
 DTEND:20270303T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-589@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270303T130000
 DTEND:20270303T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-590@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270303T200000
 DTEND:20270303T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-591@cinzia90.github.io
@@ -4988,32 +4988,32 @@ UID:fuel-cinzia-623@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270311T073000
 DTEND:20270311T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-624@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270311T103000
 DTEND:20270311T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-625@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270311T130000
 DTEND:20270311T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-626@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270311T200000
 DTEND:20270311T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-627@cinzia90.github.io
@@ -5100,64 +5100,64 @@ UID:fuel-cinzia-637@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270314T073000
 DTEND:20270314T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-638@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270314T103000
 DTEND:20270314T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-639@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270314T130000
 DTEND:20270314T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-640@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270314T200000
 DTEND:20270314T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-641@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270315T073000
 DTEND:20270315T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-642@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270315T103000
 DTEND:20270315T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-643@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270315T130000
 DTEND:20270315T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-644@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270315T200000
 DTEND:20270315T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-645@cinzia90.github.io
@@ -5284,32 +5284,32 @@ UID:fuel-cinzia-660@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270319T073000
 DTEND:20270319T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-661@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270319T103000
 DTEND:20270319T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-662@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270319T130000
 DTEND:20270319T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-663@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270319T200000
 DTEND:20270319T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-664@cinzia90.github.io
@@ -5356,32 +5356,32 @@ UID:fuel-cinzia-669@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270321T073000
 DTEND:20270321T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-670@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270321T103000
 DTEND:20270321T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-671@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270321T130000
 DTEND:20270321T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-672@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270321T200000
 DTEND:20270321T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-673@cinzia90.github.io
@@ -5428,32 +5428,32 @@ UID:fuel-cinzia-678@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270323T073000
 DTEND:20270323T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-679@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270323T103000
 DTEND:20270323T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-680@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270323T130000
 DTEND:20270323T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-681@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270323T200000
 DTEND:20270323T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-682@cinzia90.github.io
@@ -5580,64 +5580,64 @@ UID:fuel-cinzia-697@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270327T073000
 DTEND:20270327T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-698@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270327T103000
 DTEND:20270327T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-699@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270327T130000
 DTEND:20270327T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-700@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270327T200000
 DTEND:20270327T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-701@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270328T073000
 DTEND:20270328T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-702@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270328T103000
 DTEND:20270328T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-703@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270328T130000
 DTEND:20270328T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-704@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270328T200000
 DTEND:20270328T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-705@cinzia90.github.io
@@ -5724,32 +5724,32 @@ UID:fuel-cinzia-715@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270331T073000
 DTEND:20270331T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-716@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270331T103000
 DTEND:20270331T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-717@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270331T130000
 DTEND:20270331T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-718@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270331T200000
 DTEND:20270331T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-719@cinzia90.github.io
@@ -6012,32 +6012,32 @@ UID:fuel-cinzia-751@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270408T073000
 DTEND:20270408T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-752@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270408T103000
 DTEND:20270408T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-753@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270408T130000
 DTEND:20270408T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-754@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270408T200000
 DTEND:20270408T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-755@cinzia90.github.io
@@ -6124,64 +6124,64 @@ UID:fuel-cinzia-765@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270411T073000
 DTEND:20270411T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-766@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270411T103000
 DTEND:20270411T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-767@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270411T130000
 DTEND:20270411T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-768@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270411T200000
 DTEND:20270411T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-769@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270412T073000
 DTEND:20270412T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-770@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270412T103000
 DTEND:20270412T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-771@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270412T130000
 DTEND:20270412T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-772@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270412T200000
 DTEND:20270412T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-773@cinzia90.github.io
@@ -6308,32 +6308,32 @@ UID:fuel-cinzia-788@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270416T073000
 DTEND:20270416T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-789@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270416T103000
 DTEND:20270416T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-790@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270416T130000
 DTEND:20270416T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-791@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270416T200000
 DTEND:20270416T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-792@cinzia90.github.io
@@ -6380,32 +6380,32 @@ UID:fuel-cinzia-797@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270418T073000
 DTEND:20270418T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-798@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270418T103000
 DTEND:20270418T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-799@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270418T130000
 DTEND:20270418T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-800@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270418T200000
 DTEND:20270418T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-801@cinzia90.github.io
@@ -6452,32 +6452,32 @@ UID:fuel-cinzia-806@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270420T073000
 DTEND:20270420T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-807@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270420T103000
 DTEND:20270420T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-808@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270420T130000
 DTEND:20270420T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-809@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270420T200000
 DTEND:20270420T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-810@cinzia90.github.io
@@ -6604,64 +6604,64 @@ UID:fuel-cinzia-825@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270424T073000
 DTEND:20270424T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-826@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270424T103000
 DTEND:20270424T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-827@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270424T130000
 DTEND:20270424T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-828@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270424T200000
 DTEND:20270424T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-829@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270425T073000
 DTEND:20270425T080000
-SUMMARY:Colazione · Giorno B
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno A
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-830@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270425T103000
 DTEND:20270425T110000
-SUMMARY:Spuntino · Giorno B
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Spuntino · Giorno A
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-831@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270425T130000
 DTEND:20270425T133000
-SUMMARY:Pranzo · Giorno B
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
+SUMMARY:Pranzo · Giorno A
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-832@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270425T200000
 DTEND:20270425T203000
-SUMMARY:Cena · Giorno B
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno A
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-833@cinzia90.github.io
@@ -6748,32 +6748,32 @@ UID:fuel-cinzia-843@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270428T073000
 DTEND:20270428T080000
-SUMMARY:Colazione · Giorno A
-DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 50g crema di riso / 50g riso / 50g gallette / 60g farina d'avena\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
+SUMMARY:Colazione · Giorno B
+DESCRIPTION:PROTEINE: 150g albume / 20g proteine in polvere / 150g yogurt greco 0%\nCARBOIDRATI: 30g gallette / 30g crema di riso\nGRASSI: 20g burro d'arachidi / 20g frutta secca / 10g olio EVO
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-844@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270428T103000
 DTEND:20270428T110000
-SUMMARY:Spuntino · Giorno A
-DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 50g crema di riso / 50g gallette / 50g cornflakes
+SUMMARY:Spuntino · Giorno B
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 1 banana\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-845@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270428T130000
 DTEND:20270428T133000
-SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+SUMMARY:Pranzo · Giorno B
+DESCRIPTION:PROTEINE: 20g proteine in polvere\nCARBOIDRATI: 40g crema di riso / 40g gallette / 40g cornflakes
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-846@cinzia90.github.io
 DTSTAMP:20261127T000000Z
 DTSTART:20270428T200000
 DTEND:20270428T203000
-SUMMARY:Cena · Giorno A
-DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 40g riso / 40g gallette / 40g crema di riso / 50g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
+SUMMARY:Cena · Giorno B
+DESCRIPTION:PROTEINE: 100g pollo / 200g albume / 200g yogurt / 120g platessa / 120g merluzzo\nCARBOIDRATI: 30g riso / 30g gallette / 30g crema di riso / 40g pane\nGRASSI: 15g olio EVO / 30g burro d'arachidi / 30g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-847@cinzia90.github.io

@@ -1,12 +1,10 @@
 {
   "descrizione": "Ciclizzazione dei carboidrati. Giorni di tipo A (alto) e B (basso).",
-  "schema": "B.B.B.A (3 giorni bassi + 1 alto), si ripete",
+  "schema": "Domenica ALTA · tutti gli altri giorni BASSI (settimanale fisso)",
   "regola": {
-    "dataAncora": "2026-10-26",
-    "tipoAncora": "A",
-    "pattern": ["A", "B", "B", "B"],
-    "nota": "Il tipo del giorno = pattern[(giorni_dalla_dataAncora) mod 4]. Cosi il calcolo continua anche oltre il range dei PDF. Ogni mese la dataAncora/pattern vengono aggiornati dai nuovi PDF."
+    "modo": "settimanale",
+    "giorniAlti": [0],
+    "nota": "giorniAlti usa la numerazione JS getDay(): 0=domenica, 1=lunedi ... 6=sabato. Giorno A (alto) = giorni elencati in giorniAlti; B (basso) = tutti gli altri. Regola aggiornata il 15/12/2026: unico giorno alto = domenica."
   },
-  "rangeDefinito": { "da": "2026-10-26", "a": "2027-01-03" },
-  "fonte": "Calendario_Ciclizzazione.pdf (26/10/2026 - 03/01/2027)"
+  "fonte": "Piano aggiornato (email Cinzia): domenica alta, resto della settimana basso"
 }

@@ -108,7 +108,7 @@ function giornoCard(g) {
 }
 let aliBody = '';
 aliBody += `<h2 class="sec">Ciclizzazione dei carboidrati <span class="tag">${esc(cic.schema || '')}</span></h2>`;
-aliBody += `<div class="note-im">${esc(cic.descrizione || '')} Il giorno <b>A</b> (alto) e il giorno <b>B</b> (basso) seguono il calendario allegato.</div>`;
+aliBody += `<div class="note-im">${esc(cic.descrizione || '')} Schema attuale: <b>${esc(cic.schema || '')}</b>.</div>`;
 aliBody += `<h2 class="sec">I pasti</h2>`;
 aliBody += giornoCard(ali.giorni.A);
 aliBody += giornoCard(ali.giorni.B);

@@ -29,8 +29,18 @@ function build(nome, dataDir, siriDir, icsPath) {
   const alle = R('allenamento.json');
   const integ = R('integrazione.json');
 
-  const anc = new Date(cic.dataAncora + 'T00:00:00');
-  const tipo = d => { const g = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - anc) / 86400000); return cic.pattern[((g % cic.pattern.length) + cic.pattern.length) % cic.pattern.length]; };
+  // tipo(d) = 'A' (alto) o 'B' (basso).
+  // Due modalita supportate:
+  //  - settimanale fisso: regola.giorniAlti = elenco di giorni JS getDay() (0=dom) che sono ALTI.
+  //  - ciclo mobile: regola.pattern + dataAncora (vecchio schema B.B.B.A che scorre).
+  let tipo;
+  if (Array.isArray(cic.giorniAlti)) {
+    const alti = cic.giorniAlti;
+    tipo = d => (alti.includes(d.getDay()) ? 'A' : 'B');
+  } else {
+    const anc = new Date(cic.dataAncora + 'T00:00:00');
+    tipo = d => { const g = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - anc) / 86400000); return cic.pattern[((g % cic.pattern.length) + cic.pattern.length) % cic.pattern.length]; };
+  }
 
   function pasto(t, id, etich) { const c = ali.giorni[t].pasti.find(p => p.id === id); if (!c) return `${etich}: non previsto.`; let s = `${etich}, giorno ${t}. Proteine: ${macro(c.proteine)}. Carboidrati: ${macro(c.carboidrati)}.`; if (c.grassi.length) s += ` Grassi: ${macro(c.grassi)}.`; return s; }
   function allenTxt(d) {
