@@ -1,0 +1,44 @@
+# ============================================================================
+# FuelWatch -> PROVA DI COMPILAZIONE  (GRATIS, nessun account a pagamento)
+# ----------------------------------------------------------------------------
+# Serve SOLO a controllare che il codice dell'app compili senza errori.
+# NON firma e NON installa niente: niente segreti, niente 99 euro.
+# Parte da sola a ogni modifica (push) e si puo' lanciare a mano da "Actions".
+# Se diventa verde = il codice e' sano. Quando pagheremo i 99 euro, la
+# consegna su TestFlight (testflight.yml) partira' gia' avvantaggiata.
+# ============================================================================
+name: FuelWatch - Prova compilazione (gratis)
+
+on:
+  push:
+    paths:
+      - 'FuelWatch/**'
+      - '.github/workflows/build-check.yml'
+  workflow_dispatch:        # avvio manuale dal sito di GitHub
+
+jobs:
+  build-check:
+    runs-on: macos-14       # Mac in cloud fornito gratis da GitHub
+    timeout-minutes: 30
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+
+      - name: Installa XcodeGen
+        run: brew install xcodegen
+
+      - name: Genera il progetto Xcode
+        working-directory: FuelWatch
+        run: xcodegen generate
+
+      - name: Compila per il Simulatore (senza firma)
+        working-directory: FuelWatch
+        run: |
+          # Prende un qualunque simulatore di Apple Watch disponibile sul runner.
+          xcodebuild \
+            -project FuelWatch.xcodeproj \
+            -scheme FuelWatch \
+            -configuration Debug \
+            -destination 'generic/platform=watchOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
