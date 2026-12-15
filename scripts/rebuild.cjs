@@ -143,7 +143,12 @@ function build(nome, dataDir, siriDir, icsPath) {
     if (gid) { const g = alle.giorni.find(x => x.id === gid); if (g) ev += `BEGIN:VEVENT\nUID:${U()}\nDTSTAMP:${stampz}\nDTSTART:${dtloc(day, 18, 0)}\nDTEND:${dtloc(day, 19, 30)}\nSUMMARY:${esc('\ud83c\udfcb ' + g.nome)}\nDESCRIPTION:${esc(g.esercizi.map(e => `- ${e.nome}${e.serie ? ' (' + e.serie + ')' : ''}`).join('\n'))}\nEND:VEVENT\n`; }
   }
   const icsStr = `BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Fuel//IT\nCALSCALE:GREGORIAN\nMETHOD:PUBLISH\nX-WR-CALNAME:Fuel \u2013 ${nome}\nX-WR-TIMEZONE:Europe/Rome\nREFRESH-INTERVAL;VALUE=DURATION:PT12H\nX-PUBLISHED-TTL:PT12H\n${ev}END:VCALENDAR\n`;
-  fs.writeFileSync(icsPath, icsStr.replace(/\n/g, '\r\n'));
+  const icsOut = icsStr.replace(/\n/g, '\r\n');
+  fs.writeFileSync(icsPath, icsOut);
+  // Alias dentro la cartella dati (per Cinzia: data/fuel.ics), cosi il link del
+  // pulsante nell'app (base + 'fuel.ics') funziona oltre a quello in root.
+  const altIcs = path.join(dataDir, 'fuel.ics');
+  if (path.resolve(altIcs) !== path.resolve(icsPath)) fs.writeFileSync(altIcs, icsOut);
 
   console.log(`[${nome}] ${n} giorni Siri + fuel.ics (${(icsStr.match(/BEGIN:VEVENT/g) || []).length} eventi)`);
 }
