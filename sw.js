@@ -1,6 +1,6 @@
 // Service worker Fuel: app installabile e usabile offline.
 // Bump CACHE a ogni modifica dei file per forzare l'aggiornamento.
-const CACHE = 'fuel-v9';
+const CACHE = 'fuel-v10';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './config.js',
   './manifest.webmanifest', './brand/logo.png',

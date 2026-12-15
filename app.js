@@ -60,6 +60,11 @@ async function loadData() {
 }
 function dayType(date) {
   const r = DATA.ciclizzazione.regola;
+  // Modo settimanale fisso: r.giorniAlti = elenco giorni ALTI (getDay, 0=domenica).
+  if (Array.isArray(r.giorniAlti)) {
+    return r.giorniAlti.includes(date.getDay()) ? 'A' : 'B';
+  }
+  // Modo ciclo mobile (vecchio schema B.B.B.A con dataAncora + pattern).
   const anc = new Date(r.dataAncora + 'T00:00:00');
   const g = Math.round((new Date(date.getFullYear(), date.getMonth(), date.getDate()) - anc) / 86400000);
   return r.pattern[((g % r.pattern.length) + r.pattern.length) % r.pattern.length];
