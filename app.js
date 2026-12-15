@@ -487,7 +487,26 @@ async function boot(user) {
   let tab = 'oggi'; try { tab = localStorage.getItem('fuel.tab') || 'oggi'; } catch {}
   go(tab);
   if (!window._lbDone) { setupLightbox(); window._lbDone = true; }
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Service worker + AGGIORNAMENTO AUTOMATICO: quando esce una nuova versione,
+  // l'app la installa e si ricarica da sola (niente piu reinstallazioni a mano).
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          // c'era gia un controller => e' un AGGIORNAMENTO (non la prima installazione)
+          if (nw.state === 'installed' && navigator.serviceWorker.controller && !window._fuelReloaded) {
+            window._fuelReloaded = true;
+            location.reload();
+          }
+        });
+      });
+      // controlla se c'e' una versione nuova all'apertura e ogni ora
+      reg.update().catch(() => {});
+      setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+    }).catch(() => {});
+  }
 }
 
 (async function init() {
