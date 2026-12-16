@@ -127,12 +127,8 @@ fs.writeFileSync(path.join(outDir, 'Fuel-Alimentazione.html'),
 
 // ================= PDF 2: ALLENAMENTO =================
 function exRow(e) {
-  const chips = [];
-  if (e.ultimo) chips.push(`<b>Ult:</b> ${esc(e.ultimo)}`);
-  if (e.settimane) for (const k of Object.keys(e.settimane).sort()) if (e.settimane[k]) chips.push(`<b>S${k}:</b> ${esc(e.settimane[k])}`);
-  const pesi = chips.length ? `<div class="pesi">⚖︎ ${chips.join(' · ')}</div>` : '';
   const nome = e.superset ? `<span class="ss">◆ SUPERSET — </span>${esc(e.nome)}` : esc(e.nome);
-  return `<tr><td><span class="exn">${nome}</span>${pesi}</td><td>${esc(e.note || '')}</td><td class="serie">${esc(e.serie || '')}</td></tr>`;
+  return `<tr><td><span class="exn">${nome}</span></td><td>${esc(e.note || '')}</td><td class="serie">${esc(e.serie || '')}</td></tr>`;
 }
 let allBody = '';
 alle.giorni.forEach(g => {
@@ -154,7 +150,7 @@ if (alle.noteEsecutive) {
   allBody += `</table>`;
 }
 fs.writeFileSync(path.join(outDir, 'Fuel-Allenamento.html'),
-  page('Programma settimanale', 'Piano di Allenamento', 'Pesi aggiornati (Ult · S1 → S4)', allBody));
+  page('Programma settimanale', 'Piano di Allenamento', 'Scheda allenamento', allBody));
 
 // ================= PDF 3: CICLIZZAZIONE (calendario a griglia) =================
 const alti = (cic.regola && Array.isArray(cic.regola.giorniAlti)) ? cic.regola.giorniAlti : [0];
@@ -182,42 +178,28 @@ cicBody += `<div class="note-im">💡 La <b>domenica</b> è l'unico giorno a car
 fs.writeFileSync(path.join(outDir, 'Fuel-Ciclizzazione.html'),
   page('Programma settimanale', 'Calendario Ciclizzazione', cic.schema || '', cicBody));
 
-// ================= PDF 4: PESI SETTIMANALI (stile nota) =================
-function dayHeader(nomeG) {
-  return esc(nomeG.toUpperCase().replace(/^(G\d)\s+/, '$1 · ').replace(/\s*-\s*/g, ' · '));
+// ================= NOTA PESI (TESTO per Apple Notes) =================
+function dayHeaderTxt(nomeG) {
+  return nomeG.toUpperCase().replace(/^(G\d)\s+/, '$1 · ').replace(/\s*-\s*/g, ' · ');
 }
-function noteEx(e) {
-  const nm = esc(e.nome) + (e.serie ? ` (${esc(e.serie)})` : '') + (e.superset ? ' · SS' : '');
-  let h = `<div class="nex"><div class="nen">${nm}</div>`;
-  if (e.ultimo) h += `<div class="nult">Ultimo: ${esc(e.ultimo)}</div>`;
-  if (e.settimane) {
-    h += `<div class="nsrow">`;
-    for (const k of ['1', '2', '3', '4']) {
-      const v = e.settimane[k];
-      h += v ? `<span class="ns"><b>S${k}:</b> ${esc(v)}</span>` : `<span class="ns empty">S${k}: —</span>`;
-    }
-    h += `</div>`;
-  }
-  return h + `</div>`;
-}
-let pesiBody = '';
+const DIV = '━━━━━━━━━━━━━━━';
+let note = 'ALLENAMENTO · PESI SETTIMANALI\n';
 alle.giorni.forEach(g => {
-  pesiBody += `<div class="nday">${dayHeader(g.nome)}</div>`;
-  g.esercizi.forEach(e => { pesiBody += noteEx(e); });
+  note += `\n${DIV}\n${dayHeaderTxt(g.nome)}\n${DIV}\n`;
+  g.esercizi.forEach(e => {
+    note += `\n${e.nome}${e.serie ? ` (${e.serie})` : ''}${e.superset ? ' · SS' : ''}\n`;
+    if (e.ultimo) note += `Ultimo: ${e.ultimo}\n`;
+    if (e.settimane) for (const k of ['1', '2', '3', '4']) note += `S${k}: ${e.settimane[k] || ''}\n`;
+  });
 });
 if (alle.complementare) {
-  pesiBody += `<div class="nday">COMPLEMENTARI</div>`;
-  alle.complementare.voci.forEach(v => {
-    pesiBody += `<div class="nex"><div class="nen">${esc(v.nome)}${v.volume ? ` (${esc(v.volume)})` : ''}</div>`;
-    if (v.note) pesiBody += `<div class="nult">${esc(v.note)}</div>`;
-    pesiBody += `</div>`;
-  });
+  note += `\n${DIV}\nCOMPLEMENTARI\n${DIV}\n`;
+  alle.complementare.voci.forEach(v => { note += `\n${v.nome}${v.volume ? ` (${v.volume})` : ''}\n${v.note || ''}\n`; });
 }
-fs.writeFileSync(path.join(outDir, 'Fuel-Pesi-Settimanali.html'),
-  page('Programma settimanale', 'Allenamento · Pesi settimanali', 'Ultimo · S1 → S4 (aggiornati)', pesiBody));
+fs.writeFileSync(path.join(outDir, 'Fuel-Pesi-Settimanali.txt'), note);
 
 console.log('HTML generati in:', outDir);
 console.log(' - Fuel-Alimentazione.html');
-console.log(' - Fuel-Allenamento.html');
+console.log(' - Fuel-Allenamento.html (senza pesi)');
 console.log(' - Fuel-Ciclizzazione.html');
-console.log(' - Fuel-Pesi-Settimanali.html');
+console.log(' - Fuel-Pesi-Settimanali.txt (nota testo per iPhone)');
