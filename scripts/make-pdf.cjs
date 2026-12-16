@@ -23,11 +23,11 @@ const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g,
 const oggi = new Date();
 const dataStr = `${String(oggi.getDate()).padStart(2, '0')}/${String(oggi.getMonth() + 1).padStart(2, '0')}/${oggi.getFullYear()}`;
 
-// ---------- STILE "BLU NOTTE" ----------
+// ---------- STILE "GRIGIO" (antracite + argento) ----------
 const CSS = `
 :root{
-  --navy:#0E1A3A; --navy2:#17264F; --steel:#3C5BA9; --gold:#C8A24B;
-  --ink:#1b2130; --mut:#5b6476; --line:#e3e7f0; --soft:#f5f7fc; --softB:#eef2fb;
+  --navy:#2E333B; --navy2:#3C434D; --steel:#566270; --gold:#9AA4B2;
+  --ink:#1b2130; --mut:#5b6476; --line:#e4e6ea; --soft:#f6f7f9; --softB:#eef0f3;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -185,6 +185,39 @@ if (alle.noteEsecutive) {
 fs.writeFileSync(path.join(outDir, 'Fuel-Allenamento.html'),
   page('Allenamento', allBody, 'Pesi S1 → S4', `Scheda allenamento · aggiornato il ${dataStr}`));
 
+// ---------- PDF 3: CICLIZZAZIONE ----------
+const giorniLabel = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato']; // index = getDay()
+const settimanaOrder = [1, 2, 3, 4, 5, 6, 0]; // Lun -> Dom
+const wmapPdf = { 1: 'g1', 2: 'g2', 4: 'g3', 5: 'g4' };
+const alti = (cic.regola && Array.isArray(cic.regola.giorniAlti)) ? cic.regola.giorniAlti : [0];
+const subA = (ali.giorni && ali.giorni.A && ali.giorni.A.sottotitolo) || 'Carboidrati alti';
+const subB = (ali.giorni && ali.giorni.B && ali.giorni.B.sottotitolo) || 'Carboidrati bassi';
+
+let cicBody = '';
+cicBody += `<h2 class="sec">La regola <span class="tag">${esc(cic.schema || '')}</span></h2>`;
+cicBody += `<div class="note-im">${esc(cic.descrizione || '')}</div>`;
+cicBody += `<div class="compl" style="margin-top:4px">
+  <div class="ci"><b>Giorno A — Alto</b><br><small>${esc(subA)}</small></div>
+  <div class="ci"><b>Giorno B — Basso</b><br><small>${esc(subB)}</small></div></div>`;
+cicBody += `<h2 class="sec">La tua settimana</h2>`;
+cicBody += `<div class="card"><table class="integ"><tr>
+  <td class="n" style="width:30%"><b>Giorno</b></td><td style="width:34%"><b>Carboidrati</b></td><td><b>Allenamento</b></td></tr>`;
+for (const d of settimanaOrder) {
+  const tipo = alti.includes(d) ? 'A' : 'B';
+  const carb = tipo === 'A' ? 'ALTI (Giorno A)' : 'Bassi (Giorno B)';
+  const gid = wmapPdf[d];
+  const allen = gid ? ((alle.giorni.find(x => x.id === gid) || {}).nome || '—') : 'Riposo';
+  const hi = tipo === 'A' ? ' style="background:var(--softB)"' : '';
+  cicBody += `<tr${hi}><td class="n">${esc(giorniLabel[d])}</td><td><b>${esc(carb)}</b></td><td>${esc(allen)}</td></tr>`;
+}
+cicBody += `</table></div>`;
+cicBody += `<div class="note-im">💡 La <b>domenica</b> è l'unico giorno a carboidrati alti (refeed), ed è giorno di riposo dall'allenamento. Tutti gli altri giorni sono a carboidrati bassi.</div>`;
+if (cic.fonte) cicBody += `<div class="foot" style="margin-top:8px">Fonte: ${esc(cic.fonte)}</div>`;
+
+fs.writeFileSync(path.join(outDir, 'Fuel-Ciclizzazione.html'),
+  page('Ciclizzazione', cicBody, cic.schema || 'Domenica ALTA', `Ciclizzazione carboidrati · aggiornato il ${dataStr}`));
+
 console.log('HTML generati in:', outDir);
 console.log(' - Fuel-Alimentazione.html');
 console.log(' - Fuel-Allenamento.html');
+console.log(' - Fuel-Ciclizzazione.html');

@@ -371,6 +371,16 @@ function renderSiri() {
     for (const [name, url] of ICLOUD) h += `<a class="dl-btn" href="${url}"><span class="plus">+</span><span class="lbl">${ESC(name)}</span></a>`;
     h += `<p class="meta" style="margin:12px 0 0"><b>“Segna un peso a voce”</b>: di’ <b>“Ehi Siri, Segna”</b> poi detta <b>“40 alla leg curl”</b> (o “…alla serie 2”). Il peso finisce nell’esercizio di oggi, anche dall’Apple Watch.</p>`;
     h += `</div></div>`;
+    // ---- PROMEMORIA comandi allenamento (cheat-sheet leggibile) ----
+    h += `<div class="card"><h2>📋 I tuoi comandi allenamento</h2>
+      <p class="meta" style="margin:4px 0 10px">Se li dimentichi, eccoli qui. Di’ sempre <b>“Ehi Siri, …”</b></p>
+      <ul class="nlist">
+        <li><div class="t">⏭️ <b>Prossimo esercizio</b></div><div class="meta">Ti dice qual è il prossimo e a quanti kg.</div></li>
+        <li><div class="t">🔊 <b>Quali sono i pesi di oggi</b></div><div class="meta">Legge i pesi che stai usando oggi.</div></li>
+        <li><div class="t">✍️ <b>Inserisci peso</b> → poi detti <b>“la leg curl 40”</b> (o solo <b>“42”</b>)</div><div class="meta">Salva il peso: col nome lo cerca in scheda, col solo numero lo mette sull’esercizio in corso.</div></li>
+        <li><div class="t">⏱️ <b>Inizia recupero</b></div><div class="meta">Fa partire il timer di recupero (1’30” di base; suona l’allarme a fine).</div></li>
+      </ul>
+      <p class="meta" style="margin:10px 0 0">🗣️ I comandi “a 2 fiati”: prima dici il nome, aspetti il beep e dici il resto.</p></div>`;
   } else {
     h += `<div class="card"><h2>🎙 Comandi vocali</h2>
       <p class="meta">I comandi vocali già pronti del tuo piano te li fornisce il tuo coach. Qui sotto trovi comunque il <b>calendario</b> e la guida per creare i comandi Siri a mano, coi link del tuo piano.</p></div>`;
