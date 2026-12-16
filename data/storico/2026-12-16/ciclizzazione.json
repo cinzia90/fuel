@@ -1,0 +1,10 @@
+{
+  "descrizione": "Ciclizzazione dei carboidrati. Giorni di tipo A (alto) e B (basso).",
+  "schema": "Domenica ALTA · tutti gli altri giorni BASSI (settimanale fisso)",
+  "regola": {
+    "modo": "settimanale",
+    "giorniAlti": [0],
+    "nota": "giorniAlti usa la numerazione JS getDay(): 0=domenica, 1=lunedi ... 6=sabato. Giorno A (alto) = giorni elencati in giorniAlti; B (basso) = tutti gli altri. Regola aggiornata il 15/12/2026: unico giorno alto = domenica."
+  },
+  "fonte": "Piano aggiornato (email Cinzia): domenica alta, resto della settimana basso"
+}

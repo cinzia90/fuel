@@ -52,7 +52,7 @@ G2 · DORSO · SPALLE · BRACCIA
 ━━━━━━━━━━━━━━━
 
 Lat Machine - Tracy bar, presa larghezza spalle (1x8 + 1x10)
-S1: 61/33
+S1: 61/54
 S2: 
 S3: 
 S4: 
@@ -80,7 +80,7 @@ S4:
 S5: 
 
 Lento avanti al Multipower (3x10/12)
-S1: 20 (shoulder)
+S1: 25 (shoulder)
 S2: 
 S3: 
 S4: 
@@ -158,7 +158,7 @@ G4 · SPALLE · DORSO · BRACCIA
 ━━━━━━━━━━━━━━━
 
 Alzate laterali al cavo con cavigliera (3x12)
-S1: 25
+S1: 26
 S2: 
 S3: 
 S4: 

@@ -182,9 +182,10 @@ fs.writeFileSync(path.join(outDir, 'Fuel-Ciclizzazione.html'),
 function dayHeaderTxt(nomeG) {
   return nomeG.toUpperCase().replace(/^(G\d)\s+/, '$1 · ').replace(/\s*-\s*/g, ' · ');
 }
-// Nuovo blocco: S1 = peso di partenza (quello alto/attuale), S2-S5 da compilare.
+// S1 = peso di partenza = ultima settimana valorizzata (dopo il "collasso blocco"
+// resta solo S1, quindi questo restituisce direttamente quel peso).
 function pesoAlto(e) {
-  if (e.settimane) for (const k of ['4', '3', '2', '1']) if (e.settimane[k]) return e.settimane[k];
+  if (e.settimane) for (const k of ['5', '4', '3', '2', '1']) if (e.settimane[k] && String(e.settimane[k]).trim()) return e.settimane[k];
   return e.ultimo || '';
 }
 const DIV = '━━━━━━━━━━━━━━━';
