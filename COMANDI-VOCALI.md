@@ -15,14 +15,14 @@ La colonna **Nome comando** è quella che dici a Siri: possiamo **cambiarla** co
 | Nome comando (lo dici a Siri) | Esempio / cosa dici dopo | Cosa fa | Indirizzo tecnico |
 |---|---|---|---|
 | **Prossimo esercizio** | *"Ehi Siri, Prossimo esercizio"* | Dice il prossimo esercizio e a quanti kg ("Prossimo: Low row, 45 chili, serie 1 di 3") | `/prossimo` |
-| **Pesi Fuel** | *"Ehi Siri, Pesi Fuel"* | Legge i pesi che stai usando oggi (quelli segnati; scheda come riserva) | `/pesi` |
-| **Quanto peso Fuel** | *"…Quanto peso Fuel"* → 🔵 detti *"leg curl"* | Dice a quanto vai su quell'esercizio (a 2 fiati: comando poi esercizio) | `/quanto?nome=<dettato>` |
+| **Quali sono i pesi di oggi** | *"Ehi Siri, Quali sono i pesi di oggi"* | Legge tutti i pesi che stai usando oggi (quelli segnati; scheda come riserva) | `/pesi` |
+| **Quanto peso** *(opzionale)* | *"…Quanto peso"* → 🔵 detti *"leg curl"* | A quanto vai su un singolo esercizio (a 2 fiati). Facoltativo: "Quali sono i pesi di oggi" li legge già tutti | `/quanto?nome=<dettato>` |
 
 ## 🏋️ Allenamento — scrivere (salvare i pesi)
 
 | Nome comando | Esempio / cosa dici dopo | Cosa fa | Indirizzo tecnico |
 |---|---|---|---|
-| **Inserisci peso** ⭐ | *"…Inserisci peso"* → 🔵 detti *"40 alla leg curl"* **oppure** solo *"42"* | A 2 fiati: dici il comando, poi detti esercizio+peso (o solo il numero). Se dici il nome lo cerca nella scheda e aggiorna; se dici solo il numero lo mette sull'esercizio in corso (serie giusta). Capisce "…alla serie 2" | `/fatto?t=<dettato>` |
+| **Inserisci peso** ⭐ | *"…Inserisci peso"* → 🔵 detti *"la leg curl, 40"* **oppure** solo *"42"* | A 2 fiati: dici il comando, poi detti esercizio+peso (o solo il numero). Se dici il nome lo cerca nella scheda e aggiorna; se dici solo il numero lo mette sull'esercizio in corso (serie giusta). Capisce "…alla serie 2" e parole di troppo come "per/la/alla" | `/fatto?t=<dettato>` |
 | **Peso Fuel** (vecchio, uguale) | *"…Peso Fuel"* → *"40 alla leg curl"* | Come sopra ma vuole sempre il nome dell'esercizio | `/segna?t=<dettato>` |
 | **Scegli peso** (senza dettare il nome) | *"…Scegli peso"* → scegli dalla lista → detti il peso | Mostra la lista degli esercizi di oggi, scegli col dito, poi detti solo il numero | `/lista` + `/set?nome=&w=` |
 
@@ -51,7 +51,7 @@ La colonna **Nome comando** è quella che dici a Siri: possiamo **cambiarla** co
 
 ## ✏️ Scelte fatte
 - **Stile comandi "specifici" = a 2 fiati** 🔵: dici il nome del comando, Siri ascolta, poi detti esercizio+peso. (Niente comando-per-esercizio: la scheda cambia ogni mese.)
-- Nomi scelti: **Prossimo esercizio**, **Inizia recupero** (niente "finisci", impossibile su iOS).
+- Nomi scelti (frasi naturali, senza "Fuel"): **Prossimo esercizio**, **Quali sono i pesi di oggi**, **Inserisci peso**, **Inizia recupero** (niente "finisci", impossibile su iOS). "Quanto peso" resta opzionale.
 - Nota: "segna" da solo su iOS apre una nota → per questo usiamo "Inserisci peso".
 
 _Ultimo aggiornamento: generato automaticamente, modificabile a mano._
