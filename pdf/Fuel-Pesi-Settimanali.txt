@@ -1,215 +1,217 @@
 ALLENAMENTO · PESI SETTIMANALI
+(S1 = peso di partenza · S2-S5 da compilare)
 
 ━━━━━━━━━━━━━━━
 G1 · FEMORALI & QUADRICIPITI
 ━━━━━━━━━━━━━━━
 
 Stacco gambe tese (3x10)
-Ultimo: 30 lat / 27,5 manubri (piu controllo)
-S1: 32.5/35
-S2: 32.5/35
-S3: 35 (con barra 30 a lato)
-S4: 35 (con barra 30 a lato)
+S1: 35 (con barra 30 a lato)
+S2: 
+S3: 
+S4: 
+S5: 
 
 Abductor (4x12)
-Ultimo: max 140 con 5
-S1: max 140 con 7,5
-S2: max 140 con 7,5 con 30kg
-S3: max 140 con 7,5 con 40kg
-S4: max 140 con 7,5 con 40kg
+S1: max 140 con 7,5 con 40kg
+S2: 
+S3: 
+S4: 
+S5: 
 
 Pressa 45 - piedi centro pedana (3x8/10)
-Ultimo: 120 120 120
-S1: 140 140 150
-S2: 140 140 140
-S3: 140
-S4: 150
+S1: 150
+S2: 
+S3: 
+S4: 
+S5: 
 
 Stacco monopodico con manubrio (3x10)
-Ultimo: 35
 S1: 35
-S2: 35
-S3: 35
-S4: 35
+S2: 
+S3: 
+S4: 
+S5: 
 
 Slancio al cavo basso (2x12)
-Ultimo: 23,5
-S1: 23.5
-S2: 23.5
-S3: 23,5
-S4: 23,5
+S1: 23,5
+S2: 
+S3: 
+S4: 
+S5: 
 
 Leg curl seduta (3x12)
-Ultimo: 35
 S1: 35
-S2: 35
-S3: 35
-S4: 35
+S2: 
+S3: 
+S4: 
+S5: 
 
 ━━━━━━━━━━━━━━━
 G2 · DORSO · SPALLE · BRACCIA
 ━━━━━━━━━━━━━━━
 
 Lat Machine - Tracy bar, presa larghezza spalle (1x8 + 1x10)
-Ultimo: 61 - 40
-S1: 61-40
-S2: 61-47
-S3: 61/54
-S4: 61/33
+S1: 61/33
+S2: 
+S3: 
+S4: 
+S5: 
 
 Low row (1x8 + 2x10)
-Ultimo: 30 - 20
-S1: 40-20
-S2: 40/20
-S3: 40/20
-S4: 45/25
+S1: 45/25
+S2: 
+S3: 
+S4: 
+S5: 
 
 Lat pulldown monolaterale (2x10)
-Ultimo: 30
-S1: 30
-S2: 30
-S3: 39?
-S4: 39
+S1: 39
+S2: 
+S3: 
+S4: 
+S5: 
 
 Lateral raise hammer (3x12/15)
-Ultimo: 15
 S1: 15
-S2: 15
-S3: 15
+S2: 
+S3: 
 S4: 
+S5: 
 
 Lento avanti al Multipower (3x10/12)
-Ultimo: 15
-S1: 25 (shoulder)
-S2: 25 (shoulder)
-S3: 25 (shoulder)
-S4: 20 (shoulder)
+S1: 20 (shoulder)
+S2: 
+S3: 
+S4: 
+S5: 
 
 Alzate laterali al cavo con cavigliera (3x10)
-Ultimo: 26
 S1: 26
-S2: 26
-S3: 26
-S4: 26
+S2: 
+S3: 
+S4: 
+S5: 
 
 SUPERSET - Push Down barra dritta (4x12) · SS
-Ultimo: 54
 S1: 54
-S2: 54
-S3: 54
-S4: 54
+S2: 
+S3: 
+S4: 
+S5: 
 
 SUPERSET - Curl barra dritta (4x12) · SS
-Ultimo: 54
 S1: 54
-S2: 54
-S3: 54
-S4: 54
+S2: 
+S3: 
+S4: 
+S5: 
 
 ━━━━━━━━━━━━━━━
 G3 · FOCUS GLUTEI
 ━━━━━━━━━━━━━━━
 
 Pressa 45 - piedi alti (3x8/10)
-Ultimo: 120
-S1: 125 lenti
-S2: 160 con elastico - 140 prova
-S3: 140 lenti
-S4: 140 lenti
+S1: 140 lenti
+S2: 
+S3: 
+S4: 
+S5: 
 
 RDL (3x10)
-Ultimo: 30 (lenti)
-S1: 30 lenti
-S2: 35 x8 o 32.5 prova
-S3: 35 x8
-S4: 35
+S1: 35
+S2: 
+S3: 
+S4: 
+S5: 
 
 Belt squat (3x10)
-Ultimo: 60
-S1: 60
-S2: 70 (prova) ma meglio 50 molto giu
-S3: 64 e scendo giu
-S4: 70
+S1: 70
+S2: 
+S3: 
+S4: 
+S5: 
 
 Abductor (4x12)
-Ultimo: max 145 con 0
-S1: max 145 con 7,5
-S2: max 145 con 7,5
-S3: max 145 con 7,5 e 20kg
-S4: max 145 con 7,5 e 20kg
+S1: max 145 con 7,5 e 20kg
+S2: 
+S3: 
+S4: 
+S5: 
 
 Hip Thrust (3x10)
-Ultimo: 40
-S1: 40
-S2: 40
-S3: 50
+S1: 50
+S2: 
+S3: 
 S4: 
+S5: 
 
 Slancio al cavo basso (3x15)
-Ultimo: 23,5
-S1: 26
-S2: 26
-S3: 56 primi cavi
+S1: 56 primi cavi
+S2: 
+S3: 
 S4: 
+S5: 
 
 ━━━━━━━━━━━━━━━
 G4 · SPALLE · DORSO · BRACCIA
 ━━━━━━━━━━━━━━━
 
 Alzate laterali al cavo con cavigliera (3x12)
-Ultimo: 26
-S1: 26
-S2: 26
-S3: 26
-S4: 25
+S1: 25
+S2: 
+S3: 
+S4: 
+S5: 
 
 Spinte sopra la testa con manubri - seduta, panca 70 (3x10/12)
-Ultimo: 12,5 (dolore) - prima 17,5
-S1: 17,5
-S2: 17.5
-S3: 17.5
-S4: 17.5
+S1: 17.5
+S2: 
+S3: 
+S4: 
+S5: 
 
 Alzate laterali in piedi con manubri (3x15)
-Ultimo: 10 (dolore) - prima 12,5
 S1: 12.5
-S2: 12.5
-S3: 12.5
-S4: 12.5
+S2: 
+S3: 
+S4: 
+S5: 
 
 Rematore con bilanciere (3x8/10)
-Ultimo: 15 a lato, prova ad alzare
 S1: 20
-S2: 20
-S3: 20
-S4: 20
+S2: 
+S3: 
+S4: 
+S5: 
 
 Pulley con triangolo - trazione allo sterno (2x10)
-Ultimo: 54 (non singolo)
 S1: 54
-S2: 54
-S3: 54
-S4: 54
+S2: 
+S3: 
+S4: 
+S5: 
 
 Lat Machine con Tracy bar (3x10)
-Ultimo: 54
 S1: 54
-S2: 54
-S3: 54
-S4: 54
+S2: 
+S3: 
+S4: 
+S5: 
 
 Curl con manubrio su panca 60 (3x10)
-Ultimo: 10
 S1: 10
-S2: 10
-S3: 10
-S4: 10
+S2: 
+S3: 
+S4: 
+S5: 
 
 Push Down singolo - maniglia girata al contrario (presa inversa)
 S1: 10
-S2: 10
-S3: 10
-S4: 10
+S2: 
+S3: 
+S4: 
+S5: 
 
 ━━━━━━━━━━━━━━━
 COMPLEMENTARI
@@ -220,9 +222,24 @@ Cardio (30 min)
 
 Calf (4x20)
 3 volte a settimana
+S1: 
+S2: 
+S3: 
+S4: 
+S5: 
 
 Plank (3x1 min)
 1 min di tenuta, 1 min di recupero tra le serie
+S1: 
+S2: 
+S3: 
+S4: 
+S5: 
 
 Crunch machine (3x12)
 1 sec in massima contrazione
+S1: 
+S2: 
+S3: 
+S4: 
+S5: 

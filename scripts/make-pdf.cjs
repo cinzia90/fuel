@@ -182,19 +182,26 @@ fs.writeFileSync(path.join(outDir, 'Fuel-Ciclizzazione.html'),
 function dayHeaderTxt(nomeG) {
   return nomeG.toUpperCase().replace(/^(G\d)\s+/, '$1 · ').replace(/\s*-\s*/g, ' · ');
 }
+// Nuovo blocco: S1 = peso di partenza (quello alto/attuale), S2-S5 da compilare.
+function pesoAlto(e) {
+  if (e.settimane) for (const k of ['4', '3', '2', '1']) if (e.settimane[k]) return e.settimane[k];
+  return e.ultimo || '';
+}
 const DIV = '━━━━━━━━━━━━━━━';
-let note = 'ALLENAMENTO · PESI SETTIMANALI\n';
+let note = 'ALLENAMENTO · PESI SETTIMANALI\n(S1 = peso di partenza · S2-S5 da compilare)\n';
 alle.giorni.forEach(g => {
   note += `\n${DIV}\n${dayHeaderTxt(g.nome)}\n${DIV}\n`;
   g.esercizi.forEach(e => {
     note += `\n${e.nome}${e.serie ? ` (${e.serie})` : ''}${e.superset ? ' · SS' : ''}\n`;
-    if (e.ultimo) note += `Ultimo: ${e.ultimo}\n`;
-    if (e.settimane) for (const k of ['1', '2', '3', '4']) note += `S${k}: ${e.settimane[k] || ''}\n`;
+    note += `S1: ${pesoAlto(e)}\nS2: \nS3: \nS4: \nS5: \n`;
   });
 });
 if (alle.complementare) {
   note += `\n${DIV}\nCOMPLEMENTARI\n${DIV}\n`;
-  alle.complementare.voci.forEach(v => { note += `\n${v.nome}${v.volume ? ` (${v.volume})` : ''}\n${v.note || ''}\n`; });
+  alle.complementare.voci.forEach(v => {
+    note += `\n${v.nome}${v.volume ? ` (${v.volume})` : ''}\n${v.note || ''}\n`;
+    if (v.id !== 'c-cardio') note += `S1: \nS2: \nS3: \nS4: \nS5: \n`;
+  });
 }
 fs.writeFileSync(path.join(outDir, 'Fuel-Pesi-Settimanali.txt'), note);
 
