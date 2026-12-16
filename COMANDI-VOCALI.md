@@ -14,15 +14,15 @@ La colonna **Nome comando** è quella che dici a Siri: possiamo **cambiarla** co
 
 | Nome comando (lo dici a Siri) | Esempio / cosa dici dopo | Cosa fa | Indirizzo tecnico |
 |---|---|---|---|
-| **Prossimo Fuel** | *"Ehi Siri, Prossimo Fuel"* | Dice il prossimo esercizio e a quanti kg ("Prossimo: Low row, 45 chili, serie 1 di 3") | `/prossimo` |
+| **Prossimo esercizio** | *"Ehi Siri, Prossimo esercizio"* | Dice il prossimo esercizio e a quanti kg ("Prossimo: Low row, 45 chili, serie 1 di 3") | `/prossimo` |
 | **Pesi Fuel** | *"Ehi Siri, Pesi Fuel"* | Legge i pesi che stai usando oggi (quelli segnati; scheda come riserva) | `/pesi` |
-| **Quanto peso Fuel** | *"…Quanto peso Fuel"* → detti *"leg curl"* | Dice a quanto vai su quell'esercizio | `/quanto?nome=<dettato>` |
+| **Quanto peso Fuel** | *"…Quanto peso Fuel"* → 🔵 detti *"leg curl"* | Dice a quanto vai su quell'esercizio (a 2 fiati: comando poi esercizio) | `/quanto?nome=<dettato>` |
 
 ## 🏋️ Allenamento — scrivere (salvare i pesi)
 
 | Nome comando | Esempio / cosa dici dopo | Cosa fa | Indirizzo tecnico |
 |---|---|---|---|
-| **Inserisci peso** ⭐ | *"…Inserisci peso"* → detti *"40 alla leg curl"* **oppure** solo *"42"* | Se dici il nome lo cerca nella scheda e aggiorna; se dici solo il numero lo mette sull'esercizio in corso (serie giusta). Capisce "…alla serie 2" | `/fatto?t=<dettato>` |
+| **Inserisci peso** ⭐ | *"…Inserisci peso"* → 🔵 detti *"40 alla leg curl"* **oppure** solo *"42"* | A 2 fiati: dici il comando, poi detti esercizio+peso (o solo il numero). Se dici il nome lo cerca nella scheda e aggiorna; se dici solo il numero lo mette sull'esercizio in corso (serie giusta). Capisce "…alla serie 2" | `/fatto?t=<dettato>` |
 | **Peso Fuel** (vecchio, uguale) | *"…Peso Fuel"* → *"40 alla leg curl"* | Come sopra ma vuole sempre il nome dell'esercizio | `/segna?t=<dettato>` |
 | **Scegli peso** (senza dettare il nome) | *"…Scegli peso"* → scegli dalla lista → detti il peso | Mostra la lista degli esercizi di oggi, scegli col dito, poi detti solo il numero | `/lista` + `/set?nome=&w=` |
 
@@ -30,7 +30,9 @@ La colonna **Nome comando** è quella che dici a Siri: possiamo **cambiarla** co
 
 | Nome comando | Esempio | Cosa fa | Indirizzo tecnico |
 |---|---|---|---|
-| **Recupero Fuel** | *"Ehi Siri, Recupero Fuel"* | Avvia il timer di recupero del prossimo esercizio (di default 90 sec). Funziona anche dal Watch | `/recupero` (dà i secondi) → azione "Avvia timer" |
+| **Inizia recupero** | *"Ehi Siri, Inizia recupero"* | Avvia il timer di recupero del prossimo esercizio (default 90 sec). Suona/vibra da solo a fine. Funziona anche dal Watch | `/recupero` (dà i secondi) → azione "Avvia timer" |
+
+> ⚠️ **"Finisci recupero" non si può fare**: iOS non ha un'azione per fermare un timer già partito (verificato: supporto Apple + community). Non serve comunque — il timer finisce da solo allo scadere; per tagliarlo corto, un tocco sul Watch.
 
 ---
 
@@ -47,9 +49,9 @@ La colonna **Nome comando** è quella che dici a Siri: possiamo **cambiarla** co
 
 ---
 
-## ✏️ Da sistemare insieme
-- [ ] Nomi definitivi dei comandi (scrivi a fianco quello che preferisci)
-- [ ] Decidere quali creare come comando dedicato e quali no
-- [ ] Nota: "segna" da solo su iOS apre una nota → per questo usiamo "Inserisci peso" / "Peso Fuel"
+## ✏️ Scelte fatte
+- **Stile comandi "specifici" = a 2 fiati** 🔵: dici il nome del comando, Siri ascolta, poi detti esercizio+peso. (Niente comando-per-esercizio: la scheda cambia ogni mese.)
+- Nomi scelti: **Prossimo esercizio**, **Inizia recupero** (niente "finisci", impossibile su iOS).
+- Nota: "segna" da solo su iOS apre una nota → per questo usiamo "Inserisci peso".
 
 _Ultimo aggiornamento: generato automaticamente, modificabile a mano._
