@@ -30,7 +30,7 @@ La colonna **Nome comando** è quella che dici a Siri: possiamo **cambiarla** co
 
 | Nome comando | Esempio | Cosa fa | Indirizzo tecnico |
 |---|---|---|---|
-| **Inizia recupero** | *"Ehi Siri, Inizia recupero"* | Avvia il timer di recupero del prossimo esercizio (default 90 sec). Suona/vibra da solo a fine. Funziona anche dal Watch | `/recupero` (dà i secondi) → azione "Avvia timer" |
+| **Inizia recupero** | *"Ehi Siri, Inizia recupero"* | Avvia un timer di recupero del prossimo esercizio (default 90 sec). A fine **suona l'allarme** (e vibra sul Watch) → non serve fermarlo. Funziona anche dal Watch | `/recupero` (dà i secondi) → azione "Avvia timer" |
 
 > ⚠️ **"Finisci recupero" non si può fare**: iOS non ha un'azione per fermare un timer già partito (verificato: supporto Apple + community). Non serve comunque — il timer finisce da solo allo scadere; per tagliarlo corto, un tocco sul Watch.
 
