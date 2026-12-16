@@ -71,6 +71,14 @@ table.cal td.dom{background:#f0ece2}
 .note-im b{color:var(--head)}
 .foot{margin-top:16px;padding-top:9px;border-top:1px solid var(--line);color:var(--mut);font-size:9.5px;text-align:center}
 .foot b{color:var(--head)}
+.nday{background:var(--head);color:#fff;font-weight:800;padding:7px 12px;border-radius:7px;margin:16px 0 8px;letter-spacing:.6px;font-size:13px;page-break-after:avoid}
+.nex{margin:0 0 9px;padding:0 0 9px;border-bottom:1px solid var(--line);page-break-inside:avoid}
+.nen{font-weight:700;color:var(--ink);font-size:12px}
+.nult{color:var(--mut);font-size:10.5px;margin:2px 0}
+.nsrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ns{background:var(--zebra);border:1px solid var(--line);border-radius:6px;padding:2px 9px;font-size:10px}
+.ns b{color:var(--accent)}
+.ns.empty{color:var(--mut);font-style:italic}
 `;
 
 function page(kicker, title, sub, bodyHtml) {
@@ -174,7 +182,42 @@ cicBody += `<div class="note-im">💡 La <b>domenica</b> è l'unico giorno a car
 fs.writeFileSync(path.join(outDir, 'Fuel-Ciclizzazione.html'),
   page('Programma settimanale', 'Calendario Ciclizzazione', cic.schema || '', cicBody));
 
+// ================= PDF 4: PESI SETTIMANALI (stile nota) =================
+function dayHeader(nomeG) {
+  return esc(nomeG.toUpperCase().replace(/^(G\d)\s+/, '$1 · ').replace(/\s*-\s*/g, ' · '));
+}
+function noteEx(e) {
+  const nm = esc(e.nome) + (e.serie ? ` (${esc(e.serie)})` : '') + (e.superset ? ' · SS' : '');
+  let h = `<div class="nex"><div class="nen">${nm}</div>`;
+  if (e.ultimo) h += `<div class="nult">Ultimo: ${esc(e.ultimo)}</div>`;
+  if (e.settimane) {
+    h += `<div class="nsrow">`;
+    for (const k of ['1', '2', '3', '4']) {
+      const v = e.settimane[k];
+      h += v ? `<span class="ns"><b>S${k}:</b> ${esc(v)}</span>` : `<span class="ns empty">S${k}: —</span>`;
+    }
+    h += `</div>`;
+  }
+  return h + `</div>`;
+}
+let pesiBody = '';
+alle.giorni.forEach(g => {
+  pesiBody += `<div class="nday">${dayHeader(g.nome)}</div>`;
+  g.esercizi.forEach(e => { pesiBody += noteEx(e); });
+});
+if (alle.complementare) {
+  pesiBody += `<div class="nday">COMPLEMENTARI</div>`;
+  alle.complementare.voci.forEach(v => {
+    pesiBody += `<div class="nex"><div class="nen">${esc(v.nome)}${v.volume ? ` (${esc(v.volume)})` : ''}</div>`;
+    if (v.note) pesiBody += `<div class="nult">${esc(v.note)}</div>`;
+    pesiBody += `</div>`;
+  });
+}
+fs.writeFileSync(path.join(outDir, 'Fuel-Pesi-Settimanali.html'),
+  page('Programma settimanale', 'Allenamento · Pesi settimanali', 'Ultimo · S1 → S4 (aggiornati)', pesiBody));
+
 console.log('HTML generati in:', outDir);
 console.log(' - Fuel-Alimentazione.html');
 console.log(' - Fuel-Allenamento.html');
 console.log(' - Fuel-Ciclizzazione.html');
+console.log(' - Fuel-Pesi-Settimanali.html');
