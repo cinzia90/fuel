@@ -376,17 +376,20 @@ function renderSiri() {
       <p class="meta" style="margin:4px 0 10px">Se li dimentichi, eccoli tutti. Di’ sempre <b>“Ehi Siri, …”</b></p>
       <div class="meta" style="font-weight:800;color:var(--accent,#e11d38);letter-spacing:.3px;margin:6px 0 4px">🏋️ ALLENAMENTO</div>
       <ul class="nlist">
-        <li><div class="t">⏭️ <b>Prossimo esercizio</b></div><div class="meta">Ti dice qual è il prossimo e a quanti kg.</div></li>
-        <li><div class="t">🔊 <b>Quali sono i pesi di oggi</b></div><div class="meta">Legge i pesi che stai usando oggi.</div></li>
-        <li><div class="t">✍️ <b>Inserisci peso</b> → poi detti <b>“la leg curl 40”</b> (o solo <b>“42”</b>)</div><div class="meta">Salva il peso: col nome lo cerca in scheda, col solo numero lo mette sull’esercizio in corso.</div></li>
-        <li><div class="t">⏱️ <b>Inizia recupero</b></div><div class="meta">Fa partire il timer di recupero (1’30” di base; suona l’allarme a fine).</div></li>
+        <li><div class="t">⏭️ <b>“Ehi Siri, Prossimo esercizio”</b></div><div class="meta">Ti dice qual è il prossimo e a quanti kg.</div></li>
+        <li><div class="t">🔊 <b>“Ehi Siri, Quali sono i pesi di oggi”</b></div><div class="meta">Legge tutti i pesi che stai usando oggi.</div></li>
+        <li><div class="t">❓ <b>“Ehi Siri, Quanto peso”</b> → poi detti <b>“leg curl”</b></div><div class="meta">A quanto vai su un singolo esercizio.</div></li>
+        <li><div class="t">✍️ <b>“Ehi Siri, Inserisci peso”</b> → poi detti <b>“la leg curl 40”</b> (o solo <b>“42”</b>)</div><div class="meta">Salva il peso: col nome lo cerca in scheda, col solo numero lo mette sull’esercizio in corso.</div></li>
+        <li><div class="t">⏱️ <b>“Ehi Siri, Inizia recupero”</b></div><div class="meta">Timer di recupero (1’30” di base; suona l’allarme a fine).</div></li>
       </ul>
       <div class="meta" style="font-weight:800;color:var(--accent,#e11d38);letter-spacing:.3px;margin:12px 0 4px">🍽️ ALIMENTAZIONE & PIANO</div>
       <ul class="nlist">
-        <li><div class="t">🍳 <b>Cosa mangio a colazione</b></div><div class="meta">Legge la colazione del giorno (A/B).</div></li>
-        <li><div class="t">🍝 <b>Cosa mangio a pranzo</b> · <b>…per lo spuntino</b> · <b>…per cena</b></div><div class="meta">Legge il pasto del giorno.</div></li>
-        <li><div class="t">💪 <b>Cosa alleno oggi</b></div><div class="meta">Dice l’allenamento del giorno.</div></li>
-        <li><div class="t">💊 <b>Qual è l’integrazione</b></div><div class="meta">Legge gli integratori.</div></li>
+        <li><div class="t">🍳 <b>“Ehi Siri, Cosa mangio a colazione”</b></div><div class="meta">Legge la colazione del giorno (A/B).</div></li>
+        <li><div class="t">🥗 <b>“Ehi Siri, Cosa mangio a pranzo”</b></div><div class="meta">Legge il pranzo del giorno.</div></li>
+        <li><div class="t">🍎 <b>“Ehi Siri, Cosa mangio per lo spuntino”</b></div><div class="meta">Legge lo spuntino / pre-workout.</div></li>
+        <li><div class="t">🍽️ <b>“Ehi Siri, Cosa mangio per cena”</b></div><div class="meta">Legge la cena del giorno.</div></li>
+        <li><div class="t">💪 <b>“Ehi Siri, Cosa alleno oggi”</b></div><div class="meta">Dice l’allenamento del giorno.</div></li>
+        <li><div class="t">💊 <b>“Ehi Siri, Qual è l’integrazione”</b></div><div class="meta">Legge gli integratori.</div></li>
       </ul>
       <p class="meta" style="margin:10px 0 0">🗣️ I comandi “a 2 fiati” (Inserisci peso, Quanto peso): prima dici il nome, aspetti il beep e dici il resto.</p></div>`;
   } else {
