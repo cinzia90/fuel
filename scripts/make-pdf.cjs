@@ -1,9 +1,10 @@
-// Fuel - genera i 2 PDF del piano (Alimentazione + Allenamento) in stile "blu notte".
+// Fuel - genera i 3 PDF del piano (Alimentazione + Allenamento + Ciclizzazione)
+// nello stile delle schede della coach ("Programma settimanale"), in GRIGIO.
 // Uso: node scripts/make-pdf.cjs [dataDir] [outDir] [nome]
-//   dataDir  cartella con i .json (default: ../data  = Cinzia)
-//   outDir   dove salvare i .html (default: ../pdf)
+//   dataDir  cartella con i .json (default: ../data = Cinzia)
+//   outDir   dove salvare gli .html (default: ../pdf)
 //   nome     etichetta intestazione (default: Cinzia)
-// Dopo aver generato gli .html, si stampano in PDF con Chrome headless (--print-to-pdf).
+// Dopo gli .html si stampano in PDF con Chrome headless (--print-to-pdf).
 const fs = require('fs');
 const path = require('path');
 
@@ -20,202 +21,158 @@ const integ = R('integrazione.json');
 const cic = R('ciclizzazione.json');
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const dd = n => String(n).padStart(2, '0');
 const oggi = new Date();
-const dataStr = `${String(oggi.getDate()).padStart(2, '0')}/${String(oggi.getMonth() + 1).padStart(2, '0')}/${oggi.getFullYear()}`;
+const dataStr = `${dd(oggi.getDate())}/${dd(oggi.getMonth() + 1)}/${oggi.getFullYear()}`;
 
-// ---------- STILE "GRIGIO" (antracite + argento) ----------
+// ---------- STILE GRIGIO (antracite + argento), look "scheda coach" ----------
 const CSS = `
 :root{
-  --navy:#2E333B; --navy2:#3C434D; --steel:#566270; --gold:#9AA4B2;
-  --ink:#1b2130; --mut:#5b6476; --line:#e4e6ea; --soft:#f6f7f9; --softB:#eef0f3;
+  --head:#2E333B; --head2:#3C434D; --accent:#566270; --accent2:#7a8694;
+  --ink:#232832; --mut:#6b7280; --line:#d8dbe0; --zebra:#f6f7f9; --soft:#eef0f3;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);font-size:12px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-@page{size:A4;margin:14mm 13mm}
-.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:20px 22px;margin-bottom:16px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(200,162,75,.14)}
-.brand{font-size:11px;letter-spacing:3px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
-.hero h1{margin:0;font-size:26px;letter-spacing:.3px}
-.hero .sub{margin-top:6px;color:#c6d0e8;font-size:12px}
-.badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:600;margin-top:12px}
-h2.sec{font-size:15px;margin:20px 0 10px;padding:8px 14px;background:var(--navy);color:#fff;border-radius:9px;letter-spacing:.3px;display:flex;justify-content:space-between;align-items:center}
-h2.sec .tag{font-size:11px;font-weight:600;color:var(--gold)}
-.card{border:1px solid var(--line);border-radius:11px;padding:0;margin-bottom:12px;overflow:hidden;page-break-inside:avoid}
-.card .ch{background:var(--softB);padding:9px 14px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.card .ch small{font-weight:600;color:var(--mut);font-size:10.5px}
-.pasto{padding:9px 14px;border-bottom:1px dashed var(--line)}
-.pasto:last-child{border-bottom:0}
-.pasto .pn{font-weight:700;color:var(--steel);margin-bottom:4px;font-size:12px}
-.mrow{display:flex;gap:8px;margin:2px 0}
-.mlab{flex:0 0 78px;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding-top:1px}
-.mlab.p{color:#c0392b}.mlab.c{color:#1f7a4d}.mlab.g{color:#b8860b}
-.mval{flex:1;color:var(--ink)}
-.note-im{background:var(--soft);border-left:3px solid var(--gold);border-radius:8px;padding:10px 14px;margin:4px 0}
-.note-im b{color:var(--navy)}
-.ex{padding:9px 0;border-bottom:1px solid var(--line);page-break-inside:avoid}
-.ex:last-child{border-bottom:0}
-.ex .eh{display:flex;align-items:baseline;gap:8px}
-.ex .num{flex:0 0 22px;height:22px;width:22px;background:var(--navy);color:#fff;border-radius:6px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.ex .en{font-weight:700;color:var(--ink);font-size:12.5px}
-.ex .srt{margin-left:auto;background:var(--softB);color:var(--navy);border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;white-space:nowrap}
-.ex .enote{color:var(--mut);font-size:11px;margin:3px 0 5px 30px;font-style:italic}
-.wk{display:flex;flex-wrap:wrap;gap:5px;margin-left:30px}
-.wk .w{background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-size:10.5px}
-.wk .w b{color:var(--steel)}
-.wk .w.ult{background:#fff;border-style:dashed}
-.wk .w.ult b{color:var(--mut)}
-.ss-wrap{border:1px dashed var(--gold);border-radius:9px;padding:4px 8px;margin:6px 0}
-.ss-lab{font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin:2px 0 2px 2px}
-table.integ{width:100%;border-collapse:collapse;font-size:11px}
-table.integ td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-table.integ tr:nth-child(even){background:var(--soft)}
-table.integ .n{font-weight:700;color:var(--navy);width:42%}
-.compl{display:flex;flex-wrap:wrap;gap:8px}
-.compl .ci{flex:1 1 44%;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:9px 12px}
-.compl .ci b{color:var(--navy)}
-.compl .ci small{color:var(--mut)}
-.foot{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);color:var(--mut);font-size:10px;text-align:center}
-.foot b{color:var(--navy)}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);font-size:11px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:13mm 12mm}
+.doc-top{border-bottom:2.5px solid var(--head);padding-bottom:9px;margin-bottom:14px}
+.doc-top .kick{font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--accent2);font-weight:700}
+.doc-top h1{margin:3px 0 0;font-size:23px;color:var(--head);letter-spacing:.2px}
+.doc-top .dsub{margin-top:4px;color:var(--mut);font-size:11px}
+.daytitle{margin:16px 0 1px;font-size:14px;color:var(--head);font-weight:800;letter-spacing:.2px;page-break-after:avoid}
+.daysub{font-size:10px;color:var(--accent2);text-transform:uppercase;letter-spacing:1.4px;font-weight:700;margin-bottom:6px}
+.sec{margin:20px 0 7px;font-size:13.5px;color:#fff;background:var(--head);font-weight:700;padding:7px 12px;border-radius:7px;letter-spacing:.3px}
+table.t{width:100%;border-collapse:collapse;margin-bottom:6px;page-break-inside:auto}
+table.t th{background:var(--head);color:#fff;font-size:9px;letter-spacing:.7px;text-transform:uppercase;padding:6px 8px;text-align:left;font-weight:700}
+table.t td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.t tr{page-break-inside:avoid}
+table.t tr:nth-child(even) td{background:var(--zebra)}
+.exn{font-weight:700;color:var(--ink)}
+.ss{color:var(--accent);font-weight:800}
+.serie{font-weight:700;color:var(--accent);white-space:nowrap}
+.pesi{font-size:9px;color:var(--accent);margin-top:3px;line-height:1.5}
+.pesi b{color:var(--head)}
+.note-lab{font-weight:700;color:var(--head);width:150px;white-space:nowrap}
+.eaa{background:var(--soft);border-left:3px solid var(--accent);border-radius:6px;padding:7px 11px;margin:3px 0 4px;font-size:10.5px}
+.eaa b{color:var(--head)}
+.legend{display:flex;gap:10px;margin:2px 0 10px}
+.legend .li{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:var(--zebra)}
+.legend .li b{color:var(--head)}
+.legend .li small{color:var(--mut)}
+table.cal{width:100%;border-collapse:collapse;margin-top:4px}
+table.cal th{background:var(--head);color:#fff;padding:6px 2px;font-size:10px;width:14.28%;text-align:center;letter-spacing:.5px}
+table.cal td{border:1px solid var(--line);height:44px;vertical-align:top;padding:5px 6px;text-align:center}
+table.cal td.dom{background:#f0ece2}
+.cal .date{color:var(--mut);font-size:9.5px}
+.cal .ab{display:inline-block;margin-top:4px;font-weight:800;border-radius:5px;padding:1px 9px;font-size:11px}
+.cal .ab.A{background:var(--head);color:#fff}
+.cal .ab.B{background:#e7eaee;color:var(--accent)}
+.note-im{background:var(--zebra);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0;font-size:10.5px}
+.note-im b{color:var(--head)}
+.foot{margin-top:16px;padding-top:9px;border-top:1px solid var(--line);color:var(--mut);font-size:9.5px;text-align:center}
+.foot b{color:var(--head)}
 `;
 
-function heroBlock(title, sub, badge) {
-  return `<div class="hero"><div class="brand">⚡ Fuel · ${esc(nome)}</div><h1>${esc(title)}</h1>
-  <div class="sub">${esc(sub)}</div>${badge ? `<div class="badge">${esc(badge)}</div>` : ''}</div>`;
-}
-
-function page(title, bodyHtml, badge, sub) {
+function page(kicker, title, sub, bodyHtml) {
   return `<!doctype html><html lang="it"><head><meta charset="utf-8">
 <title>${esc(title)} - ${esc(nome)}</title><style>${CSS}</style></head>
-<body>${heroBlock(title, sub || `Piano personalizzato · aggiornato il ${dataStr}`, badge)}
+<body><div class="doc-top"><div class="kick">${esc(kicker)} · Fuel · ${esc(nome)}</div>
+<h1>${esc(title)}</h1>${sub ? `<div class="dsub">${esc(sub)}</div>` : ''}</div>
 ${bodyHtml}
-<div class="foot"><b>Fuel</b> · ${esc(title)} di ${esc(nome)} · ${dataStr} · documento generato automaticamente dai dati del piano</div>
+<div class="foot"><b>Fuel</b> · ${esc(title)} di ${esc(nome)} · aggiornato il ${dataStr}</div>
 </body></html>`;
 }
 
-// ---------- PDF 1: ALIMENTAZIONE ----------
-function macroRows(p) {
-  let h = '';
-  if (p.proteine && p.proteine.length) h += `<div class="mrow"><div class="mlab p">Proteine</div><div class="mval">${esc(p.proteine.join('  ·  '))}</div></div>`;
-  if (p.carboidrati && p.carboidrati.length) h += `<div class="mrow"><div class="mlab c">Carboidrati</div><div class="mval">${esc(p.carboidrati.join('  ·  '))}</div></div>`;
-  if (p.grassi && p.grassi.length) h += `<div class="mrow"><div class="mlab g">Grassi</div><div class="mval">${esc(p.grassi.join('  ·  '))}</div></div>`;
-  return h;
+function optList(arr) {
+  if (!arr || !arr.length) return '—';
+  return arr.map((o, i) => (i ? 'oppure ' : '') + esc(o)).join('<br>');
 }
-function giornoCard(g) {
-  let h = `<div class="card"><div class="ch">${esc(g.nome)} <small>${esc(g.sottotitolo)}</small></div>`;
-  g.pasti.forEach(p => { h += `<div class="pasto"><div class="pn">${esc(p.nome)}</div>${macroRows(p)}</div>`; });
-  return h + `</div>`;
+
+// ================= PDF 1: ALIMENTAZIONE =================
+function giornoAli(g) {
+  let rows = '';
+  (g.pasti || []).forEach(p => {
+    rows += `<tr><td class="exn">${esc(p.nome)}</td><td>${optList(p.proteine)}</td><td>${optList(p.carboidrati)}</td><td>${optList(p.grassi)}</td></tr>`;
+  });
+  return `<div class="daytitle">${esc(g.nome)}</div><div class="daysub">${esc(g.sottotitolo || '')}</div>
+  <table class="t"><tr><th style="width:13%">Pasto</th><th style="width:30%">Proteine</th><th style="width:31%">Carboidrati</th><th style="width:26%">Grassi</th></tr>${rows}</table>`;
 }
 let aliBody = '';
-aliBody += `<h2 class="sec">Ciclizzazione dei carboidrati <span class="tag">${esc(cic.schema || '')}</span></h2>`;
-aliBody += `<div class="note-im">${esc(cic.descrizione || '')} Schema attuale: <b>${esc(cic.schema || '')}</b>.</div>`;
-aliBody += `<h2 class="sec">I pasti</h2>`;
-aliBody += giornoCard(ali.giorni.A);
-aliBody += giornoCard(ali.giorni.B);
-if (ali.eaa) aliBody += `<div class="note-im"><b>EAA:</b> ${esc(ali.eaa)}</div>`;
-// note importanti
+aliBody += `<div class="note-im">Schema di ciclizzazione: <b>${esc(cic.schema || '')}</b></div>`;
+aliBody += giornoAli(ali.giorni.A);
+if (ali.eaa) aliBody += `<div class="eaa"><b>EAA</b> — ${esc(ali.eaa)}</div>`;
+aliBody += giornoAli(ali.giorni.B);
+if (ali.eaa) aliBody += `<div class="eaa"><b>EAA</b> — ${esc(ali.eaa)}</div>`;
 if (ali.noteImportanti) {
-  aliBody += `<h2 class="sec">Note importanti</h2>`;
-  const map = { idratazione: 'Idratazione', sale: 'Sale', verdure: 'Verdure', dolcificantiEBevandeZero: 'Dolcificanti e bevande zero', approccio: 'Approccio' };
+  aliBody += `<div class="sec">Note importanti</div><table class="t">`;
+  const map = { idratazione: 'Idratazione', sale: 'Sale', verdure: 'Verdure', dolcificantiEBevandeZero: 'Dolcificanti & bevande zero', approccio: 'Approccio' };
   for (const k of Object.keys(ali.noteImportanti)) {
-    aliBody += `<div class="note-im"><b>${esc(map[k] || k)}:</b> ${esc(ali.noteImportanti[k])}</div>`;
+    aliBody += `<tr><td class="note-lab">${esc(map[k] || k)}</td><td>${esc(ali.noteImportanti[k])}</td></tr>`;
   }
+  aliBody += `</table>`;
 }
-// integrazione
-aliBody += `<h2 class="sec">Integrazione consigliata</h2>`;
-aliBody += `<div class="card"><table class="integ">`;
-integ.integratori.forEach(x => { aliBody += `<tr><td class="n">${esc(x.nome)}</td><td>${esc(x.dosaggio)}</td></tr>`; });
-aliBody += `</table></div>`;
-aliBody += `<div class="note-im">Integratori di riferimento su <b>Lifepro Nutrition</b> · codice sconto <b>SIMONE10</b> (10% di sconto).</div>`;
-
+aliBody += `<div class="sec">Integrazione consigliata</div><table class="t"><tr><th style="width:42%">Integratore</th><th>Dosaggio</th></tr>`;
+integ.integratori.forEach(x => { aliBody += `<tr><td class="exn">${esc(x.nome)}</td><td>${esc(x.dosaggio)}</td></tr>`; });
+aliBody += `</table><div class="note-im">Integratori su <b>Lifepro Nutrition</b> · codice sconto <b>SIMONE10</b> (10% di sconto).</div>`;
 fs.writeFileSync(path.join(outDir, 'Fuel-Alimentazione.html'),
-  page('Alimentazione', aliBody, cic.schema || 'Ciclizzazione B · B · B · A', `Piano alimentare · aggiornato il ${dataStr}`));
+  page('Programma settimanale', 'Piano Alimentare', `Ciclizzazione: ${cic.schema || ''}`, aliBody));
 
-// ---------- PDF 2: ALLENAMENTO ----------
-function wkStrip(e) {
-  let h = `<div class="wk">`;
-  if (e.ultimo) h += `<span class="w ult"><b>Ultimo:</b> ${esc(e.ultimo)}</span>`;
-  if (e.settimane) {
-    for (const k of Object.keys(e.settimane).sort()) {
-      const v = e.settimane[k];
-      if (v) h += `<span class="w"><b>S${esc(k)}:</b> ${esc(v)}</span>`;
-    }
-  }
-  return h + `</div>`;
-}
-function exBlock(e, i) {
-  return `<div class="ex"><div class="eh"><div class="num">${i}</div><div class="en">${esc(e.nome)}</div>${e.serie ? `<div class="srt">${esc(e.serie)}</div>` : ''}</div>
-  ${e.note ? `<div class="enote">${esc(e.note)}</div>` : ''}${wkStrip(e)}</div>`;
+// ================= PDF 2: ALLENAMENTO =================
+function exRow(e) {
+  const chips = [];
+  if (e.ultimo) chips.push(`<b>Ult:</b> ${esc(e.ultimo)}`);
+  if (e.settimane) for (const k of Object.keys(e.settimane).sort()) if (e.settimane[k]) chips.push(`<b>S${k}:</b> ${esc(e.settimane[k])}`);
+  const pesi = chips.length ? `<div class="pesi">⚖︎ ${chips.join(' · ')}</div>` : '';
+  const nome = e.superset ? `<span class="ss">◆ SUPERSET — </span>${esc(e.nome)}` : esc(e.nome);
+  return `<tr><td><span class="exn">${nome}</span>${pesi}</td><td>${esc(e.note || '')}</td><td class="serie">${esc(e.serie || '')}</td></tr>`;
 }
 let allBody = '';
 alle.giorni.forEach(g => {
-  allBody += `<h2 class="sec">${esc(g.nome)} <span class="tag">${esc(g.focus || '')}</span></h2>`;
-  allBody += `<div class="card" style="padding:4px 14px">`;
-  // raggruppa i superset consecutivi
-  let i = 0;
-  while (i < g.esercizi.length) {
-    const e = g.esercizi[i];
-    if (e.superset) {
-      // trova il blocco superset consecutivo
-      allBody += `<div class="ss-wrap"><div class="ss-lab">◆ Superset</div>`;
-      while (i < g.esercizi.length && g.esercizi[i].superset) { allBody += exBlock(g.esercizi[i], i + 1); i++; }
-      allBody += `</div>`;
-    } else { allBody += exBlock(e, i + 1); i++; }
-  }
-  allBody += `</div>`;
+  allBody += `<div class="daytitle">${esc(g.nome)}</div><div class="daysub">${esc(g.focus || '')}</div>`;
+  allBody += `<table class="t"><tr><th style="width:30%">Esercizio</th><th style="width:55%">Note tecniche</th><th style="width:15%">Serie</th></tr>`;
+  g.esercizi.forEach(e => { allBody += exRow(e); });
+  allBody += `</table>`;
 });
-// complementare
 if (alle.complementare) {
-  allBody += `<h2 class="sec">${esc(alle.complementare.titolo)} <span class="tag">${esc(alle.complementare.sottotitolo || '')}</span></h2>`;
-  allBody += `<div class="compl">`;
-  alle.complementare.voci.forEach(v => {
-    allBody += `<div class="ci"><b>${esc(v.nome)}</b> — ${esc(v.volume || '')}<br><small>${esc(v.note || '')}</small></div>`;
-  });
-  allBody += `</div>`;
+  allBody += `<div class="daytitle">${esc(alle.complementare.titolo)}</div><div class="daysub">${esc(alle.complementare.sottotitolo || '')}</div>`;
+  allBody += `<table class="t"><tr><th style="width:22%">Attività</th><th style="width:58%">Note</th><th style="width:20%">Volume</th></tr>`;
+  alle.complementare.voci.forEach(v => { allBody += `<tr><td class="exn">${esc(v.nome)}</td><td>${esc(v.note || '')}</td><td class="serie">${esc(v.volume || '')}</td></tr>`; });
+  allBody += `</table>`;
 }
-// note esecutive
 if (alle.noteEsecutive) {
-  allBody += `<h2 class="sec">Note esecutive</h2>`;
+  allBody += `<div class="sec">Note esecutive</div><table class="t">`;
   const map = { serieDiAvvicinamento: 'Serie di avvicinamento', caricoInterno: 'Carico interno', recupero: 'Recupero' };
-  for (const k of Object.keys(alle.noteEsecutive)) {
-    allBody += `<div class="note-im"><b>${esc(map[k] || k)}:</b> ${esc(alle.noteEsecutive[k])}</div>`;
-  }
+  for (const k of Object.keys(alle.noteEsecutive)) allBody += `<tr><td class="note-lab">${esc(map[k] || k)}</td><td>${esc(alle.noteEsecutive[k])}</td></tr>`;
+  allBody += `</table>`;
 }
-
 fs.writeFileSync(path.join(outDir, 'Fuel-Allenamento.html'),
-  page('Allenamento', allBody, 'Pesi S1 → S4', `Scheda allenamento · aggiornato il ${dataStr}`));
+  page('Programma settimanale', 'Piano di Allenamento', 'Pesi aggiornati (Ult · S1 → S4)', allBody));
 
-// ---------- PDF 3: CICLIZZAZIONE ----------
-const giorniLabel = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato']; // index = getDay()
-const settimanaOrder = [1, 2, 3, 4, 5, 6, 0]; // Lun -> Dom
-const wmapPdf = { 1: 'g1', 2: 'g2', 4: 'g3', 5: 'g4' };
+// ================= PDF 3: CICLIZZAZIONE (calendario a griglia) =================
 const alti = (cic.regola && Array.isArray(cic.regola.giorniAlti)) ? cic.regola.giorniAlti : [0];
 const subA = (ali.giorni && ali.giorni.A && ali.giorni.A.sottotitolo) || 'Carboidrati alti';
 const subB = (ali.giorni && ali.giorni.B && ali.giorni.B.sottotitolo) || 'Carboidrati bassi';
-
-let cicBody = '';
-cicBody += `<h2 class="sec">La regola <span class="tag">${esc(cic.schema || '')}</span></h2>`;
-cicBody += `<div class="note-im">${esc(cic.descrizione || '')}</div>`;
-cicBody += `<div class="compl" style="margin-top:4px">
-  <div class="ci"><b>Giorno A — Alto</b><br><small>${esc(subA)}</small></div>
-  <div class="ci"><b>Giorno B — Basso</b><br><small>${esc(subB)}</small></div></div>`;
-cicBody += `<h2 class="sec">La tua settimana</h2>`;
-cicBody += `<div class="card"><table class="integ"><tr>
-  <td class="n" style="width:30%"><b>Giorno</b></td><td style="width:34%"><b>Carboidrati</b></td><td><b>Allenamento</b></td></tr>`;
-for (const d of settimanaOrder) {
-  const tipo = alti.includes(d) ? 'A' : 'B';
-  const carb = tipo === 'A' ? 'ALTI (Giorno A)' : 'Bassi (Giorno B)';
-  const gid = wmapPdf[d];
-  const allen = gid ? ((alle.giorni.find(x => x.id === gid) || {}).nome || '—') : 'Riposo';
-  const hi = tipo === 'A' ? ' style="background:var(--softB)"' : '';
-  cicBody += `<tr${hi}><td class="n">${esc(giorniLabel[d])}</td><td><b>${esc(carb)}</b></td><td>${esc(allen)}</td></tr>`;
+const dow = (oggi.getDay() + 6) % 7;                // 0 = lunedì
+const startCal = new Date(oggi); startCal.setDate(oggi.getDate() - dow);
+let cal = `<table class="cal"><tr>` + ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'].map(x => `<th>${x}</th>`).join('') + `</tr>`;
+for (let w = 0; w < 8; w++) {
+  cal += `<tr>`;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(startCal); d.setDate(startCal.getDate() + w * 7 + i);
+    const tipo = alti.includes(d.getDay()) ? 'A' : 'B';
+    cal += `<td${d.getDay() === 0 ? ' class="dom"' : ''}><div class="date">${dd(d.getDate())}/${dd(d.getMonth() + 1)}</div><span class="ab ${tipo}">${tipo}</span></td>`;
+  }
+  cal += `</tr>`;
 }
-cicBody += `</table></div>`;
-cicBody += `<div class="note-im">💡 La <b>domenica</b> è l'unico giorno a carboidrati alti (refeed), ed è giorno di riposo dall'allenamento. Tutti gli altri giorni sono a carboidrati bassi.</div>`;
-if (cic.fonte) cicBody += `<div class="foot" style="margin-top:8px">Fonte: ${esc(cic.fonte)}</div>`;
-
+cal += `</table>`;
+let cicBody = '';
+cicBody += `<div class="note-im">${esc(cic.descrizione || '')} Schema: <b>${esc(cic.schema || '')}</b>.</div>`;
+cicBody += `<div class="legend"><div class="li"><b>A — Alto</b><br><small>${esc(subA)}</small></div><div class="li"><b>B — Basso</b><br><small>${esc(subB)}</small></div></div>`;
+cicBody += `<div class="daytitle">Calendario (8 settimane)</div>`;
+cicBody += cal;
+cicBody += `<div class="note-im">💡 La <b>domenica</b> è l'unico giorno a carboidrati <b>alti</b> (A, refeed) ed è giorno di riposo dall'allenamento. Tutti gli altri giorni sono a carboidrati <b>bassi</b> (B).</div>`;
 fs.writeFileSync(path.join(outDir, 'Fuel-Ciclizzazione.html'),
-  page('Ciclizzazione', cicBody, cic.schema || 'Domenica ALTA', `Ciclizzazione carboidrati · aggiornato il ${dataStr}`));
+  page('Programma settimanale', 'Calendario Ciclizzazione', cic.schema || '', cicBody));
 
 console.log('HTML generati in:', outDir);
 console.log(' - Fuel-Alimentazione.html');
