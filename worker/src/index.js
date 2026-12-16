@@ -144,6 +144,22 @@ async function quantoVado(owner, nome, SUPA_URL, SUPA_KEY) {
   return vals.length ? `Su ${ex.nome} stai usando ${vals.join(', ')} chili.` : `Su ${ex.nome} in scheda hai ${ex.peso} chili.`;
 }
 
+// "Fatto Fuel": hai finito una serie -> dici SOLO il peso e lo salva da solo
+// sull'esercizio in corso (il primo con una serie libera), alla prima serie libera.
+async function fattoSerie(owner, frase, SUPA_URL, SUPA_KEY) {
+  const pe = estraiPeso(frase || '');
+  if (!pe) return "Non ho capito il peso. Di' solo il numero, ad esempio quaranta.";
+  const { oggi, pj } = await todayPj(owner);
+  if (!pj || !pj.esercizi || !pj.esercizi.length) return 'Oggi e riposo, niente da salvare.';
+  const map = await loggedMap(owner, oggi, SUPA_URL, SUPA_KEY);
+  for (const ex of pj.esercizi) {
+    if (loggedVals(map, ex).length < serieCount(ex.serie)) {
+      return scrivi(owner, oggi, ex, pe.peso, null, SUPA_URL, SUPA_KEY);
+    }
+  }
+  return 'Hai gia completato tutte le serie di oggi. Grande!';
+}
+
 // Secondi di recupero del prossimo esercizio (numero puro, per l'azione "Avvia timer").
 async function recuperoSec(owner, SUPA_URL, SUPA_KEY) {
   const { oggi, pj } = await todayPj(owner);
@@ -225,6 +241,10 @@ export default {
       const msg = await processSet(url.searchParams.get('nome') || '', url.searchParams.get('w') || '', url.searchParams.get('s') || '', env.SUPABASE_URL, env.SUPABASE_KEY, u);
       return new Response(msg, { headers: H });
     }
+    if (url.pathname === '/fatto') {
+      const frase = url.searchParams.get('t') || url.searchParams.get('w') || '';
+      return new Response(await fattoSerie(u.toLowerCase(), frase, env.SUPABASE_URL, env.SUPABASE_KEY), { headers: H });
+    }
     if (url.pathname === '/prossimo') {
       return new Response(await prossimoEx(u.toLowerCase(), env.SUPABASE_URL, env.SUPABASE_KEY), { headers: H });
     }
@@ -245,6 +265,6 @@ export default {
       if (url.searchParams.get('f') === 'txt') return new Response(w.riga || `Giorno ${w.giorno} · ${w.allenamento}`, { headers: H });
       return new Response(JSON.stringify(w), { headers: { ...H, 'content-type': 'application/json; charset=utf-8' } });
     }
-    return new Response('Fuel worker attivo. /segna?t=  /lista  /set?nome=&w=  /prossimo  /pesi  /quanto?nome=  /recupero  /watch', { headers: H });
+    return new Response('Fuel worker attivo. /segna?t=  /fatto?t=  /lista  /set?nome=&w=  /prossimo  /pesi  /quanto?nome=  /recupero  /watch', { headers: H });
   }
 };
