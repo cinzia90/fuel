@@ -84,6 +84,79 @@ async function todayPj(u) {
   return { oggi, pj };
 }
 
+// --- LETTURA LIVE dei pesi gia segnati oggi (dal cloud Supabase) ---
+// Ritorna { <ex.id>: { <numeroSerie>: peso } } con solo i log di OGGI.
+async function loggedMap(owner, oggi, SUPA_URL, SUPA_KEY) {
+  const hdr = { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY };
+  let all = [];
+  try { const r = await fetch(`${SUPA_URL}/rest/v1/fuel_dati?owner=eq.${owner}&select=k,v`, { headers: hdr }); if (r.ok) all = await r.json(); } catch {}
+  const map = {};
+  for (const x of all) {
+    if (!x.v) continue;
+    const m = String(x.k).match(/^log\|([^|]+)\|([^|]+)\|s(\d+)$/);
+    if (m && m[1] === oggi) { (map[m[2]] = map[m[2]] || {})[parseInt(m[3], 10)] = x.v; }
+  }
+  return map;
+}
+// valori segnati per un esercizio, in ordine di serie (es. ["40","42","42"])
+function loggedVals(map, ex) {
+  const o = map[ex.id] || {};
+  return Object.keys(o).map(Number).sort((a, b) => a - b).map(n => o[n]);
+}
+
+// "Prossimo esercizio": il primo di oggi con ancora una serie libera, + peso e serie.
+async function prossimoEx(owner, SUPA_URL, SUPA_KEY) {
+  const { oggi, pj } = await todayPj(owner);
+  if (!pj || !pj.esercizi || !pj.esercizi.length) return 'Oggi e riposo, nessun allenamento in programma.';
+  const map = await loggedMap(owner, oggi, SUPA_URL, SUPA_KEY);
+  for (const ex of pj.esercizi) {
+    const ns = serieCount(ex.serie);
+    const vals = loggedVals(map, ex);
+    if (vals.length < ns) {
+      const peso = vals.length ? vals[vals.length - 1] : ex.peso;
+      return `Prossimo esercizio: ${ex.nome}. ${peso} chili. Serie ${vals.length + 1} di ${ns}.`;
+    }
+  }
+  return 'Hai completato tutti gli esercizi di oggi. Grande!';
+}
+
+// "Pesi di oggi" LIVE: legge i pesi che stai davvero usando (cloud), scheda come riserva.
+async function pesiLive(owner, SUPA_URL, SUPA_KEY) {
+  const { oggi, pj } = await todayPj(owner);
+  if (!pj || !pj.esercizi || !pj.esercizi.length) return 'Oggi e riposo, nessun peso da leggere.';
+  const map = await loggedMap(owner, oggi, SUPA_URL, SUPA_KEY);
+  let s = `Pesi di oggi, ${pj.giorno}. `;
+  for (const ex of pj.esercizi) {
+    const vals = loggedVals(map, ex);
+    s += vals.length ? `${ex.nome}: ${vals.join(', ')} chili. ` : `${ex.nome}: ${ex.peso} in scheda. `;
+  }
+  return s.trim();
+}
+
+// "A quanto vado sul [esercizio]": peso live di quell'esercizio, scheda come riserva.
+async function quantoVado(owner, nome, SUPA_URL, SUPA_KEY) {
+  const { oggi, pj } = await todayPj(owner);
+  if (!pj || !pj.esercizi || !pj.esercizi.length) return 'Oggi e riposo.';
+  const ex = matchEx(pj, nome);
+  if (!ex) return `${nome} non e tra gli esercizi di oggi.`;
+  const map = await loggedMap(owner, oggi, SUPA_URL, SUPA_KEY);
+  const vals = loggedVals(map, ex);
+  return vals.length ? `Su ${ex.nome} stai usando ${vals.join(', ')} chili.` : `Su ${ex.nome} in scheda hai ${ex.peso} chili.`;
+}
+
+// Secondi di recupero del prossimo esercizio (numero puro, per l'azione "Avvia timer").
+async function recuperoSec(owner, SUPA_URL, SUPA_KEY) {
+  const { oggi, pj } = await todayPj(owner);
+  if (!pj || !pj.esercizi || !pj.esercizi.length) return '90';
+  const map = await loggedMap(owner, oggi, SUPA_URL, SUPA_KEY);
+  for (const ex of pj.esercizi) {
+    const ns = serieCount(ex.serie);
+    if (loggedVals(map, ex).length < ns) return String(ex.rec || 90);
+  }
+  const last = pj.esercizi[pj.esercizi.length - 1];
+  return String((last && last.rec) || 90);
+}
+
 // scrive il peso dato un esercizio gia individuato
 async function scrivi(owner, oggi, ex, peso, serie, SUPA_URL, SUPA_KEY) {
   const ns = serieCount(ex.serie);
@@ -152,6 +225,18 @@ export default {
       const msg = await processSet(url.searchParams.get('nome') || '', url.searchParams.get('w') || '', url.searchParams.get('s') || '', env.SUPABASE_URL, env.SUPABASE_KEY, u);
       return new Response(msg, { headers: H });
     }
+    if (url.pathname === '/prossimo') {
+      return new Response(await prossimoEx(u.toLowerCase(), env.SUPABASE_URL, env.SUPABASE_KEY), { headers: H });
+    }
+    if (url.pathname === '/pesi') {
+      return new Response(await pesiLive(u.toLowerCase(), env.SUPABASE_URL, env.SUPABASE_KEY), { headers: H });
+    }
+    if (url.pathname === '/quanto') {
+      return new Response(await quantoVado(u.toLowerCase(), url.searchParams.get('nome') || '', env.SUPABASE_URL, env.SUPABASE_KEY), { headers: H });
+    }
+    if (url.pathname === '/recupero') {
+      return new Response(await recuperoSec(u.toLowerCase(), env.SUPABASE_URL, env.SUPABASE_KEY), { headers: H });
+    }
     if (url.pathname === '/watch') {
       // mini-API per le complication del quadrante Apple Watch: dati di OGGI
       const oggi = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
@@ -160,6 +245,6 @@ export default {
       if (url.searchParams.get('f') === 'txt') return new Response(w.riga || `Giorno ${w.giorno} · ${w.allenamento}`, { headers: H });
       return new Response(JSON.stringify(w), { headers: { ...H, 'content-type': 'application/json; charset=utf-8' } });
     }
-    return new Response('Fuel worker attivo. /segna?t=  /lista  /set?nome=&w=  /watch', { headers: H });
+    return new Response('Fuel worker attivo. /segna?t=  /lista  /set?nome=&w=  /prossimo  /pesi  /quanto?nome=  /recupero  /watch', { headers: H });
   }
 };
