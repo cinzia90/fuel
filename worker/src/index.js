@@ -144,20 +144,31 @@ async function quantoVado(owner, nome, SUPA_URL, SUPA_KEY) {
   return vals.length ? `Su ${ex.nome} stai usando ${vals.join(', ')} chili.` : `Su ${ex.nome} in scheda hai ${ex.peso} chili.`;
 }
 
-// "Fatto Fuel": hai finito una serie -> dici SOLO il peso e lo salva da solo
-// sull'esercizio in corso (il primo con una serie libera), alla prima serie libera.
+// "Inserisci peso": comando unico e intelligente.
+//  - "inserisci peso 40 alla leg curl" -> cerca leg curl nella scheda di oggi e lo aggiorna
+//  - "inserisci peso 42" (solo numero)  -> lo mette sull'esercizio in corso (prima serie libera)
+//  - "...alla serie 2" opzionale per scegliere la serie.
 async function fattoSerie(owner, frase, SUPA_URL, SUPA_KEY) {
-  const pe = estraiPeso(frase || '');
+  if (!frase || !frase.trim()) return "Non ho capito. Di' il peso, ad esempio quaranta, oppure quaranta alla leg curl.";
+  let s = ' ' + norm(frase) + ' ';
+  let serie = null;
+  const sm = s.match(/serie\s+(\w+)/);
+  if (sm) { const sn = /^\d+$/.test(sm[1]) ? parseInt(sm[1], 10) : wordNum(sm[1]); if (sn != null) { serie = sn; s = s.replace(sm[0], ' '); } }
+  const pe = estraiPeso(s);
   if (!pe) return "Non ho capito il peso. Di' solo il numero, ad esempio quaranta.";
+  s = pe.rest.replace(/\b(segna|segno|inserisci|metti|aggiungi|kg|kilogrammi|chili|chilo|alla|allo|all|al|agli|ai|alle|a|della|dello|delle|degli|dei|del|di|la|il|lo|le|gli|i|un|una|con|per|serie|peso)\b/g, ' ').replace(/\s+/g, ' ').trim();
   const { oggi, pj } = await todayPj(owner);
   if (!pj || !pj.esercizi || !pj.esercizi.length) return 'Oggi e riposo, niente da salvare.';
   const map = await loggedMap(owner, oggi, SUPA_URL, SUPA_KEY);
-  for (const ex of pj.esercizi) {
-    if (loggedVals(map, ex).length < serieCount(ex.serie)) {
-      return scrivi(owner, oggi, ex, pe.peso, null, SUPA_URL, SUPA_KEY);
-    }
+  let ex;
+  if (s) {
+    ex = matchEx(pj, s);
+    if (!ex) return `Non trovo ${s} nella scheda di oggi. Riprova col nome dell'esercizio.`;
+  } else {
+    for (const e of pj.esercizi) { if (loggedVals(map, e).length < serieCount(e.serie)) { ex = e; break; } }
+    if (!ex) return 'Hai gia completato tutte le serie di oggi. Grande!';
   }
-  return 'Hai gia completato tutte le serie di oggi. Grande!';
+  return scrivi(owner, oggi, ex, pe.peso, serie, SUPA_URL, SUPA_KEY);
 }
 
 // Secondi di recupero del prossimo esercizio (numero puro, per l'azione "Avvia timer").
