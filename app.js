@@ -421,8 +421,36 @@ function siriRow(name, url, dated) {
   </div>`;
 }
 
+// ---- ARCHIVIO (piani passati, sola lettura) ----
+async function renderArchivio() {
+  const base = USER.base + 'storico/';
+  let h = `<h1 class="page">Archivio</h1><p class="sub">I tuoi piani precedenti, in sola lettura. Apri o scarica i PDF all’occorrenza.</p>`;
+  let idx = null;
+  try { const r = await fetch(base + 'index.json?x=' + Date.now()); if (r.ok) idx = await r.json(); } catch {}
+  const snaps = (idx && idx.snapshots) || [];
+  if (!snaps.length) {
+    h += `<div class="card"><p class="meta">Ancora nessun piano archiviato. Quando aggiorniamo l’allenamento o l’alimentazione, la versione precedente viene salvata qui.</p></div>`;
+    view().innerHTML = h; return;
+  }
+  const link = (base2, file, label) => file
+    ? `<a class="dl-btn" href="${base2}${encodeURIComponent(file)}" target="_blank" rel="noopener"><span class="lbl">${ESC(label)}</span></a>` : '';
+  for (const s of snaps) {
+    const f = s.files || {};
+    const sb = base + s.data + '/';
+    h += `<div class="card"><h2>📅 ${ESC(s.titolo || s.data)}</h2>`;
+    if (s.nota) h += `<p class="meta" style="margin:2px 0 10px">${ESC(s.nota)}</p>`;
+    h += `<div class="siri-dl">`;
+    h += link(sb, f.alimentazione, '🍽️ Alimentazione (PDF)');
+    h += link(sb, f.allenamento, '🏋️ Allenamento (PDF)');
+    h += link(sb, f.ciclizzazione, '🔄 Ciclizzazione (PDF)');
+    h += link(sb, f.pesi, '📝 Pesi (storico)');
+    h += `</div></div>`;
+  }
+  view().innerHTML = h;
+}
+
 // ---- NAV ----
-const TABS = { oggi: renderOggi, allenamento: renderAllenamento, note: renderNote, siri: renderSiri };
+const TABS = { oggi: renderOggi, allenamento: renderAllenamento, note: renderNote, siri: renderSiri, archivio: renderArchivio };
 function go(tab) {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-current', t.dataset.tab === tab ? 'true' : 'false'));
   (TABS[tab] || renderOggi)();

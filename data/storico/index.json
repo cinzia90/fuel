@@ -1,0 +1,15 @@
+{
+  "snapshots": [
+    {
+      "data": "2026-12-16",
+      "titolo": "16 dicembre 2026",
+      "nota": "Ciclizzazione domenica alta · pesi del blocco precedente (progressione S1–S4 completa) prima del reset al nuovo blocco.",
+      "files": {
+        "alimentazione": "Fuel-Alimentazione.pdf",
+        "allenamento": "Fuel-Allenamento.pdf",
+        "ciclizzazione": "Fuel-Ciclizzazione.pdf",
+        "pesi": "Pesi-Settimanali-completo.txt"
+      }
+    }
+  ]
+}
