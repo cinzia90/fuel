@@ -1,0 +1,11 @@
+# Mini-test diagnostico: gira su Linux (sempre disponibile e gratis).
+# Serve solo a capire se l'account puo' usare GitHub Actions.
+name: Diagnostica Linux
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prova
+        run: echo "Le GitHub Actions funzionano su questo account."
