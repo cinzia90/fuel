@@ -17,7 +17,7 @@
           "id": "spuntino",
           "nome": "Pasto 2 - Spuntino",
           "proteine": ["20g proteine in polvere"],
-          "carboidrati": ["50g crema di riso", "50g gallette", "50g cornflakes", "60g farina d'avena (con avena: senza grassi aggiunti in questo pasto)"],
+          "carboidrati": ["50g crema di riso", "50g gallette", "50g cornflakes"],
           "grassi": []
         },
         {
