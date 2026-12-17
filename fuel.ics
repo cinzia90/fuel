@@ -253,7 +253,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20261101T130000
 DTEND:20261101T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-32@cinzia90.github.io
@@ -509,7 +509,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20261108T130000
 DTEND:20261108T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-64@cinzia90.github.io
@@ -765,7 +765,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20261115T130000
 DTEND:20261115T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-96@cinzia90.github.io
@@ -1021,7 +1021,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20261122T130000
 DTEND:20261122T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-128@cinzia90.github.io
@@ -1277,7 +1277,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20261129T130000
 DTEND:20261129T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-160@cinzia90.github.io
@@ -1533,7 +1533,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20261206T130000
 DTEND:20261206T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-192@cinzia90.github.io
@@ -1789,7 +1789,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20261213T130000
 DTEND:20261213T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-224@cinzia90.github.io
@@ -2045,7 +2045,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20261220T130000
 DTEND:20261220T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-256@cinzia90.github.io
@@ -2301,7 +2301,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20261227T130000
 DTEND:20261227T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-288@cinzia90.github.io
@@ -2557,7 +2557,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270103T130000
 DTEND:20270103T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-320@cinzia90.github.io
@@ -2813,7 +2813,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270110T130000
 DTEND:20270110T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-352@cinzia90.github.io
@@ -3069,7 +3069,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270117T130000
 DTEND:20270117T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-384@cinzia90.github.io
@@ -3325,7 +3325,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270124T130000
 DTEND:20270124T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-416@cinzia90.github.io
@@ -3581,7 +3581,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270131T130000
 DTEND:20270131T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-448@cinzia90.github.io
@@ -3837,7 +3837,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270207T130000
 DTEND:20270207T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-480@cinzia90.github.io
@@ -4093,7 +4093,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270214T130000
 DTEND:20270214T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-512@cinzia90.github.io
@@ -4349,7 +4349,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270221T130000
 DTEND:20270221T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-544@cinzia90.github.io
@@ -4605,7 +4605,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270228T130000
 DTEND:20270228T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-576@cinzia90.github.io
@@ -4861,7 +4861,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270307T130000
 DTEND:20270307T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-608@cinzia90.github.io
@@ -5117,7 +5117,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270314T130000
 DTEND:20270314T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-640@cinzia90.github.io
@@ -5373,7 +5373,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270321T130000
 DTEND:20270321T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-672@cinzia90.github.io
@@ -5629,7 +5629,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270328T130000
 DTEND:20270328T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-704@cinzia90.github.io
@@ -5885,7 +5885,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270404T130000
 DTEND:20270404T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-736@cinzia90.github.io
@@ -6141,7 +6141,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270411T130000
 DTEND:20270411T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-768@cinzia90.github.io
@@ -6397,7 +6397,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270418T130000
 DTEND:20270418T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-800@cinzia90.github.io
@@ -6653,7 +6653,7 @@ DTSTAMP:20261127T000000Z
 DTSTART:20270425T130000
 DTEND:20270425T133000
 SUMMARY:Pranzo · Giorno A
-DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca
+DESCRIPTION:PROTEINE: 120g pollo / 200g albume / 200g yogurt / 150g platessa / 150g merluzzo\nCARBOIDRATI: 50g riso / 50g gallette / 50g crema di riso / 60g pane / 60g farina d'avena\nGRASSI: 10g olio EVO / 20g burro d'arachidi / 20g frutta secca / ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca
 END:VEVENT
 BEGIN:VEVENT
 UID:fuel-cinzia-832@cinzia90.github.io

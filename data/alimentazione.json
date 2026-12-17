@@ -17,8 +17,8 @@
           "id": "pranzo",
           "nome": "Pasto 2 - Pranzo",
           "proteine": ["120g pollo", "200g albume", "200g yogurt", "150g platessa", "150g merluzzo"],
-          "carboidrati": ["50g riso", "50g gallette", "50g crema di riso", "60g pane"],
-          "grassi": ["10g olio EVO", "20g burro d'arachidi", "20g frutta secca"]
+          "carboidrati": ["50g riso", "50g gallette", "50g crema di riso", "60g pane", "60g farina d'avena"],
+          "grassi": ["10g olio EVO", "20g burro d'arachidi", "20g frutta secca", "ℹ️ Opzione con farina d'avena: grassi dimezzati → 5g olio EVO o 10g burro d'arachidi o 10g frutta secca"]
         },
         {
           "id": "spuntino",
