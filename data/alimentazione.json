@@ -59,7 +59,7 @@
           "nome": "Pasto 3",
           "proteine": ["20g proteine in polvere"],
           "carboidrati": ["40g crema di riso", "40g gallette", "40g cornflakes", "48g farina d'avena"],
-          "grassi": ["ℹ️ Opzione con farina d'avena: nessun grasso aggiunto in questo pasto"]
+          "grassi": []
         },
         {
           "id": "cena",
