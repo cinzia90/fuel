@@ -163,7 +163,9 @@ function renderOggi() {
 }
 function macroBlock(label, items) {
   if (!items || !items.length) return '';
-  return `<div class="macro"><div class="label">${label}</div><ul>` + items.map(x => `<li>${ESC(x)}</li>`).join('') + `</ul></div>`;
+  return `<div class="macro"><div class="label">${label}</div><ul>` + items.map(x => String(x).startsWith('ℹ️')
+    ? `<li style="list-style:none;margin-left:-18px;margin-top:4px;color:var(--mute);font-size:12.5px;font-style:italic">${ESC(x)}</li>`
+    : `<li>${ESC(x)}</li>`).join('') + `</ul></div>`;
 }
 
 // ---- ALLENAMENTO ----

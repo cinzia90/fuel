@@ -93,7 +93,11 @@ ${bodyHtml}
 
 function optList(arr) {
   if (!arr || !arr.length) return '—';
-  return arr.map((o, i) => (i ? 'oppure ' : '') + esc(o)).join('<br>');
+  const reali = arr.filter(o => !String(o).startsWith('ℹ️'));
+  const note = arr.filter(o => String(o).startsWith('ℹ️'));
+  let h = reali.map((o, i) => (i ? 'oppure ' : '') + esc(o)).join('<br>');
+  for (const n of note) h += `<div style="color:var(--steel);font-size:9.5px;margin-top:4px;font-style:italic">${esc(n)}</div>`;
+  return h || '—';
 }
 
 // ================= PDF 1: ALIMENTAZIONE =================
