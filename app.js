@@ -80,6 +80,50 @@ function setBadge() {
   b.textContent = 'Oggi: Giorno ' + t + (t === 'A' ? ' (alto)' : ' (basso)');
 }
 
+// ---- CONTROLLO GIORNALIERO (acqua, cardio, passi) ----
+const ACQUA_GOAL = 4000, PASSI_GOAL = 10000;
+function isoDay(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function ctrlKey(name, iso) { return name + '|' + iso; }
+function ctrlRaw(name, iso) { return Store.has('ctrl', ctrlKey(name, iso)) ? (Store.raw('ctrl', ctrlKey(name, iso)) ?? '') : ''; }
+function ctrlNum(name, iso) { const v = parseFloat(ctrlRaw(name, iso)); return isNaN(v) ? 0 : v; }
+function ctrlSet(name, val) { Store.set('ctrl', ctrlKey(name, isoDay(new Date())), val); }
+function dayGoals(iso) {
+  const acqua = ctrlNum('acqua', iso) >= ACQUA_GOAL;
+  const cardio = ctrlRaw('cardioAM', iso) === '1';
+  const passi = ctrlNum('passi', iso) >= PASSI_GOAL;
+  return { acqua, cardio, passi, tutti: acqua && cardio && passi, qualche: acqua || cardio || passi };
+}
+function controlloCard() {
+  const iso = isoDay(new Date());
+  const ml = ctrlNum('acqua', iso), L = (ml / 1000).toFixed(1);
+  const pct = Math.min(100, Math.round(ml / ACQUA_GOAL * 100));
+  const cAM = ctrlRaw('cardioAM', iso) === '1', cP = ctrlRaw('cardioPost', iso) === '1';
+  const passi = ctrlNum('passi', iso), pOk = passi >= PASSI_GOAL;
+  let h = `<div class="card ctrl"><h2>✅ Controllo di oggi</h2>`;
+  h += `<div class="ctrl-row"><div class="ctrl-top"><span>💧 Acqua</span><b class="${ml >= ACQUA_GOAL ? 'ok' : ''}">${L} / 4 L${ml >= ACQUA_GOAL ? ' ✓' : ''}</b></div>
+    <div class="bar"><span style="width:${pct}%"></span></div>
+    <div class="ctrl-btns"><button data-w="250">+250</button><button data-w="500">+500 ml</button><button data-w="-250" class="minus">−250</button></div></div>`;
+  h += `<div class="ctrl-row"><div class="ctrl-top"><span>🏃 Cardio</span></div>
+    <div class="ctrl-btns"><button data-c="cardioAM" class="chk ${cAM ? 'on' : ''}">${cAM ? '✓ ' : ''}Mattutino 30'</button>
+    <button data-c="cardioPost" class="chk ${cP ? 'on' : ''}">${cP ? '✓ ' : ''}Post 20'</button></div></div>`;
+  h += `<div class="ctrl-row"><div class="ctrl-top"><span>👟 Passi</span><b class="${pOk ? 'ok' : ''}">${passi.toLocaleString('it-IT')} / 10.000${pOk ? ' ✓' : ''}</b></div>
+    <div class="ctrl-btns"><input type="number" inputmode="numeric" class="passi-in" placeholder="segna i passi" value="${passi || ''}"><button data-pwatch="1" class="minus">dal Watch</button></div></div>`;
+  h += `<div class="ctrl-week">`;
+  const lab = ['D', 'L', 'M', 'M', 'G', 'V', 'S'];
+  for (let i = 6; i >= 0; i--) { const d = new Date(Date.now() - i * 86400000); const g = dayGoals(isoDay(d)); h += `<div class="wd ${g.tutti ? 'full' : ''}"><span>${lab[d.getDay()]}</span><i>${g.tutti ? '●' : (g.qualche ? '◐' : '○')}</i></div>`; }
+  h += `</div></div>`;
+  return h;
+}
+function wireControllo() {
+  const iso = () => isoDay(new Date());
+  view().querySelectorAll('.ctrl [data-w]').forEach(b => b.onclick = () => { const nv = Math.max(0, ctrlNum('acqua', iso()) + parseInt(b.dataset.w, 10)); ctrlSet('acqua', String(nv)); renderOggi(); });
+  view().querySelectorAll('.ctrl [data-c]').forEach(b => b.onclick = () => { const on = ctrlRaw(b.dataset.c, iso()) === '1'; ctrlSet(b.dataset.c, on ? '' : '1'); renderOggi(); });
+  const pin = view().querySelector('.ctrl .passi-in');
+  if (pin) pin.onchange = () => { ctrlSet('passi', String(parseInt(pin.value, 10) || 0)); renderOggi(); };
+  const pw = view().querySelector('.ctrl [data-pwatch]');
+  if (pw) pw.onclick = () => alert('Per leggere i passi in automatico dal tuo Apple Watch creeremo un Comando “Passi Fuel” (azione Salute). Per ora scrivili a mano qui. 👟');
+}
+
 // ---- OGGI ----
 let oggiSel = null;
 function renderOggi() {
@@ -95,6 +139,7 @@ function renderOggi() {
   h += `<div class="switcher">` + pills.map(p =>
     `<button class="${(oggiSel || null) === p.id ? 'active' : ''}" data-sel="${p.id ?? ''}">${ESC(p.label)}</button>`).join('') + `</div>`;
   h += `<div class="card"><h2>${ESC(g.nome)}</h2><div class="meta">${ESC(g.sottotitolo)}</div></div>`;
+  if (!oggiSel) h += controlloCard();
   // allenamento di oggi (per giorno della settimana; lun G1, mar G2, gio G3, ven G4)
   const wmap = { 1: 'g1', 2: 'g2', 4: 'g3', 5: 'g4' };
   const gid = wmap[new Date().getDay()];
@@ -111,6 +156,7 @@ function renderOggi() {
   }
   h += `<p class="eaa">${ESC(DATA.alimentazione.eaa)}</p>`;
   view().innerHTML = h;
+  wireControllo();
   view().querySelectorAll('.switcher button').forEach(b => b.onclick = () => { oggiSel = b.dataset.sel || null; renderOggi(); });
   const tw = view().querySelector('.today-wk');
   if (tw) tw.onclick = () => { selGiorno = DATA.allenamento.giorni.find(x => x.id === tw.dataset.gid); window.scrollTo(0, 0); go('allenamento'); };

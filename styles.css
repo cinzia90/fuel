@@ -197,3 +197,23 @@ h1.page { font-size: 25px; margin: 4px 0 2px; font-style: italic; text-transform
 .tab .ico { font-size: 19px; height: 20px; display: flex; align-items: center; }
 .tab .ico svg { width: 20px; height: 20px; }
 .tab[aria-current="true"] { color: var(--primary); }
+.tab span:last-child { font-size: 10px; line-height: 1.05; text-align: center; }
+
+/* ---- controllo giornaliero ---- */
+.ctrl h2 { margin-bottom: 8px; }
+.ctrl-row { padding: 10px 0; border-top: 1px solid rgba(255,255,255,.07); }
+.ctrl-row:first-of-type { border-top: 0; padding-top: 2px; }
+.ctrl-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; margin-bottom: 6px; }
+.ctrl-top b.ok { color: var(--ok); }
+.ctrl .bar { height: 8px; border-radius: 6px; background: rgba(255,255,255,.1); overflow: hidden; margin: 2px 0 9px; }
+.ctrl .bar > span { display: block; height: 100%; background: var(--gradient); border-radius: 6px; transition: width .2s; }
+.ctrl-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ctrl-btns button { background: var(--primary); color: #fff; border: 0; border-radius: 10px; padding: 9px 13px; font-weight: 800; font-size: 13px; font-family: var(--font); }
+.ctrl-btns button.minus { background: rgba(255,255,255,.14); color: var(--text); }
+.ctrl-btns button.chk { background: rgba(255,255,255,.1); color: var(--text); }
+.ctrl-btns button.chk.on { background: #1f7a4d; color: #fff; }
+.ctrl .passi-in { flex: 1; min-width: 130px; background: var(--field); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; color: var(--text); font-size: 15px; font-family: var(--font); }
+.ctrl-week { display: flex; gap: 6px; margin-top: 12px; }
+.ctrl-week .wd { flex: 1; text-align: center; font-size: 11px; color: var(--mute); }
+.ctrl-week .wd i { display: block; font-style: normal; font-size: 15px; color: rgba(255,255,255,.22); margin-top: 2px; }
+.ctrl-week .wd.full i { color: var(--ok); }
