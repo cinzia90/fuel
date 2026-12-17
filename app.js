@@ -55,7 +55,7 @@ async function cloudPut(k, v) {
 const DATA = {};
 async function loadData() {
   const names = ['ciclizzazione', 'alimentazione', 'allenamento', 'integrazione'];
-  const res = await Promise.all(names.map(n => fetch(USER.base + n + '.json').then(r => r.json())));
+  const res = await Promise.all(names.map(n => fetch(USER.base + n + '.json?v=' + Date.now()).then(r => r.json())));
   names.forEach((n, i) => DATA[n] = res[i]);
 }
 function dayType(date) {
