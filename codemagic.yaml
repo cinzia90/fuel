@@ -19,7 +19,7 @@ workflows:
     environment:
       groups:
         - apple
-      xcode: "16.4"
+      xcode: "26.2"        # SDK iOS 26 richiesto da App Store Connect (era 16.4 = SDK 18.5, rifiutato)
     scripts:
       - name: Installa XcodeGen
         script: brew install xcodegen
