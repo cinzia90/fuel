@@ -47,16 +47,21 @@ workflows:
 
       - name: Compila e archivia (Release, iPhone+Watch)
         script: |
+          set -o pipefail
           xcodebuild \
             -project FuelWatch/FuelWatch.xcodeproj \
             -scheme Fuel \
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$CM_BUILD_DIR/build/Fuel.xcarchive" \
-            archive
+            archive 2>&1 | tee "$CM_BUILD_DIR/archive.log" || {
+              echo "########## ARCHIVE FALLITO — righe con 'error:' ##########"
+              grep -n "error:" "$CM_BUILD_DIR/archive.log" | tail -60
+              echo "########## (fine righe di errore) ##########"
+              exit 1
+            }
           echo "=== Verifica: app Watch inclusa nell'app iPhone ==="
-          ls -la "$CM_BUILD_DIR/build/Fuel.xcarchive/Products/Applications/Fuel.app/Watch/" \
-            || echo "ATTENZIONE: cartella Watch non trovata nell'archivio"
+          ls -la "$CM_BUILD_DIR/build/Fuel.xcarchive/Products/Applications/Fuel.app/Watch/" || true
 
       - name: Prepara la chiave API Apple (.p8)
         script: |
