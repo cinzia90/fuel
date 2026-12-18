@@ -55,19 +55,26 @@ workflows:
             -archivePath "$CM_BUILD_DIR/build/FuelWatch.xcarchive" \
             archive
 
+      - name: Prepara la chiave API Apple (.p8)
+        script: |
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          printf '%s' "$ASC_KEY_P8" > "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+
       - name: Esporta il pacchetto (.ipa)
         script: |
+          sed -i '' "s/__TEAM_ID__/${APPLE_TEAM_ID}/g" FuelWatch/ExportOptions.plist
           xcodebuild -exportArchive \
             -archivePath "$CM_BUILD_DIR/build/FuelWatch.xcarchive" \
             -exportPath "$CM_BUILD_DIR/export" \
-            -exportOptionsPlist "$HOME/export_options.plist"
+            -exportOptionsPlist FuelWatch/ExportOptions.plist \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
           ls -la "$CM_BUILD_DIR/export"
 
       - name: Carica su TestFlight
         script: |
-          # altool cerca la chiave .p8 in ~/.appstoreconnect/private_keys
-          mkdir -p "$HOME/.appstoreconnect/private_keys"
-          printf '%s' "$ASC_KEY_P8" > "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
           IPA=$(ls "$CM_BUILD_DIR/export"/*.ipa | head -n1)
           echo "Carico: $IPA"
           # Le app solo-watch a volte vogliono un tipo diverso: provo watchos, poi ios.
