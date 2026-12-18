@@ -22,7 +22,7 @@ workflows:
     environment:
       groups:
         - apple
-      xcode: latest
+      xcode: 16.4          # Xcode 16: l'export delle app solo-Watch e' rotto su 26/27
     scripts:
       - name: Installa XcodeGen
         script: brew install xcodegen
