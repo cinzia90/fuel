@@ -22,7 +22,7 @@ workflows:
     environment:
       groups:
         - apple
-      xcode: 16.4          # Xcode 16: l'export delle app solo-Watch e' rotto su 26/27
+      xcode: "16.4"        # tra virgolette! Xcode 16: l'export solo-Watch e' rotto su 26/27
     scripts:
       - name: Diagnostica Xcode
         script: |
@@ -70,6 +70,7 @@ workflows:
 
       - name: Esporta il pacchetto (.ipa)
         script: |
+          echo "######## XCODE IN USO: $(xcodebuild -version | tr '\n' ' ') ########"
           sed -i '' "s/__TEAM_ID__/${APPLE_TEAM_ID}/g" FuelWatch/ExportOptions.plist
           xcodebuild -exportArchive \
             -archivePath "$CM_BUILD_DIR/build/FuelWatch.xcarchive" \
