@@ -1,0 +1,78 @@
+# ============================================================================
+# FuelWatch -> TestFlight  (compilazione GRATIS su Codemagic, zero Mac in casa)
+# ----------------------------------------------------------------------------
+# Codemagic offre un "Mac nel cloud" gratis (500 minuti/mese) SENZA carta.
+# Si avvia a MANO dal sito codemagic.io (pulsante "Start new build").
+#
+# Prima servono le STESSE 4 chiavi Apple di GitHub, inserite su Codemagic come
+# "Environment variables" dentro un gruppo chiamato  apple :
+#   ASC_KEY_ID     -> l'ID della chiave API di App Store Connect (Z337B6LP3K)
+#   ASC_ISSUER_ID  -> l'Issuer ID
+#   ASC_KEY_P8     -> il contenuto del file .p8 (la chiave privata) [SECURE]
+#   APPLE_TEAM_ID  -> il Team ID (6T3TN26CJ8)
+# ============================================================================
+workflows:
+  fuelwatch-testflight:
+    name: FuelWatch TestFlight
+    instance_type: mac_mini_m2        # Mac in cloud gratis (free tier)
+    max_build_duration: 60
+    environment:
+      groups:
+        - apple                       # il gruppo con le 4 variabili qui sopra
+      xcode: latest
+    scripts:
+      - name: Installa XcodeGen
+        script: brew install xcodegen
+
+      - name: Genera il progetto Xcode
+        working_directory: FuelWatch
+        script: xcodegen generate
+
+      - name: Prepara la chiave API Apple
+        script: |
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          printf '%s' "$ASC_KEY_P8" > "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          echo "KEY_PATH=$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8" >> "$CM_ENV"
+
+      - name: Inserisci il Team ID nelle opzioni di export
+        script: sed -i '' "s/__TEAM_ID__/${APPLE_TEAM_ID}/g" FuelWatch/ExportOptions.plist
+
+      - name: Compila e archivia (Release, watchOS)
+        script: |
+          xcodebuild \
+            -project FuelWatch/FuelWatch.xcodeproj \
+            -scheme FuelWatch \
+            -configuration Release \
+            -destination 'generic/platform=watchOS' \
+            -archivePath "$CM_BUILD_DIR/build/FuelWatch.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            archive
+
+      - name: Esporta il pacchetto (.ipa)
+        script: |
+          xcodebuild -exportArchive \
+            -archivePath "$CM_BUILD_DIR/build/FuelWatch.xcarchive" \
+            -exportPath "$CM_BUILD_DIR/export" \
+            -exportOptionsPlist FuelWatch/ExportOptions.plist \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          ls -la "$CM_BUILD_DIR/export"
+
+      - name: Carica su TestFlight
+        script: |
+          IPA=$(ls "$CM_BUILD_DIR/export"/*.ipa | head -n1)
+          echo "Carico: $IPA"
+          # Le app solo-watch a volte vogliono un tipo diverso: provo watchos, poi ios.
+          xcrun altool --upload-app --type watchos --file "$IPA" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" \
+          || xcrun altool --upload-app --type ios --file "$IPA" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+    artifacts:
+      - $CM_BUILD_DIR/export/*.ipa
+      - $CM_BUILD_DIR/build/FuelWatch.xcarchive
