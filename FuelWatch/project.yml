@@ -1,10 +1,12 @@
-# Progetto XcodeGen per FuelWatch.
-# Lo usa sia la compilazione in cloud (GitHub Actions) sia, volendo, il Mac.
+# Progetto XcodeGen: app iPhone "Fuel" (contenitore) + app Apple Watch "Fuel".
+# L'app iPhone serve solo per poter pubblicare su App Store/TestFlight: la vera
+# app e' quella sul Watch, che viene INCLUSA (embedded) dentro quella iPhone.
 # Genera "FuelWatch.xcodeproj" con: `xcodegen` (dentro questa cartella).
 name: FuelWatch
 options:
   bundleIdPrefix: com.cinzia.fuel
   deploymentTarget:
+    iOS: "16.0"
     watchOS: "9.0"
   createIntermediateGroups: true
 settings:
@@ -12,8 +14,28 @@ settings:
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
-    # DEVELOPMENT_TEAM viene passato dalla CI (segreto), non si scrive qui.
 targets:
+  # --- App iPhone (contenitore) ---
+  Fuel:
+    type: application
+    platform: iOS
+    sources:
+      - Phone
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cinzia.fuel
+        PRODUCT_NAME: Fuel
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: Fuel
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+    dependencies:
+      - target: FuelWatch
+        embed: true
+
+  # --- App Apple Watch (la vera app) ---
   FuelWatch:
     type: application
     platform: watchOS
@@ -27,13 +49,15 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_CFBundleDisplayName: Fuel
         INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.cinzia.fuel
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         TARGETED_DEVICE_FAMILY: "4"
         SWIFT_VERSION: "5.0"
 schemes:
-  FuelWatch:
+  Fuel:
     build:
       targets:
+        Fuel: all
         FuelWatch: all
     run:
       config: Debug

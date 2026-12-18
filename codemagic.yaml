@@ -1,16 +1,13 @@
 # ============================================================================
-# FuelWatch -> TestFlight  (compilazione GRATIS su Codemagic, zero Mac in casa)
+# Fuel (iPhone + Watch) -> TestFlight  (compilazione GRATIS su Codemagic)
 # ----------------------------------------------------------------------------
-# Codemagic offre un "Mac nel cloud" gratis (500 minuti/mese) SENZA carta.
+# App iPhone "contenitore" con dentro la vera app per Apple Watch.
 # Si avvia a MANO dal sito codemagic.io (pulsante "Start new build").
 #
-# Firma di DISTRIBUZIONE App Store (per TestFlight): NON servono dispositivi
-# registrati. Codemagic crea da solo certificato + profilo via API Apple.
-#
-# Servono queste variabili d'ambiente nel gruppo  apple :
-#   ASC_KEY_ID              -> Key ID della chiave API App Store Connect (Z337B6LP3K)
+# Variabili d'ambiente necessarie nel gruppo  apple :
+#   ASC_KEY_ID              -> Key ID chiave API App Store Connect (Z337B6LP3K)
 #   ASC_ISSUER_ID           -> Issuer ID
-#   ASC_KEY_P8              -> contenuto del file .p8 (chiave privata API)  [Secret]
+#   ASC_KEY_P8              -> contenuto del file .p8 (chiave privata API)   [Secret]
 #   APPLE_TEAM_ID           -> Team ID (6T3TN26CJ8)
 #   CERTIFICATE_PRIVATE_KEY -> chiave privata del certificato di firma (PEM) [Secret]
 # ============================================================================
@@ -22,16 +19,8 @@ workflows:
     environment:
       groups:
         - apple
-      xcode: "16.4"        # tra virgolette! Xcode 16: l'export solo-Watch e' rotto su 26/27
+      xcode: "16.4"
     scripts:
-      - name: Diagnostica Xcode
-        script: |
-          echo "=== Xcode IN USO ==="
-          xcodebuild -version
-          xcode-select -p
-          echo "=== Xcode DISPONIBILI sul Mac ==="
-          ls -d /Applications/Xcode*.app 2>/dev/null || true
-
       - name: Installa XcodeGen
         script: brew install xcodegen
 
@@ -42,26 +31,32 @@ workflows:
       - name: Firma di distribuzione (App Store, senza dispositivi)
         script: |
           keychain initialize
-          app-store-connect fetch-signing-files "com.cinzia.fuel.watch" \
-            --platform IOS \
-            --type IOS_APP_STORE \
-            --issuer-id "$ASC_ISSUER_ID" \
-            --key-id "$ASC_KEY_ID" \
-            --private-key @env:ASC_KEY_P8 \
-            --certificate-key @env:CERTIFICATE_PRIVATE_KEY \
-            --create
+          for BID in com.cinzia.fuel com.cinzia.fuel.watch; do
+            echo "=== Firma per $BID ==="
+            app-store-connect fetch-signing-files "$BID" \
+              --platform IOS \
+              --type IOS_APP_STORE \
+              --issuer-id "$ASC_ISSUER_ID" \
+              --key-id "$ASC_KEY_ID" \
+              --private-key @env:ASC_KEY_P8 \
+              --certificate-key @env:CERTIFICATE_PRIVATE_KEY \
+              --create
+          done
           keychain add-certificates
           xcode-project use-profiles
 
-      - name: Compila e archivia (Release, watchOS)
+      - name: Compila e archivia (Release, iPhone+Watch)
         script: |
           xcodebuild \
             -project FuelWatch/FuelWatch.xcodeproj \
-            -scheme FuelWatch \
+            -scheme Fuel \
             -configuration Release \
-            -destination 'generic/platform=watchOS' \
-            -archivePath "$CM_BUILD_DIR/build/FuelWatch.xcarchive" \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$CM_BUILD_DIR/build/Fuel.xcarchive" \
             archive
+          echo "=== Verifica: app Watch inclusa nell'app iPhone ==="
+          ls -la "$CM_BUILD_DIR/build/Fuel.xcarchive/Products/Applications/Fuel.app/Watch/" \
+            || echo "ATTENZIONE: cartella Watch non trovata nell'archivio"
 
       - name: Prepara la chiave API Apple (.p8)
         script: |
@@ -73,7 +68,7 @@ workflows:
           echo "######## XCODE IN USO: $(xcodebuild -version | tr '\n' ' ') ########"
           sed -i '' "s/__TEAM_ID__/${APPLE_TEAM_ID}/g" FuelWatch/ExportOptions.plist
           xcodebuild -exportArchive \
-            -archivePath "$CM_BUILD_DIR/build/FuelWatch.xcarchive" \
+            -archivePath "$CM_BUILD_DIR/build/Fuel.xcarchive" \
             -exportPath "$CM_BUILD_DIR/export" \
             -exportOptionsPlist FuelWatch/ExportOptions.plist \
             -allowProvisioningUpdates \
@@ -86,11 +81,8 @@ workflows:
         script: |
           IPA=$(ls "$CM_BUILD_DIR/export"/*.ipa | head -n1)
           echo "Carico: $IPA"
-          # Le app solo-watch a volte vogliono un tipo diverso: provo watchos, poi ios.
-          xcrun altool --upload-app --type watchos --file "$IPA" \
-            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" \
-          || xcrun altool --upload-app --type ios --file "$IPA" \
+          xcrun altool --upload-app --type ios --file "$IPA" \
             --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
     artifacts:
       - $CM_BUILD_DIR/export/*.ipa
-      - $CM_BUILD_DIR/build/FuelWatch.xcarchive
+      - $CM_BUILD_DIR/build/Fuel.xcarchive
