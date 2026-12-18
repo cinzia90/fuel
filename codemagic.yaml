@@ -34,6 +34,7 @@ workflows:
           for BID in com.cinzia.fuel com.cinzia.fuel.watch; do
             echo "=== Firma per $BID ==="
             app-store-connect fetch-signing-files "$BID" \
+              --strict-match-identifier \
               --platform IOS \
               --type IOS_APP_STORE \
               --issuer-id "$ASC_ISSUER_ID" \
