@@ -17,7 +17,3 @@ struct PhoneContentView: View {
         .padding()
     }
 }
-
-#Preview {
-    PhoneContentView()
-}
