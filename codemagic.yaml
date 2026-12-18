@@ -24,6 +24,14 @@ workflows:
         - apple
       xcode: 16.4          # Xcode 16: l'export delle app solo-Watch e' rotto su 26/27
     scripts:
+      - name: Diagnostica Xcode
+        script: |
+          echo "=== Xcode IN USO ==="
+          xcodebuild -version
+          xcode-select -p
+          echo "=== Xcode DISPONIBILI sul Mac ==="
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+
       - name: Installa XcodeGen
         script: brew install xcodegen
 
