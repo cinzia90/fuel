@@ -169,13 +169,27 @@ function macroBlock(label, items) {
 }
 
 // ---- ALLENAMENTO ----
+// selGiorno: null = non inizializzato (apre su OGGI) · 'overview' = schermata Giorni/strumenti · oggetto = un giorno
 let selGiorno = null;
+// Allenamento di oggi, ordine lun=G1, mar=G2, gio=G3, ven=G4 (mer/sab/dom = riposo).
+function todayGiornoApp() {
+  const wmap = { 1: 'g1', 2: 'g2', 4: 'g3', 5: 'g4' };
+  const gid = wmap[new Date().getDay()];
+  return gid ? DATA.allenamento.giorni.find(x => x.id === gid) : null;
+}
 function renderAllenamento() {
-  if (!selGiorno) {
-    let h = `<h1 class="page">Allenamento</h1><p class="sub">Scegli il giorno.</p><div class="daypick">`;
+  if (selGiorno === null) selGiorno = todayGiornoApp() || 'overview';
+
+  // ---- Schermata "Giorni" + strumenti (PDF, cronometro, note) ----
+  if (selGiorno === 'overview') {
+    const tg = todayGiornoApp();
+    let h = `<h1 class="page">Allenamento</h1><p class="sub">Scegli il giorno.</p>`;
+    if (tg) h += `<button class="lg-btn" id="toToday" style="margin:0 0 12px">🏋️ Vai all’allenamento di oggi: ${ESC(tg.nome.split(' ')[0])}</button>`;
+    h += `<div class="daypick">`;
     for (const d of DATA.allenamento.giorni) {
       const parts = d.nome.split(' '); const g = parts[0]; const rest = parts.slice(1).join(' ');
-      h += `<button data-g="${d.id}"><span class="g">${ESC(g)}</span><span class="n">${ESC(rest)}</span><span class="f">${ESC(d.focus)}</span></button>`;
+      const oggi = tg && tg.id === d.id ? ' · oggi' : '';
+      h += `<button data-g="${d.id}"><span class="g">${ESC(g)}</span><span class="n">${ESC(rest)}</span><span class="f">${ESC(d.focus)}${oggi}</span></button>`;
     }
     h += `</div>`;
     h += `<div class="card tools"><h2>⏱ Cronometro</h2><div class="tool-btns"><button data-tool="chrono">▶ Avvia cronometro</button></div></div>`;
@@ -196,6 +210,7 @@ function renderAllenamento() {
     }
     h += `</div>`;
     view().innerHTML = h;
+    const tt = document.getElementById('toToday'); if (tt) tt.onclick = () => { selGiorno = tg; window.scrollTo(0, 0); renderAllenamento(); };
     view().querySelectorAll('.nota-del').forEach(btn => btn.onclick = () => {
       const k = btn.dataset.k; delete Store.v[k]; Store.persist();
       if (cloudOn) cloudPut(k, '').catch(() => {});
@@ -206,12 +221,24 @@ function renderAllenamento() {
     const expBtn = view().querySelector('[data-export]'); if (expBtn) expBtn.onclick = esportaPesi;
     return;
   }
+
+  // ---- Vista di un giorno, con selettore per INVERTIRE il giorno ----
   const d = selGiorno;
-  let h = `<button class="backlink" id="back">&larr; Giorni</button>`;
-  h += `<h1 class="page">${ESC(d.nome)}</h1><p class="sub">${ESC(d.focus)}</p>`;
+  const tg = todayGiornoApp();
+  let h = `<div class="switcher daysw">`;
+  for (const g of DATA.allenamento.giorni) {
+    const act = g.id === d.id ? 'active' : '';
+    const star = tg && tg.id === g.id ? ' •' : '';
+    h += `<button class="${act}" data-g="${g.id}">${ESC(g.nome.split(' ')[0])}${star}</button>`;
+  }
+  h += `</div>`;
+  const oggiLbl = tg && tg.id === d.id ? ' · oggi' : (tg ? '' : '');
+  h += `<h1 class="page">${ESC(d.nome)}</h1><p class="sub">${ESC(d.focus)}${oggiLbl}</p>`;
   for (const ex of d.esercizi) h += exerciseCard(ex);
+  h += `<button class="backlink" id="toTools" style="margin-top:14px">⋯ Strumenti, PDF pesi e appunti</button>`;
   view().innerHTML = h;
-  document.getElementById('back').onclick = () => { selGiorno = null; window.scrollTo(0, 0); renderAllenamento(); };
+  view().querySelectorAll('.daysw button').forEach(b => b.onclick = () => { selGiorno = DATA.allenamento.giorni.find(x => x.id === b.dataset.g); window.scrollTo(0, 0); renderAllenamento(); });
+  document.getElementById('toTools').onclick = () => { selGiorno = 'overview'; window.scrollTo(0, 0); renderAllenamento(); };
   wireExercise(view());
 }
 
@@ -515,7 +542,7 @@ function go(tab) {
   (TABS[tab] || renderOggi)();
   try { localStorage.setItem('fuel.tab', tab); } catch {}
 }
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => go(t.dataset.tab));
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => { if (t.dataset.tab === 'allenamento') selGiorno = null; go(t.dataset.tab); });
 
 // ---- UTENTI / LOGIN ----
 function userBase(code) { return code === 'cinzia' ? 'data/' : 'clienti/' + code + '/'; }
