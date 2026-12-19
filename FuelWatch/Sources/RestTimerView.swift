@@ -23,26 +23,32 @@ struct RestTimerView: View {
     var body: some View {
         ZStack {
             Fuel.bg.ignoresSafeArea()
-            VStack(spacing: 10) {
+            VStack(spacing: 8) {
+                // Anello grande e quadrato: si adatta alla larghezza, il numero sta dentro.
                 ZStack {
-                    Circle().stroke(Fuel.card, lineWidth: 10)
+                    Circle().stroke(Fuel.card, lineWidth: 9)
                     Circle()
                         .trim(from: 0, to: progress)
                         .stroke(finished ? Color.green : Fuel.red,
-                                style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                                style: StrokeStyle(lineWidth: 9, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                         .animation(.linear(duration: 0.3), value: progress)
                     VStack(spacing: 0) {
                         Text(fmt(remaining))
-                            .font(.system(size: 36, weight: .bold, design: .rounded))
+                            .font(.system(size: 30, weight: .bold, design: .rounded))
                             .foregroundStyle(.white)
                             .monospacedDigit()
+                            .minimumScaleFactor(0.6)
+                            .lineLimit(1)
                         Text(finished ? "pronta!" : "recupero")
                             .font(.caption2)
                             .foregroundStyle(finished ? .green : Fuel.red)
                     }
+                    .padding(22)   // tiene il testo lontano dall'anello
                 }
-                .padding(.horizontal, 6)
+                .aspectRatio(1, contentMode: .fit)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 10)
 
                 HStack(spacing: 8) {
                     Button { remaining += 15 } label: {

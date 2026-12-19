@@ -1,29 +1,96 @@
 import Foundation
 
-// Un giorno di allenamento, cosi come viene letto dal file JSON generato dalla PWA:
-// https://cinzia90.github.io/fuel/<base>siri/watchapp/<AAAA-MM-GG>.json
-struct DayPlan: Codable {
-    let data: String
-    let giornoSett: String
-    let tipoCarb: String
-    let riposo: Bool
-    let titolo: String
-    let icona: String
+// =====================================================================
+// I dati vengono letti DIRETTAMENTE dalle stesse fonti della PWA iPhone
+// (https://cinzia90.github.io/fuel/<base>allenamento.json , alimentazione.json ,
+// ciclizzazione.json) cosi iPhone e Apple Watch sono SEMPRE allineati.
+// =====================================================================
+
+// ---- ALLENAMENTO ----
+struct Allenamento: Codable {
+    let settimaneCount: Int?
+    let giorni: [Giorno]
+}
+
+struct Giorno: Codable, Identifiable {
+    let id: String
+    let nome: String
+    let focus: String?
     let esercizi: [Exercise]
 }
 
 struct Exercise: Codable, Identifiable, Hashable {
+    let eid: String?          // "id" nel JSON (chiave stabile, es. "g1-e1")
     let nome: String
-    let serie: String
-    let peso: String
-    let note: String
-    let recupero: Int
-    let immagine: String
-    let superset: Bool
+    let serie: String?
+    let note: String?
+    let recupero: String?
+    let immagine: String?
+    let superset: Bool?
+    let ultimo: String?
+    let settimane: [String: String]?
 
-    var id: String { nome }
+    enum CodingKeys: String, CodingKey {
+        case eid = "id", nome, serie, note, recupero, immagine, superset, ultimo, settimane
+    }
 
-    // Reps / dettaglio serie (es. "3x8/10"). Vuoto -> "-".
-    var serieView: String { serie.isEmpty ? "-" : serie }
-    var pesoView: String { peso.isEmpty ? "da impostare" : peso }
+    // Chiave stabile per salvare i pesi (identica a quella dell'iPhone).
+    var id: String { eid ?? nome }
+
+    var serieView: String { (serie?.isEmpty == false) ? serie! : "-" }
+    var noteText: String { note ?? "" }
+    var isSuperset: Bool { superset ?? false }
+
+    // URL foto assoluto (il JSON ha un percorso relativo tipo "img/exercises/...").
+    var immagineURL: String {
+        guard let im = immagine, !im.isEmpty else { return "" }
+        if im.hasPrefix("http") { return im }
+        return "https://cinzia90.github.io/fuel/" + im
+    }
+
+    // Recupero in secondi, interpretando il testo (es. "90 sec", "1 min").
+    var recuperoSec: Int {
+        let s = (recupero ?? "").lowercased()
+        if let r = s.range(of: #"(\d+(?:[.,]\d+)?)\s*min"#, options: .regularExpression) {
+            let num = s[r].replacingOccurrences(of: ",", with: ".")
+                .components(separatedBy: CharacterSet(charactersIn: "0123456789.").inverted).joined()
+            return Int((Double(num) ?? 0) * 60)
+        }
+        if let r = s.range(of: #"(\d+)\s*sec"#, options: .regularExpression) {
+            let num = s[r].components(separatedBy: CharacterSet.decimalDigits.inverted).joined()
+            return Int(num) ?? 90
+        }
+        return 90 // default consigliato quando non indicato
+    }
+}
+
+// ---- ALIMENTAZIONE ----
+struct Alimentazione: Codable {
+    let eaa: String?
+    let giorni: [String: GiornoDieta]   // chiavi "A" e "B"
+}
+
+struct GiornoDieta: Codable {
+    let nome: String
+    let sottotitolo: String?
+    let pasti: [Pasto]
+}
+
+struct Pasto: Codable, Identifiable {
+    let id: String
+    let nome: String
+    let proteine: [String]
+    let carboidrati: [String]
+    let grassi: [String]
+}
+
+// ---- CICLIZZAZIONE (regola A/B) ----
+struct Ciclizzazione: Codable {
+    let regola: Regola
+}
+
+struct Regola: Codable {
+    let giorniAlti: [Int]?
+    let dataAncora: String?
+    let pattern: [String]?
 }

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var store = Store()
+    @StateObject private var weights = WeightStore()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -13,25 +14,27 @@ struct ContentView: View {
             .navigationTitle("Fuel")
         }
         .tint(Fuel.red)
-        .task { await store.load() }
+        .task { await reload() }
         .onChange(of: scenePhase) { phase in
-            // quando torni sull'app, ricarica (cosi vedi sempre il giorno giusto)
-            if phase == .active { Task { await store.load() } }
+            if phase == .active { Task { await reload() } }
         }
+    }
+
+    private func reload() async {
+        weights.owner = store.code
+        async let a: Void = store.load()
+        async let b: Void = weights.fetch()
+        _ = await (a, b)
     }
 
     @ViewBuilder
     private var content: some View {
-        if store.loading && store.plan == nil {
+        if store.loading && store.allenamento == nil && store.alimentazione == nil {
             ProgressView().tint(Fuel.red)
-        } else if let p = store.plan {
-            if p.riposo {
-                RestView(plan: p, store: store)
-            } else {
-                WorkoutView(plan: p, store: store)
-            }
+        } else if store.allenamento != nil || store.alimentazione != nil {
+            HomeView(store: store, weights: weights)
         } else if let e = store.error {
-            Button { Task { await store.load() } } label: {
+            Button { Task { await reload() } } label: {
                 VStack(spacing: 8) {
                     Image(systemName: "arrow.clockwise")
                         .font(.title2).foregroundStyle(Fuel.red)

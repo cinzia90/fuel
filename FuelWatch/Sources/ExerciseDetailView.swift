@@ -4,24 +4,29 @@ struct ExerciseDetailView: View {
     let index: Int
     let total: Int
     let ex: Exercise
+    @ObservedObject var store: Store
+    @ObservedObject var weights: WeightStore
 
     @State private var showTimer = false
+    @State private var editingField: String? = nil   // "ultimo" | "w1"...
+
+    private var weekFields: [String] {
+        var f: [String] = []
+        for w in 1...store.settimaneCount { f.append("w\(w)") }
+        return f
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
 
-                // Foto esercizio (caricata dal sito). Placeholder se assente.
-                if let url = URL(string: ex.immagine), !ex.immagine.isEmpty {
+                // Foto esercizio (dal sito)
+                if let url = URL(string: ex.immagineURL), !ex.immagineURL.isEmpty {
                     AsyncImage(url: url) { phase in
                         switch phase {
-                        case .success(let img):
-                            img.resizable().scaledToFill()
-                        case .failure:
-                            placeholder
-                        default:
-                            ProgressView().tint(Fuel.red)
-                                .frame(maxWidth: .infinity, minHeight: 90)
+                        case .success(let img): img.resizable().scaledToFill()
+                        case .failure: placeholder
+                        default: ProgressView().tint(Fuel.red).frame(maxWidth: .infinity, minHeight: 90)
                         }
                     }
                     .frame(height: 110)
@@ -33,32 +38,75 @@ struct ExerciseDetailView: View {
 
                 HStack(spacing: 8) {
                     chip(title: "Serie", value: ex.serieView)
-                    chip(title: "Peso", value: ex.pesoView, accent: true)
+                    chip(title: "Recupero", value: fmt(ex.recuperoSec), accent: true)
                 }
 
-                if ex.superset {
+                if ex.isSuperset {
                     Text("\u{1F501} SUPERSET").font(.caption2).bold().foregroundStyle(Fuel.red)
                 }
 
-                if !ex.note.isEmpty {
-                    Text(ex.note).font(.caption2).foregroundStyle(Fuel.mute)
+                if !ex.noteText.isEmpty {
+                    Text(ex.noteText).font(.caption2).foregroundStyle(Fuel.mute)
                 }
 
-                Button {
-                    showTimer = true
-                } label: {
-                    Label("Avvia recupero \(fmt(ex.recupero))", systemImage: "timer")
+                // ---- PESI (modificabili, sincronizzati con iPhone) ----
+                Text("PESI").font(.system(size: 10)).bold().foregroundStyle(Fuel.mute).padding(.top, 2)
+                weightRow(label: "Ultimo", field: "ultimo", ref: true)
+                ForEach(Array(weekFields.enumerated()), id: \.element) { i, f in
+                    weightRow(label: "S\(i + 1)", field: f)
+                }
+
+                Button { showTimer = true } label: {
+                    Label("Avvia recupero \(fmt(ex.recuperoSec))", systemImage: "timer")
                         .frame(maxWidth: .infinity)
                 }
                 .tint(Fuel.red)
-                .padding(.top, 2)
+                .padding(.top, 4)
             }
             .padding(.horizontal, 2)
         }
         .navigationTitle("\(index)/\(total)")
         .sheet(isPresented: $showTimer) {
-            RestTimerView(total: max(ex.recupero, 5))
+            RestTimerView(total: max(ex.recuperoSec, 5))
         }
+        .sheet(item: Binding(
+            get: { editingField.map { FieldBox(id: $0) } },
+            set: { editingField = $0?.id }
+        )) { box in
+            WeightEditorView(
+                titolo: "\(ex.nome)",
+                sottotitolo: etichetta(box.id),
+                current: weights.value(exId: ex.id, field: box.id, base: baseValue(box.id))
+            ) { nuovo in
+                Task { await weights.set(exId: ex.id, field: box.id, value: nuovo) }
+            }
+        }
+    }
+
+    // Riga peso: tocca per modificare.
+    private func weightRow(label: String, field: String, ref: Bool = false) -> some View {
+        let val = weights.value(exId: ex.id, field: field, base: baseValue(field))
+        let changed = weights.has(exId: ex.id, field: field)
+        return Button {
+            editingField = field
+        } label: {
+            HStack {
+                Text(label)
+                    .font(.caption).bold()
+                    .foregroundStyle(ref ? Fuel.red : Fuel.mute)
+                    .frame(width: 42, alignment: .leading)
+                Text(val.isEmpty ? "\u{2014}" : val)
+                    .font(.footnote)
+                    .foregroundStyle(val.isEmpty ? Fuel.mute : .white)
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                Spacer()
+                if changed { Image(systemName: "icloud.fill").font(.system(size: 9)).foregroundStyle(Fuel.red) }
+                Image(systemName: "pencil").font(.caption2).foregroundStyle(Fuel.mute)
+            }
+            .padding(8)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Fuel.card))
+        }
+        .buttonStyle(.plain)
     }
 
     private var placeholder: some View {
@@ -74,14 +122,32 @@ struct ExerciseDetailView: View {
             Text(title.uppercased()).font(.system(size: 9)).foregroundStyle(Fuel.mute)
             Text(value).font(.footnote).bold()
                 .foregroundStyle(accent ? Fuel.red : .white)
-                .lineLimit(3).minimumScaleFactor(0.7)
+                .lineLimit(2).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(6)
         .background(RoundedRectangle(cornerRadius: 8).fill(Fuel.card))
     }
 
+    private func baseValue(_ field: String) -> String {
+        if field == "ultimo" { return ex.ultimo ?? "" }
+        if field.hasPrefix("w") {
+            let n = String(field.dropFirst())
+            return ex.settimane?[n] ?? ""
+        }
+        return ""
+    }
+
+    private func etichetta(_ field: String) -> String {
+        if field == "ultimo" { return "Ultimo peso usato" }
+        if field.hasPrefix("w") { return "Settimana \(field.dropFirst())" }
+        return field
+    }
+
     private func fmt(_ s: Int) -> String {
         s >= 60 ? "\(s / 60):\(String(format: "%02d", s % 60))" : "\(s)s"
     }
 }
+
+// Involucro per usare .sheet(item:) con una String.
+private struct FieldBox: Identifiable { let id: String }
