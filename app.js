@@ -74,10 +74,36 @@ function todayType() { return dayType(new Date()); }
 const ESC = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const view = () => document.getElementById('view');
 
+// ---- POPUP STILIZZATO (conferme/avvisi al posto dei dialoghi nativi) ----
+function fuelPopup(msg, opts) {
+  opts = opts || {};
+  const okTxt = opts.okText || 'OK';
+  const cancelTxt = opts.cancelText; // assente => avviso a un solo pulsante
+  return new Promise(resolve => {
+    const T = (typeof FUEL_T === 'function') ? FUEL_T : (s => s);
+    const ov = document.createElement('div');
+    ov.className = 'fuel-pop';
+    ov.innerHTML = `<div class="pop-card" role="dialog" aria-modal="true">
+      <img src="brand/logo.png" alt="" class="pop-logo" />
+      <div class="pop-msg">${ESC(T(msg))}</div>
+      <div class="pop-actions">
+        ${cancelTxt ? `<button type="button" class="pop-cancel">${ESC(T(cancelTxt))}</button>` : ''}
+        <button type="button" class="pop-ok">${ESC(T(okTxt))}</button>
+      </div></div>`;
+    document.body.appendChild(ov);
+    const close = val => { ov.remove(); resolve(val); };
+    ov.querySelector('.pop-ok').onclick = () => close(true);
+    const c = ov.querySelector('.pop-cancel'); if (c) c.onclick = () => close(false);
+    ov.addEventListener('click', e => { if (e.target === ov) close(false); });
+  });
+}
+function fuelConfirm(msg) { return fuelPopup(msg, { okText: 'Esci', cancelText: 'Annulla' }); }
+function fuelAlert(msg) { return fuelPopup(msg, { okText: 'OK' }); }
+
 function setBadge() {
   const t = todayType(); const b = document.getElementById('day-badge');
   b.hidden = false; b.className = 'day-badge ' + t;
-  b.textContent = 'Oggi: Giorno ' + t + (t === 'A' ? ' (alto)' : ' (basso)');
+  b.textContent = 'Oggi \u00b7 Giorno ' + t;
 }
 
 // ---- CONTROLLO GIORNALIERO (acqua, cardio, passi) ----
@@ -121,7 +147,7 @@ function wireControllo() {
   const pin = view().querySelector('.ctrl .passi-in');
   if (pin) pin.onchange = () => { ctrlSet('passi', String(parseInt(pin.value, 10) || 0)); renderOggi(); };
   const pw = view().querySelector('.ctrl [data-pwatch]');
-  if (pw) pw.onclick = () => alert(FUEL_T('Per leggere i passi in automatico dal tuo Apple Watch creeremo un Comando “Passi Fuel” (azione Salute). Per ora scrivili a mano qui. 👟'));
+  if (pw) pw.onclick = () => fuelAlert('Per leggere i passi in automatico dal tuo Apple Watch creeremo un Comando “Passi Fuel” (azione Salute). Per ora scrivili a mano qui. 👟');
 }
 
 // ---- OGGI ----
@@ -231,7 +257,7 @@ function renderAllenamento() {
   let h = `<div class="switcher daysw">`;
   for (const g of DATA.allenamento.giorni) {
     const act = g.id === d.id ? 'active' : '';
-    const star = tg && tg.id === g.id ? ' •' : '';
+    const star = tg && tg.id === g.id ? '<span class="today-dot"></span>' : '';
     h += `<button class="${act}" data-g="${g.id}">${ESC(g.nome.split(' ')[0])}${star}</button>`;
   }
   h += `</div>`;
@@ -412,7 +438,7 @@ tbody tr:nth-child(even){background:#fafafa;-webkit-print-color-adjust:exact;pri
     const w = window.open(url, '_blank');
     if (!w) location.href = url;
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-  } catch { alert(FUEL_T('Export non riuscito su questo dispositivo.')); }
+  } catch { fuelAlert('Export non riuscito su questo dispositivo.'); }
 }
 
 // ---- REPORT COMPLETO PER IL COACH (PDF) ----
@@ -511,7 +537,7 @@ tbody tr:nth-child(even){background:#fafafa;-webkit-print-color-adjust:exact;pri
     const w = window.open(url, '_blank');
     if (!w) location.href = url;
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-  } catch { alert(FUEL_T('Export non riuscito su questo dispositivo.')); }
+  } catch { fuelAlert('Export non riuscito su questo dispositivo.'); }
 }
 
 // ---- NOTE ----
@@ -695,7 +721,7 @@ function mountUserBar() {
   if (!el) { el = document.createElement('button'); el.id = 'user-chip'; el.className = 'user-chip'; bar.appendChild(el); }
   el.textContent = USER.nome;
   el.title = 'Cambia utente / esci';
-  el.onclick = () => { if (confirm(FUEL_T('Vuoi uscire e tornare alla schermata di accesso?'))) logout(); };
+  el.onclick = () => { fuelConfirm('Vuoi uscire e tornare alla schermata di accesso?').then(ok => { if (ok) logout(); }); };
 }
 function showLogin(err) {
   const tb = document.querySelector('.tabbar'); if (tb) tb.style.display = 'none';
@@ -855,12 +881,14 @@ let FUEL_T = s => s;   // helper per i messaggi JS (alert/confirm)
     'segna i passi': 'log your steps',
     // messaggi JS (alert/confirm) via FUEL_T
     'Vuoi uscire e tornare alla schermata di accesso?': 'Log out and go back to the sign-in screen?',
+    'Esci': 'Log out', 'Annulla': 'Cancel', 'OK': 'OK',
     'Export non riuscito su questo dispositivo.': 'Export failed on this device.',
     'Per leggere i passi in automatico dal tuo Apple Watch creeremo un Comando \u201cPassi Fuel\u201d (azione Salute). Per ora scrivili a mano qui. \uD83D\uDC5F': 'To read steps automatically from your Apple Watch we\u2019ll create a \u201cPassi Fuel\u201d Shortcut (Health action). For now type them here. \uD83D\uDC5F',
   };
   // Sostituzioni PARZIALI per testi con valori dinamici (data, giorno, nomi)
   const SUB = [
     ['Oggi: Giorno ', 'Today: Day '],
+    ['Oggi \u00b7 Giorno ', 'Today \u00b7 Day '],
     [' (alto)', ' (high)'],
     [' (basso)', ' (low)'],
     ['Giorno A', 'Day A'], ['Giorno B', 'Day B'],
