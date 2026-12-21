@@ -175,6 +175,7 @@ function renderOggi() {
   } else {
     h += `<div class="card"><div class="meta">😴 Oggi riposo (nessun allenamento)</div></div>`;
   }
+  if (!oggiSel) h += `<div class="card tools"><h2>⏱ Cronometro</h2><div class="tool-btns"><button data-tool="chrono">▶ Avvia cronometro</button></div></div>`;
   for (const pasto of g.pasti) {
     h += `<div class="card meal"><h2>${ESC(pasto.nome)}</h2>`;
     h += macroBlock('Proteine', pasto.proteine) + macroBlock('Carboidrati', pasto.carboidrati) + macroBlock('Grassi', pasto.grassi);
@@ -183,6 +184,7 @@ function renderOggi() {
   h += `<p class="eaa">${ESC(DATA.alimentazione.eaa)}</p>`;
   view().innerHTML = h;
   wireControllo();
+  view().querySelectorAll('[data-tool]').forEach(b => b.onclick = () => Timer.startChrono());
   view().querySelectorAll('.switcher button').forEach(b => b.onclick = () => { oggiSel = b.dataset.sel || null; renderOggi(); });
   const tw = view().querySelector('.today-wk');
   if (tw) tw.onclick = () => { selGiorno = DATA.allenamento.giorni.find(x => x.id === tw.dataset.gid); window.scrollTo(0, 0); go('allenamento'); };
@@ -230,7 +232,6 @@ function renderDati() {
   h += `<div class="card"><h2>📄 Invia al coach</h2><p class="meta" style="margin:4px 0 10px">Crea un PDF da inviare al coach.</p>` +
     `<button class="lg-btn" data-report="1" style="margin:0 0 8px">📋 Report completo (allenamento + dieta + acqua/cardio/passi)</button>` +
     `<button class="lg-btn ghost" data-export="1" style="margin:0">Solo pesi (PDF)</button></div>`;
-  h += `<div class="card tools"><h2>⏱ Cronometro</h2><div class="tool-btns"><button data-tool="chrono">▶ Avvia cronometro</button></div></div>`;
   const c = DATA.allenamento.complementare;
   h += `<div class="card"><h2>${ESC(c.titolo)}</h2><div class="meta">${ESC(c.sottotitolo)}</div>`;
   for (const v of c.voci) h += `<div class="intg"><span class="n">${ESC(v.nome)}</span><span class="dose">${ESC(v.volume)} &middot; ${ESC(v.note)}</span></div>`;
@@ -252,7 +253,6 @@ function renderDati() {
     if (cloudOn) cloudPut(k, '').catch(() => {});
     renderDati();
   });
-  view().querySelectorAll('[data-tool]').forEach(b => b.onclick = () => Timer.startChrono());
   const expBtn = view().querySelector('[data-export]'); if (expBtn) expBtn.onclick = esportaPesi;
   const repBtn = view().querySelector('[data-report]'); if (repBtn) repBtn.onclick = esportaReportCoach;
 }
