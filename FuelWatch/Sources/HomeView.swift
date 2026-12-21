@@ -19,7 +19,7 @@ struct HomeView: View {
                         .foregroundStyle(Fuel.text)
                     Spacer()
                 }
-                .listRowBackground(Fuel.dayGrad(tipoOggi == "A"))
+                .listRowBackground(Fuel.redGrad)   // etichetta (non cliccabile): rosso sfumato, distinta dalle righe grigie
 
                 // Allenamento di oggi (o riposo)
                 if let g = store.todayGiorno() {
