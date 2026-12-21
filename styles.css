@@ -86,6 +86,9 @@ h1.page { font-size: 25px; margin: 4px 0 2px; font-style: italic; text-transform
 .switcher { display:flex; gap:8px; margin: 0 0 16px; }
 .switcher button { flex:1; background: var(--card-solid); color: var(--mute); border:1px solid var(--line); border-radius: 12px; padding: 9px; font-weight:700; font-size:13px; font-family: var(--font); }
 .switcher button.active { color: var(--text); border-color: rgba(207,36,64,.55); background: rgba(207,36,64,.12); }
+.oggitabs { margin-bottom: 12px; }
+.oggitabs button { padding: 11px; font-size: 14px; font-weight: 800; }
+.daypills button { font-size: 12px; padding: 8px; }
 
 .meal h2 { display:flex; align-items:center; justify-content:space-between; }
 .macro { margin: 10px 0 0; }
