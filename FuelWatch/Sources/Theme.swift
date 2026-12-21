@@ -37,4 +37,14 @@ extension View {
             self
         }
     }
+
+    // Battito che "pulsa" (solo watchOS 10+), altrimenti niente: build sicuro.
+    @ViewBuilder
+    func pulse(active: Bool) -> some View {
+        if #available(watchOS 10.0, *) {
+            self.symbolEffect(.pulse, isActive: active)
+        } else {
+            self
+        }
+    }
 }

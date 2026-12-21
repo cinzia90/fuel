@@ -42,16 +42,26 @@ targets:
     platform: watchOS
     sources:
       - Sources
+    entitlements:
+      path: FuelWatch.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+    info:
+      path: FuelWatch-Info.plist
+      properties:
+        CFBundleDisplayName: Fuel
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.cinzia.fuel
+        UILaunchScreen: {}
+        NSHealthShareUsageDescription: "Fuel usa Salute per leggere passi e battito e mostrarti i progressi."
+        NSHealthUpdateUsageDescription: "Fuel salva in Salute i tuoi allenamenti e l'acqua bevuta."
+        WKBackgroundModes:
+          - workout-processing
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.cinzia.fuel.watch
         PRODUCT_NAME: Fuel
-        GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        INFOPLIST_KEY_CFBundleDisplayName: Fuel
-        INFOPLIST_KEY_WKApplication: YES
-        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.cinzia.fuel
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
         TARGETED_DEVICE_FAMILY: "4"
         SWIFT_VERSION: "5.0"
 schemes:

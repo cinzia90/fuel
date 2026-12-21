@@ -22,6 +22,7 @@ struct ContentView: View {
 
     private func reload() async {
         weights.owner = store.code
+        HealthManager.shared.requestAuth { _ in HealthManager.shared.readTodaySteps() }
         async let a: Void = store.load()
         async let b: Void = weights.fetch()
         _ = await (a, b)

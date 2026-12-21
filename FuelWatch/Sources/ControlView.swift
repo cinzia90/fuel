@@ -6,6 +6,7 @@ import SwiftUI
 // Cosi iPhone e Watch mostrano gli stessi numeri.
 struct ControlView: View {
     @ObservedObject var weights: WeightStore
+    @ObservedObject private var health = HealthManager.shared
 
     private let acquaGoal = 4000.0
     private let passiGoal = 10000.0
@@ -23,7 +24,8 @@ struct ControlView: View {
     }
 
     private var acqua: Double { num("acqua|\(iso)") }
-    private var passi: Double { num("passi|\(iso)") }
+    // Passi: il piu alto tra quelli letti da Salute sull'orologio e quelli nel cloud.
+    private var passi: Double { max(num("passi|\(iso)"), Double(health.steps)) }
 
     var body: some View {
         List {
@@ -68,13 +70,20 @@ struct ControlView: View {
                     Spacer()
                 }
                 .listRowBackground(Fuel.card)
-                Text("Si aggiornano da soli dal comando \u{201C}Passi Fuel\u{201D} sull'iPhone.")
+                Text("Letti in automatico dall'orologio (Salute).")
                     .font(.caption2).foregroundStyle(Fuel.mute)
                     .listRowBackground(Color.clear)
             }
         }
         .listStyle(.carousel)
         .navigationTitle("Controllo")
+        .onAppear { health.readTodaySteps() }
+        .onChange(of: health.steps) { v in
+            // Salva i passi dell'orologio nel cloud, cosi anche l'iPhone li vede.
+            if v > 0 && Double(v) > num("passi|\(iso)") {
+                Task { await weights.set(exId: "ctrl", field: "passi|\(iso)", value: String(v)) }
+            }
+        }
     }
 
     private func acquaButton(_ label: String, _ delta: Double) -> some View {
@@ -82,6 +91,7 @@ struct ControlView: View {
             Fuel.tap(delta > 0 ? .click : .directionDown)
             let nv = max(0, acqua + delta)
             Task { await weights.set(exId: "ctrl", field: "acqua|\(iso)", value: String(Int(nv))) }
+            if delta > 0 { health.saveWater(ml: delta) }   // anche in app Salute
         }
         .font(.footnote).buttonStyle(.bordered).tint(Fuel.red)
     }

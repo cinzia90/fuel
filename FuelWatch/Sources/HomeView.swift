@@ -64,6 +64,18 @@ struct HomeView: View {
                     .listRowBackground(Fuel.card)
                 }
 
+                // Allenamento reale (battito + calorie + anelli)
+                NavigationLink {
+                    WorkoutView()
+                } label: {
+                    Label {
+                        Text("Allenati ora").font(.footnote).foregroundStyle(.white)
+                    } icon: {
+                        Image(systemName: "heart.fill").foregroundStyle(Fuel.red)
+                    }
+                }
+                .listRowBackground(Fuel.card)
+
                 // Controllo di oggi (acqua, cardio, passi)
                 NavigationLink {
                     ControlView(weights: weights)
