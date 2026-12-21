@@ -3,28 +3,29 @@ import WatchKit
 
 // Colori ufficiali Fuel (dalla PWA: --primary #e11d38, --primary-dark #b30d27, --bg #0b0b0c).
 enum Fuel {
-    // Palette "Fiamma": nero + rosso -> arancio + ambra.
-    static let red     = Color(red: 0xE1/255.0, green: 0x1D/255.0, blue: 0x38/255.0)
-    static let redDark = Color(red: 0xB3/255.0, green: 0x0D/255.0, blue: 0x27/255.0)
-    static let orange  = Color(red: 0xFF/255.0, green: 0x6A/255.0, blue: 0x00/255.0) // accento fiamma
-    static let amber   = Color(red: 0xFF/255.0, green: 0xB0/255.0, blue: 0x20/255.0) // record / spunte
-    static let ember   = Color(red: 0x6E/255.0, green: 0x0A/255.0, blue: 0x1A/255.0) // giorno B (brace)
-    static let bg      = Color(red: 0x0B/255.0, green: 0x0B/255.0, blue: 0x0C/255.0)
-    static let card    = Color(red: 0x1E/255.0, green: 0x1F/255.0, blue: 0x24/255.0) // box grafite pulito
-    static let mute    = Color(red: 0x9A/255.0, green: 0x9A/255.0, blue: 0xA4/255.0)
-    static let text    = Color(red: 0xEC/255.0, green: 0xEC/255.0, blue: 0xF0/255.0) // bianco morbido
+    // Palette elegante: un solo accento rosso raffinato + oro tenue. Niente arancio.
+    static let red     = Color(red: 0xCF/255.0, green: 0x24/255.0, blue: 0x40/255.0)
+    static let redDark = Color(red: 0x9C/255.0, green: 0x1B/255.0, blue: 0x30/255.0)
+    static let orange  = Color(red: 0xCF/255.0, green: 0x24/255.0, blue: 0x40/255.0) // (compat) = rosso
+    static let amber   = Color(red: 0xC8/255.0, green: 0xA2/255.0, blue: 0x4B/255.0) // oro tenue: record / spunte
+    static let gold    = Color(red: 0xC8/255.0, green: 0xA2/255.0, blue: 0x4B/255.0)
+    static let goldDark = Color(red: 0x8E/255.0, green: 0x71/255.0, blue: 0x2E/255.0)
+    static let bg      = Color(red: 0x0C/255.0, green: 0x0C/255.0, blue: 0x0E/255.0)
+    static let card    = Color(red: 0x1B/255.0, green: 0x1C/255.0, blue: 0x21/255.0) // box grafite pulito
+    static let mute    = Color(red: 0x8C/255.0, green: 0x8C/255.0, blue: 0x96/255.0)
+    static let text    = Color(red: 0xED/255.0, green: 0xED/255.0, blue: 0xF1/255.0) // bianco morbido
 
-    // --- Gradienti fiamma (solo accenti: badge giorno, numeri esercizio) ---
-    static let redGrad = LinearGradient(colors: [orange, red],
+    // --- Accenti sobri (badge giorno, numeri esercizio) ---
+    static let redGrad = LinearGradient(colors: [red, redDark],
                                         startPoint: .topLeading, endPoint: .bottomTrailing)
-    // Sfondo ambientale: alone fiamma tenue in alto che sfuma nel nero.
-    static let ambient = RadialGradient(colors: [orange.opacity(0.12), Color.clear],
+    // Sfondo ambientale: alone rosso molto tenue in alto.
+    static let ambient = RadialGradient(colors: [red.opacity(0.07), Color.clear],
                                         center: .top, startRadius: 0, endRadius: 190)
-    // Badge giorno: A (alto) = fiamma rosso->arancio; B (basso) = brace scura.
+    // Badge giorno: A (alto) = rosso raffinato; B (basso) = oro tenue.
     static func dayGrad(_ alto: Bool) -> LinearGradient {
         alto
-        ? LinearGradient(colors: [red, orange], startPoint: .leading, endPoint: .trailing)
-        : LinearGradient(colors: [redDark, ember], startPoint: .leading, endPoint: .trailing)
+        ? LinearGradient(colors: [red, redDark], startPoint: .leading, endPoint: .trailing)
+        : LinearGradient(colors: [gold, goldDark], startPoint: .leading, endPoint: .trailing)
     }
 
     // --- Vibrazione (feedback aptico): un unico punto, così è coerente ovunque ---

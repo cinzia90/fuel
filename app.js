@@ -195,7 +195,7 @@ function renderAllenamento() {
     h += `<div class="card tools"><h2>⏱ Cronometro</h2><div class="tool-btns"><button data-tool="chrono">▶ Avvia cronometro</button></div></div>`;
     h += `<div class="card"><h2>📄 Invia al coach</h2><p class="meta" style="margin:4px 0 10px">Crea un PDF da inviare al coach.</p>` +
       `<button class="lg-btn" data-report="1" style="margin:0 0 8px">📋 Report completo (allenamento + dieta + acqua/cardio/passi)</button>` +
-      `<button class="lg-btn" data-export="1" style="margin:0;background:#2a2a30">Solo pesi (PDF)</button></div>`;
+      `<button class="lg-btn ghost" data-export="1" style="margin:0">Solo pesi (PDF)</button></div>`;
     const c = DATA.allenamento.complementare;
     h += `<div class="card"><h2>${ESC(c.titolo)}</h2><div class="meta">${ESC(c.sottotitolo)}</div>`;
     for (const v of c.voci) h += `<div class="intg"><span class="n">${ESC(v.nome)}</span><span class="dose">${ESC(v.volume)} &middot; ${ESC(v.note)}</span></div>`;
