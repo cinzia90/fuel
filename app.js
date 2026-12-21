@@ -204,43 +204,7 @@ function todayGiornoApp() {
   return gid ? DATA.allenamento.giorni.find(x => x.id === gid) : null;
 }
 function renderAllenamento() {
-  if (selGiorno === null) selGiorno = todayGiornoApp() || DATA.allenamento.giorni[0];
-
-  // ---- Sezione "Dati": tutto cio che si puo inviare al coach + strumenti ----
-  if (selGiorno === 'overview') {
-    let h = `<button class="backlink" id="toWorkout" style="margin-bottom:12px">‹ Allenamento</button>`;
-    h += `<h1 class="page">Dati</h1><p class="sub">Tutto quello che puoi inviare al coach.</p>`;
-    h += `<div class="card"><h2>📄 Invia al coach</h2><p class="meta" style="margin:4px 0 10px">Crea un PDF da inviare al coach.</p>` +
-      `<button class="lg-btn" data-report="1" style="margin:0 0 8px">📋 Report completo (allenamento + dieta + acqua/cardio/passi)</button>` +
-      `<button class="lg-btn ghost" data-export="1" style="margin:0">Solo pesi (PDF)</button></div>`;
-    h += `<div class="card tools"><h2>⏱ Cronometro</h2><div class="tool-btns"><button data-tool="chrono">▶ Avvia cronometro</button></div></div>`;
-    const c = DATA.allenamento.complementare;
-    h += `<div class="card"><h2>${ESC(c.titolo)}</h2><div class="meta">${ESC(c.sottotitolo)}</div>`;
-    for (const v of c.voci) h += `<div class="intg"><span class="n">${ESC(v.nome)}</span><span class="dose">${ESC(v.volume)} &middot; ${ESC(v.note)}</span></div>`;
-    h += `</div>`;
-    // Appunti vocali (salvati dal comando Siri "Segna", nel cloud)
-    const note = Object.keys(Store.v).filter(k => k.startsWith('nota-')).map(k => ({ k, v: Store.v[k] })).filter(x => x.v);
-    h += `<div class="card"><h2>🎙 Appunti vocali</h2>`;
-    if (note.length) {
-      h += `<ul class="nlist">`;
-      for (const nt of note.reverse()) h += `<li><div class="t">${ESC(nt.v)}</div><button class="nota-del" data-k="${ESC(nt.k)}" aria-label="Elimina">✕</button></li>`;
-      h += `</ul>`;
-    } else {
-      h += `<div class="meta">Vuoto. Di’ a Siri <b>“Segna…”</b> (es. “Segna leg curl 40”) e l’appunto compare qui.</div>`;
-    }
-    h += `</div>`;
-    view().innerHTML = h;
-    document.getElementById('toWorkout').onclick = () => { selGiorno = todayGiornoApp() || DATA.allenamento.giorni[0]; window.scrollTo(0, 0); renderAllenamento(); };
-    view().querySelectorAll('.nota-del').forEach(btn => btn.onclick = () => {
-      const k = btn.dataset.k; delete Store.v[k]; Store.persist();
-      if (cloudOn) cloudPut(k, '').catch(() => {});
-      renderAllenamento();
-    });
-    view().querySelectorAll('[data-tool]').forEach(b => b.onclick = () => Timer.startChrono());
-    const expBtn = view().querySelector('[data-export]'); if (expBtn) expBtn.onclick = esportaPesi;
-    const repBtn = view().querySelector('[data-report]'); if (repBtn) repBtn.onclick = esportaReportCoach;
-    return;
-  }
+  if (selGiorno === null || selGiorno === 'overview') selGiorno = todayGiornoApp() || DATA.allenamento.giorni[0];
 
   // ---- Vista di un giorno, con selettore per INVERTIRE il giorno ----
   const d = selGiorno;
@@ -252,14 +216,45 @@ function renderAllenamento() {
     h += `<button class="${act}" data-g="${g.id}">${ESC(g.nome.split(' ')[0])}${star}</button>`;
   }
   h += `</div>`;
-  h += `<button class="backlink dati-link" id="toTools"><span>📊 Dati</span><span class="chev">›</span></button>`;
   const oggiLbl = tg && tg.id === d.id ? ' · oggi' : (tg ? '' : '');
   h += `<h1 class="page">${ESC(d.nome)}</h1><p class="sub">${ESC(d.focus)}${oggiLbl}</p>`;
   for (const ex of d.esercizi) h += exerciseCard(ex);
   view().innerHTML = h;
   view().querySelectorAll('.daysw button').forEach(b => b.onclick = () => { selGiorno = DATA.allenamento.giorni.find(x => x.id === b.dataset.g); window.scrollTo(0, 0); renderAllenamento(); });
-  document.getElementById('toTools').onclick = () => { selGiorno = 'overview'; window.scrollTo(0, 0); renderAllenamento(); };
   wireExercise(view());
+}
+
+// ---- DATI (sezione a parte: tutto cio che si manda al coach + strumenti) ----
+function renderDati() {
+  let h = `<h1 class="page">Dati</h1><p class="sub">Tutto quello che puoi inviare al coach: allenamento, dieta, acqua, cardio, passi.</p>`;
+  h += `<div class="card"><h2>📄 Invia al coach</h2><p class="meta" style="margin:4px 0 10px">Crea un PDF da inviare al coach.</p>` +
+    `<button class="lg-btn" data-report="1" style="margin:0 0 8px">📋 Report completo (allenamento + dieta + acqua/cardio/passi)</button>` +
+    `<button class="lg-btn ghost" data-export="1" style="margin:0">Solo pesi (PDF)</button></div>`;
+  h += `<div class="card tools"><h2>⏱ Cronometro</h2><div class="tool-btns"><button data-tool="chrono">▶ Avvia cronometro</button></div></div>`;
+  const c = DATA.allenamento.complementare;
+  h += `<div class="card"><h2>${ESC(c.titolo)}</h2><div class="meta">${ESC(c.sottotitolo)}</div>`;
+  for (const v of c.voci) h += `<div class="intg"><span class="n">${ESC(v.nome)}</span><span class="dose">${ESC(v.volume)} &middot; ${ESC(v.note)}</span></div>`;
+  h += `</div>`;
+  // Appunti vocali (salvati dal comando Siri "Segna", nel cloud)
+  const note = Object.keys(Store.v).filter(k => k.startsWith('nota-')).map(k => ({ k, v: Store.v[k] })).filter(x => x.v);
+  h += `<div class="card"><h2>🎙 Appunti vocali</h2>`;
+  if (note.length) {
+    h += `<ul class="nlist">`;
+    for (const nt of note.reverse()) h += `<li><div class="t">${ESC(nt.v)}</div><button class="nota-del" data-k="${ESC(nt.k)}" aria-label="Elimina">✕</button></li>`;
+    h += `</ul>`;
+  } else {
+    h += `<div class="meta">Vuoto. Di’ a Siri <b>“Segna…”</b> (es. “Segna leg curl 40”) e l’appunto compare qui.</div>`;
+  }
+  h += `</div>`;
+  view().innerHTML = h;
+  view().querySelectorAll('.nota-del').forEach(btn => btn.onclick = () => {
+    const k = btn.dataset.k; delete Store.v[k]; Store.persist();
+    if (cloudOn) cloudPut(k, '').catch(() => {});
+    renderDati();
+  });
+  view().querySelectorAll('[data-tool]').forEach(b => b.onclick = () => Timer.startChrono());
+  const expBtn = view().querySelector('[data-export]'); if (expBtn) expBtn.onclick = esportaPesi;
+  const repBtn = view().querySelector('[data-report]'); if (repBtn) repBtn.onclick = esportaReportCoach;
 }
 
 const DUMBBELL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M4 8.5v7M17.5 6.5v11M20 8.5v7M6.5 12h11"/></svg>`;
@@ -685,7 +680,7 @@ async function renderArchivio() {
 }
 
 // ---- NAV ----
-const TABS = { oggi: renderOggi, allenamento: renderAllenamento, note: renderNote, siri: renderSiri, archivio: renderArchivio };
+const TABS = { oggi: renderOggi, allenamento: renderAllenamento, dati: renderDati, note: renderNote, siri: renderSiri, archivio: renderArchivio };
 function go(tab) {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-current', t.dataset.tab === tab ? 'true' : 'false'));
   (TABS[tab] || renderOggi)();
@@ -821,9 +816,8 @@ let FUEL_T = s => s;   // helper per i messaggi JS (alert/confirm)
     '\uD83D\uDE34 Oggi riposo (nessun allenamento)': '\uD83D\uDE34 Rest day (no workout)',
     'Proteine': 'Protein', 'Carboidrati': 'Carbs', 'Grassi': 'Fats',
     // ALLENAMENTO + sezione Dati
-    'Dati': 'Data', '\uD83D\uDCCA Dati': '\uD83D\uDCCA Data',
-    'Tutto quello che puoi inviare al coach.': 'Everything you can send to your coach.',
-    '\u2039 Allenamento': '\u2039 Workout',
+    'Dati': 'Data',
+    'Tutto quello che puoi inviare al coach: allenamento, dieta, acqua, cardio, passi.': 'Everything you can send to your coach: workout, diet, water, cardio, steps.',
     '\u23f1 Cronometro': '\u23f1 Stopwatch', '\u25b6 Avvia cronometro': '\u25b6 Start stopwatch',
     '\uD83D\uDCC4 Invia al coach': '\uD83D\uDCC4 Send to coach',
     'Crea un PDF da inviare al coach.': 'Create a PDF to send to your coach.',
