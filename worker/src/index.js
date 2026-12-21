@@ -202,6 +202,18 @@ async function scrivi(owner, oggi, ex, peso, serie, SUPA_URL, SUPA_KEY) {
   return `Segnato ${peso} alla serie ${target} di ${ex.nome}.`;
 }
 
+// "Passi di oggi": scrive ctrl|passi|<oggi> nel cloud (per lo Shortcut "Passi Fuel").
+async function setPassi(owner, n, SUPA_URL, SUPA_KEY) {
+  const passi = parseInt(String(n).replace(/[^0-9]/g, ''), 10);
+  if (!passi || passi < 0) return 'Numero passi non valido.';
+  const oggi = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
+  const hdr = { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' };
+  try {
+    await fetch(`${SUPA_URL}/rest/v1/fuel_dati?on_conflict=owner,k`, { method: 'POST', headers: { ...hdr, Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify([{ owner, k: `ctrl|passi|${oggi}`, v: String(passi) }]) });
+  } catch { return 'Errore nel salvataggio dei passi, riprova.'; }
+  return `OK: ${passi} passi salvati per oggi.`;
+}
+
 export async function processSegna(t, SUPA_URL, SUPA_KEY, u) {
   const owner = (u || 'cinzia').toLowerCase();
   if (!t || !t.trim()) return "Non ho capito. Di' ad esempio: quaranta alla leg curl.";
@@ -268,6 +280,10 @@ export default {
     if (url.pathname === '/recupero') {
       return new Response(await recuperoSec(u.toLowerCase(), env.SUPABASE_URL, env.SUPABASE_KEY), { headers: H });
     }
+    if (url.pathname === '/passi') {
+      const n = url.searchParams.get('n') || url.searchParams.get('t') || '';
+      return new Response(await setPassi(u.toLowerCase(), n, env.SUPABASE_URL, env.SUPABASE_KEY), { headers: H });
+    }
     if (url.pathname === '/watch') {
       // mini-API per le complication del quadrante Apple Watch: dati di OGGI
       const oggi = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
@@ -276,6 +292,6 @@ export default {
       if (url.searchParams.get('f') === 'txt') return new Response(w.riga || `Giorno ${w.giorno} · ${w.allenamento}`, { headers: H });
       return new Response(JSON.stringify(w), { headers: { ...H, 'content-type': 'application/json; charset=utf-8' } });
     }
-    return new Response('Fuel worker attivo. /segna?t=  /fatto?t=  /lista  /set?nome=&w=  /prossimo  /pesi  /quanto?nome=  /recupero  /watch', { headers: H });
+    return new Response('Fuel worker attivo. /segna?t=  /fatto?t=  /lista  /set?nome=&w=  /prossimo  /pesi  /quanto?nome=  /recupero  /passi?n=  /watch', { headers: H });
   }
 };
