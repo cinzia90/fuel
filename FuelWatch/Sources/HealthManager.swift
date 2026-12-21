@@ -27,7 +27,8 @@ final class HealthManager: NSObject, ObservableObject {
     }
     private var readTypes: Set<HKObjectType> {
         var s = Set<HKObjectType>()
-        [.heartRate, .activeEnergyBurned, .stepCount].forEach { id in
+        let ids: [HKQuantityTypeIdentifier] = [.heartRate, .activeEnergyBurned, .stepCount]
+        for id in ids {
             if let t = HKObjectType.quantityType(forIdentifier: id) { s.insert(t) }
         }
         return s
