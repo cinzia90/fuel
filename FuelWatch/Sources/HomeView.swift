@@ -63,6 +63,18 @@ struct HomeView: View {
                     }
                     .listRowBackground(Fuel.card)
                 }
+
+                // Controllo di oggi (acqua, cardio, passi)
+                NavigationLink {
+                    ControlView(weights: weights)
+                } label: {
+                    Label {
+                        Text("Controllo di oggi").font(.footnote).foregroundStyle(.white)
+                    } icon: {
+                        Image(systemName: "checkmark.seal.fill").foregroundStyle(Fuel.red)
+                    }
+                }
+                .listRowBackground(Fuel.card)
             }
 
             // ---- TUTTI GLI ALLENAMENTI ----
