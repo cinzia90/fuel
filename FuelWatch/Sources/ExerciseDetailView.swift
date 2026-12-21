@@ -89,7 +89,7 @@ struct ExerciseDetailView: View {
             WeightEditorView(
                 titolo: "\(ex.nome)",
                 sottotitolo: etichetta(box.id),
-                current: weights.value(exId: ex.id, field: box.id, base: baseValue(box.id))
+                current: editorInitial(box.id)
             ) { nuovo in
                 Task { await weights.set(exId: ex.id, field: box.id, value: nuovo) }
             }
@@ -143,6 +143,23 @@ struct ExerciseDetailView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(6)
         .background(RoundedRectangle(cornerRadius: 8).fill(Fuel.card))
+    }
+
+    // Ultimo peso inserito: settimana popolata piu recente, altrimenti "Ultimo".
+    private var lastWeight: String {
+        var last = weights.value(exId: ex.id, field: "ultimo", base: ex.ultimo ?? "")
+        for i in 1...max(store.settimaneCount, 30) {
+            let base = ex.settimane?[String(i)] ?? ""
+            let v = weights.value(exId: ex.id, field: "w\(i)", base: base)
+            if !v.isEmpty { last = v }
+        }
+        return last
+    }
+
+    // Valore iniziale dell'editor: se il campo e' vuoto parte dall'ultimo peso inserito.
+    private func editorInitial(_ field: String) -> String {
+        let v = weights.value(exId: ex.id, field: field, base: baseValue(field))
+        return v.isEmpty ? lastWeight : v
     }
 
     private func baseValue(_ field: String) -> String {

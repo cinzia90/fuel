@@ -1,83 +1,96 @@
 import SwiftUI
 import WatchKit
 
-// Timer di recupero con anello che si svuota (rosso Fuel) + vibrazione a fine.
+// Timer di recupero: anello che si svuota + numero GRANDE e leggibile + vibrazione a fine.
+// Conta col tempo reale (TimelineView) cosi scorre sempre, anche se lo schermo si attenua.
 struct RestTimerView: View {
     let total: Int
     @Environment(\.dismiss) private var dismiss
-    @State private var remaining: Int
-    @State private var running = true
-    @State private var finished = false
 
-    private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    @State private var endDate = Date()
+    @State private var paused = false
+    @State private var pausedRemaining = 0
+    @State private var didBuzz = false
+    @State private var started = false
 
-    init(total: Int) {
-        self.total = total
-        _remaining = State(initialValue: total)
-    }
+    init(total: Int) { self.total = total }
 
-    private var progress: Double {
-        total > 0 ? Double(remaining) / Double(total) : 0
+    private func remaining(_ now: Date) -> Int {
+        if !started { return total }
+        if paused { return pausedRemaining }
+        return max(0, Int(endDate.timeIntervalSince(now).rounded(.up)))
     }
 
     var body: some View {
-        ZStack {
-            Fuel.bg.ignoresSafeArea()
-            VStack(spacing: 8) {
-                // Anello grande e quadrato: si adatta alla larghezza, il numero sta dentro.
-                ZStack {
-                    Circle().stroke(Fuel.card, lineWidth: 9)
-                    Circle()
-                        .trim(from: 0, to: progress)
-                        .stroke(finished ? Color.green : Fuel.red,
-                                style: StrokeStyle(lineWidth: 9, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-                        .animation(.linear(duration: 0.3), value: progress)
-                    VStack(spacing: 0) {
-                        Text(fmt(remaining))
-                            .font(.system(size: 30, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
-                            .monospacedDigit()
-                            .minimumScaleFactor(0.6)
-                            .lineLimit(1)
-                        Text(finished ? "pronta!" : "recupero")
-                            .font(.caption2)
-                            .foregroundStyle(finished ? .green : Fuel.red)
+        TimelineView(.periodic(from: Date(), by: 1)) { ctx in
+            let rem = remaining(ctx.date)
+            let prog = total > 0 ? Double(rem) / Double(total) : 0
+            let finished = rem <= 0
+
+            ZStack {
+                Fuel.bg.ignoresSafeArea()
+                VStack(spacing: 10) {
+                    ZStack {
+                        Circle().stroke(Fuel.card, lineWidth: 8)
+                        Circle()
+                            .trim(from: 0, to: prog)
+                            .stroke(finished ? Color.green : Fuel.red,
+                                    style: StrokeStyle(lineWidth: 8, lineCap: .round))
+                            .rotationEffect(.degrees(-90))
+                        VStack(spacing: 1) {
+                            Text(fmt(rem))
+                                .font(.system(size: 36, weight: .bold, design: .rounded))
+                                .monospacedDigit()
+                                .foregroundStyle(.white)
+                                .minimumScaleFactor(0.5)
+                                .lineLimit(1)
+                            Text(finished ? "pronta!" : "recupero")
+                                .font(.caption2)
+                                .foregroundStyle(finished ? .green : Fuel.red)
+                        }
+                        .padding(14)
                     }
-                    .padding(22)   // tiene il testo lontano dall'anello
+                    .aspectRatio(1, contentMode: .fit)
+                    .frame(maxWidth: .infinity)
+
+                    HStack(spacing: 8) {
+                        Button { addTime(15) } label: { Text("+15").frame(maxWidth: .infinity) }
+                            .tint(Fuel.redDark)
+                        Button { togglePause() } label: {
+                            Image(systemName: paused ? "play.fill" : "pause.fill").frame(maxWidth: .infinity)
+                        }
+                        .tint(Fuel.red)
+                    }
                 }
-                .aspectRatio(1, contentMode: .fit)
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, 10)
-
-                HStack(spacing: 8) {
-                    Button { remaining += 15 } label: {
-                        Text("+15").frame(maxWidth: .infinity)
-                    }
-                    .tint(Fuel.redDark)
-
-                    Button { running.toggle() } label: {
-                        Image(systemName: running ? "pause.fill" : "play.fill")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .tint(Fuel.red)
+                .padding(.horizontal, 6)
+            }
+            .onChange(of: rem) { r in
+                if r <= 0 && !didBuzz {
+                    didBuzz = true
+                    WKInterfaceDevice.current().play(.notification)
                 }
             }
-            .padding(.horizontal, 4)
         }
         .navigationTitle("Recupero")
-        .onReceive(tick) { _ in
-            guard running, remaining > 0 else { return }
-            remaining -= 1
-            if remaining == 0 {
-                running = false
-                finished = true
-                WKInterfaceDevice.current().play(.notification)
-            }
+        .onAppear {
+            if !started { endDate = Date().addingTimeInterval(TimeInterval(total)); started = true }
         }
     }
 
-    private func fmt(_ s: Int) -> String {
-        String(format: "%d:%02d", s / 60, s % 60)
+    private func togglePause() {
+        Fuel.tap(.click)
+        if paused {
+            endDate = Date().addingTimeInterval(TimeInterval(pausedRemaining)); paused = false
+        } else {
+            pausedRemaining = remaining(Date()); paused = true
+        }
     }
+
+    private func addTime(_ s: Int) {
+        Fuel.tap(.click)
+        didBuzz = false
+        if paused { pausedRemaining += s } else { endDate = endDate.addingTimeInterval(TimeInterval(s)) }
+    }
+
+    private func fmt(_ s: Int) -> String { String(format: "%d:%02d", s / 60, s % 60) }
 }
