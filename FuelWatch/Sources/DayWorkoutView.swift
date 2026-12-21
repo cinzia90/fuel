@@ -9,10 +9,14 @@ struct DayWorkoutView: View {
     var body: some View {
         List {
             Section {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(giorno.nome).font(.headline).foregroundStyle(.white)
-                    if let f = giorno.focus, !f.isEmpty {
-                        Text(f).font(.caption2).foregroundStyle(Fuel.red)
+                HStack(spacing: 10) {
+                    Image(systemName: giorno.muscleSymbol)
+                        .font(.title3).foregroundStyle(Fuel.red)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(giorno.nome).font(.headline).foregroundStyle(Fuel.text)
+                        if let f = giorno.focus, !f.isEmpty {
+                            Text(f).font(.caption2).foregroundStyle(Fuel.red)
+                        }
                     }
                 }
                 .listRowBackground(Color.clear)
@@ -27,11 +31,11 @@ struct DayWorkoutView: View {
                         HStack(spacing: 10) {
                             Text("\(i + 1)")
                                 .font(.system(.footnote, design: .rounded)).bold()
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Fuel.text)
                                 .frame(width: 24, height: 24)
                                 .background(Circle().fill(ex.isSuperset ? AnyShapeStyle(Fuel.redDark) : AnyShapeStyle(Fuel.redGrad)))
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(ex.nome).font(.footnote).foregroundStyle(.white).lineLimit(2)
+                                Text(ex.nome).font(.footnote).foregroundStyle(Fuel.text).lineLimit(2)
                                 Text("\(ex.serieView)  \u{00B7}  \(pesoCorrente(ex))")
                                     .font(.caption2).foregroundStyle(Fuel.mute).lineLimit(1)
                             }

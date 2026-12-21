@@ -45,7 +45,7 @@ struct ExerciseDetailView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
 
-                Text(ex.nome).font(.headline).foregroundStyle(.white)
+                Text(ex.nome).font(.headline).foregroundStyle(Fuel.text)
 
                 HStack(spacing: 8) {
                     chip(title: "Serie", value: ex.serieView)
@@ -53,7 +53,7 @@ struct ExerciseDetailView: View {
                 }
 
                 if ex.isSuperset {
-                    Text("\u{1F501} SUPERSET").font(.caption2).bold().foregroundStyle(.white)
+                    Text("\u{1F501} SUPERSET").font(.caption2).bold().foregroundStyle(Fuel.text)
                         .padding(.horizontal, 8).padding(.vertical, 3)
                         .background(Capsule().fill(Fuel.redDark))
                 }
@@ -89,7 +89,7 @@ struct ExerciseDetailView: View {
             WeightEditorView(
                 titolo: "\(ex.nome)",
                 sottotitolo: etichetta(box.id),
-                current: weights.value(exId: ex.id, field: box.id, base: baseValue(box.id))
+                current: editorInitial(box.id)
             ) { nuovo in
                 Task { await weights.set(exId: ex.id, field: box.id, value: nuovo) }
             }
@@ -113,7 +113,7 @@ struct ExerciseDetailView: View {
                     .frame(width: 56, alignment: .leading)
                 Text(val.isEmpty ? "\u{2014}" : val)
                     .font(.footnote)
-                    .foregroundStyle(val.isEmpty ? Fuel.mute : .white)
+                    .foregroundStyle(val.isEmpty ? Fuel.mute : Fuel.text)
                     .lineLimit(1).minimumScaleFactor(0.7)
                 Spacer()
                 if changed { Image(systemName: "icloud.fill").font(.system(size: 9)).foregroundStyle(Fuel.red) }
@@ -137,12 +137,29 @@ struct ExerciseDetailView: View {
         VStack(alignment: .leading, spacing: 1) {
             Text(title.uppercased()).font(.system(size: 9)).foregroundStyle(Fuel.mute)
             Text(value).font(.footnote).bold()
-                .foregroundStyle(accent ? Fuel.red : .white)
+                .foregroundStyle(accent ? Fuel.red : Fuel.text)
                 .lineLimit(2).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(6)
         .background(RoundedRectangle(cornerRadius: 8).fill(Fuel.card))
+    }
+
+    // Ultimo peso inserito: settimana popolata piu recente, altrimenti "Ultimo".
+    private var lastWeight: String {
+        var last = weights.value(exId: ex.id, field: "ultimo", base: ex.ultimo ?? "")
+        for i in 1...max(store.settimaneCount, 30) {
+            let base = ex.settimane?[String(i)] ?? ""
+            let v = weights.value(exId: ex.id, field: "w\(i)", base: base)
+            if !v.isEmpty { last = v }
+        }
+        return last
+    }
+
+    // Valore iniziale dell'editor: se il campo e' vuoto parte dall'ultimo peso inserito.
+    private func editorInitial(_ field: String) -> String {
+        let v = weights.value(exId: ex.id, field: field, base: baseValue(field))
+        return v.isEmpty ? lastWeight : v
     }
 
     private func baseValue(_ field: String) -> String {

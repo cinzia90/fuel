@@ -23,7 +23,7 @@ struct WeightEditorView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 10) {
-                Text(titolo).font(.caption).foregroundStyle(.white)
+                Text(titolo).font(.caption).foregroundStyle(Fuel.text)
                     .lineLimit(2).multilineTextAlignment(.center)
                 Text(sottotitolo).font(.caption2).foregroundStyle(Fuel.mute)
 

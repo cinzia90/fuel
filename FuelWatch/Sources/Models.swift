@@ -17,6 +17,15 @@ struct Giorno: Codable, Identifiable {
     let nome: String
     let focus: String?
     let esercizi: [Exercise]
+
+    // Icona SF Symbol che illustra il gruppo muscolare del giorno (dal nome/focus).
+    var muscleSymbol: String {
+        let s = (nome + " " + (focus ?? "")).lowercased()
+        if s.contains("glute") { return "figure.cross.training" }
+        if s.contains("femor") || s.contains("quadr") || s.contains("gamb") || s.contains("lower") { return "figure.strengthtraining.functional" }
+        if s.contains("dorso") || s.contains("schien") || s.contains("spall") || s.contains("bracc") || s.contains("petto") || s.contains("upper") { return "figure.strengthtraining.traditional" }
+        return "dumbbell.fill"
+    }
 }
 
 // Bool tollerante: accetta true/false, oppure stringhe ("true", "g2-e8", "" = false),
