@@ -34,14 +34,13 @@ body {
   font-family: var(--font);
   font-size: 15px; line-height: 1.45;
   padding-bottom: 74px;
-  padding-top: env(safe-area-inset-top);
   min-height: 100vh;
   min-height: 100dvh;   /* riempie sempre lo schermo: la barra in basso resta fissa anche con poco contenuto (es. Archivio) */
 }
 .topbar {
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 16px; background: rgba(11,11,12,0.92);
+  padding: 10px 16px; padding-top: calc(10px + env(safe-area-inset-top)); background: rgba(11,11,12,0.92);
   backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 18px; font-style: italic; letter-spacing: .5px; text-transform: uppercase; margin-right: auto; flex: 0 0 auto; }
