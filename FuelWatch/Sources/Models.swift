@@ -19,6 +19,25 @@ struct Giorno: Codable, Identifiable {
     let esercizi: [Exercise]
 }
 
+// Bool tollerante: accetta true/false, oppure stringhe ("true", "g2-e8", "" = false),
+// oppure numeri (0 = false). Evita che un tipo inatteso nel JSON blocchi tutta la decodifica.
+struct FlexBool: Codable, Hashable {
+    let value: Bool
+    init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        if let b = try? c.decode(Bool.self) { value = b }
+        else if let s = try? c.decode(String.self) {
+            let t = s.lowercased()
+            value = !(s.isEmpty || t == "false" || t == "0" || t == "no")
+        } else if let i = try? c.decode(Int.self) { value = i != 0 }
+        else if let d = try? c.decode(Double.self) { value = d != 0 }
+        else { value = false }
+    }
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer(); try c.encode(value)
+    }
+}
+
 struct Exercise: Codable, Identifiable, Hashable {
     let eid: String?          // "id" nel JSON (chiave stabile, es. "g1-e1")
     let nome: String
@@ -26,7 +45,7 @@ struct Exercise: Codable, Identifiable, Hashable {
     let note: String?
     let recupero: String?
     let immagine: String?
-    let superset: Bool?
+    let superset: FlexBool?
     let ultimo: String?
     let settimane: [String: String]?
 
@@ -39,7 +58,7 @@ struct Exercise: Codable, Identifiable, Hashable {
 
     var serieView: String { (serie?.isEmpty == false) ? serie! : "-" }
     var noteText: String { note ?? "" }
-    var isSuperset: Bool { superset ?? false }
+    var isSuperset: Bool { superset?.value ?? false }
 
     // URL foto assoluto (il JSON ha un percorso relativo tipo "img/exercises/...").
     var immagineURL: String {

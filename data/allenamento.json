@@ -213,7 +213,8 @@
           "note": "Non esagerare con i pesi: devi sempre arrivare a cedimento, a patto di mantenere un'esecuzione perfetta. Focalizzati sul massimizzare il carico interno",
           "serie": "4x12",
           "recupero": "",
-          "superset": "g2-e8",
+          "superset": true,
+          "supersetWith": "g2-e8",
           "immagine": "img/exercises/Triceps_Pushdown.jpg",
           "ultimo": "54",
           "settimane": {
@@ -230,7 +231,8 @@
           "note": "In superset con il Push Down",
           "serie": "4x12",
           "recupero": "",
-          "superset": "g2-e7",
+          "superset": true,
+          "supersetWith": "g2-e7",
           "immagine": "img/exercises/Standing_Biceps_Cable_Curl.jpg",
           "ultimo": "54",
           "settimane": {
