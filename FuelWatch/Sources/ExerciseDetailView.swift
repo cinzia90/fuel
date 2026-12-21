@@ -45,7 +45,7 @@ struct ExerciseDetailView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
 
-                Text(ex.nome).font(.headline).foregroundStyle(.white)
+                Text(ex.nome).font(.headline).foregroundStyle(Fuel.text)
 
                 HStack(spacing: 8) {
                     chip(title: "Serie", value: ex.serieView)
@@ -53,7 +53,7 @@ struct ExerciseDetailView: View {
                 }
 
                 if ex.isSuperset {
-                    Text("\u{1F501} SUPERSET").font(.caption2).bold().foregroundStyle(.white)
+                    Text("\u{1F501} SUPERSET").font(.caption2).bold().foregroundStyle(Fuel.text)
                         .padding(.horizontal, 8).padding(.vertical, 3)
                         .background(Capsule().fill(Fuel.redDark))
                 }
@@ -113,14 +113,14 @@ struct ExerciseDetailView: View {
                     .frame(width: 56, alignment: .leading)
                 Text(val.isEmpty ? "\u{2014}" : val)
                     .font(.footnote)
-                    .foregroundStyle(val.isEmpty ? Fuel.mute : .white)
+                    .foregroundStyle(val.isEmpty ? Fuel.mute : Fuel.text)
                     .lineLimit(1).minimumScaleFactor(0.7)
                 Spacer()
                 if changed { Image(systemName: "icloud.fill").font(.system(size: 9)).foregroundStyle(Fuel.red) }
                 Image(systemName: "pencil").font(.caption2).foregroundStyle(Fuel.mute)
             }
             .padding(8)
-            .background(RoundedRectangle(cornerRadius: 8).fill(Fuel.cardGrad))
+            .background(RoundedRectangle(cornerRadius: 8).fill(Fuel.card))
         }
         .buttonStyle(.plain)
     }
@@ -137,12 +137,12 @@ struct ExerciseDetailView: View {
         VStack(alignment: .leading, spacing: 1) {
             Text(title.uppercased()).font(.system(size: 9)).foregroundStyle(Fuel.mute)
             Text(value).font(.footnote).bold()
-                .foregroundStyle(accent ? Fuel.red : .white)
+                .foregroundStyle(accent ? Fuel.red : Fuel.text)
                 .lineLimit(2).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(6)
-        .background(RoundedRectangle(cornerRadius: 8).fill(Fuel.cardGrad))
+        .background(RoundedRectangle(cornerRadius: 8).fill(Fuel.card))
     }
 
     // Ultimo peso inserito: settimana popolata piu recente, altrimenti "Ultimo".

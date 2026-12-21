@@ -16,7 +16,7 @@ struct HomeView: View {
                 HStack {
                     Text(tipoOggi == "A" ? "Giorno A \u{00B7} carbo ALTI" : "Giorno B \u{00B7} carbo bassi")
                         .font(.caption).bold()
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Fuel.text)
                     Spacer()
                 }
                 .listRowBackground(Fuel.dayGrad(tipoOggi == "A"))
@@ -29,22 +29,22 @@ struct HomeView: View {
                         Label {
                             VStack(alignment: .leading, spacing: 1) {
                                 Text("Allenamento di oggi").font(.caption2).foregroundStyle(Fuel.mute)
-                                Text(g.nome).font(.footnote).foregroundStyle(.white).lineLimit(2)
+                                Text(g.nome).font(.footnote).foregroundStyle(Fuel.text).lineLimit(2)
                             }
                         } icon: {
                             Image(systemName: "dumbbell.fill").foregroundStyle(Fuel.red)
                         }
                     }
-                    .listRowBackground(Fuel.cardGrad)
+                    .listRowBackground(Fuel.card)
                 } else {
                     HStack(spacing: 8) {
                         Text("\u{1F634}").font(.title3)
                         VStack(alignment: .leading, spacing: 1) {
-                            Text("Oggi riposo").font(.footnote).foregroundStyle(.white)
+                            Text("Oggi riposo").font(.footnote).foregroundStyle(Fuel.text)
                             Text("Goditi il recupero \u{1F4AA}").font(.caption2).foregroundStyle(Fuel.mute)
                         }
                     }
-                    .listRowBackground(Fuel.cardGrad)
+                    .listRowBackground(Fuel.card)
                 }
 
                 // Dieta di oggi
@@ -55,13 +55,13 @@ struct HomeView: View {
                         Label {
                             VStack(alignment: .leading, spacing: 1) {
                                 Text("Dieta di oggi").font(.caption2).foregroundStyle(Fuel.mute)
-                                Text(d.giorno.nome).font(.footnote).foregroundStyle(.white).lineLimit(1)
+                                Text(d.giorno.nome).font(.footnote).foregroundStyle(Fuel.text).lineLimit(1)
                             }
                         } icon: {
                             Image(systemName: "fork.knife").foregroundStyle(Fuel.red)
                         }
                     }
-                    .listRowBackground(Fuel.cardGrad)
+                    .listRowBackground(Fuel.card)
                 }
 
                 // Controllo di oggi (acqua, cardio, passi)
@@ -69,12 +69,12 @@ struct HomeView: View {
                     ControlView(weights: weights)
                 } label: {
                     Label {
-                        Text("Controllo di oggi").font(.footnote).foregroundStyle(.white)
+                        Text("Controllo di oggi").font(.footnote).foregroundStyle(Fuel.text)
                     } icon: {
                         Image(systemName: "checkmark.seal.fill").foregroundStyle(Fuel.red)
                     }
                 }
-                .listRowBackground(Fuel.cardGrad)
+                .listRowBackground(Fuel.card)
             }
 
             // ---- TUTTI GLI ALLENAMENTI ----
@@ -84,9 +84,9 @@ struct HomeView: View {
                         NavigationLink {
                             DayWorkoutView(giorno: g, store: store, weights: weights)
                         } label: {
-                            Text(g.nome).font(.footnote).foregroundStyle(.white).lineLimit(2)
+                            Text(g.nome).font(.footnote).foregroundStyle(Fuel.text).lineLimit(2)
                         }
-                        .listRowBackground(Fuel.cardGrad)
+                        .listRowBackground(Fuel.card)
                     }
                 }
             }
@@ -99,9 +99,9 @@ struct HomeView: View {
                             NavigationLink {
                                 DietView(tipo: t, giorno: gd, eaa: al.eaa)
                             } label: {
-                                Text(gd.nome).font(.footnote).foregroundStyle(.white).lineLimit(1)
+                                Text(gd.nome).font(.footnote).foregroundStyle(Fuel.text).lineLimit(1)
                             }
-                            .listRowBackground(Fuel.cardGrad)
+                            .listRowBackground(Fuel.card)
                         }
                     }
                 }

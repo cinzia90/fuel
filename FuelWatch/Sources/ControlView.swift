@@ -33,16 +33,16 @@ struct ControlView: View {
                 let ok = acqua >= acquaGoal
                 HStack {
                     Text(String(format: "%.1f / 4 L", litri))
-                        .font(.headline).foregroundStyle(ok ? Fuel.red : .white)
+                        .font(.headline).foregroundStyle(ok ? Fuel.red : Fuel.text)
                     if ok { Text("\u{2713}").foregroundStyle(Fuel.amber) }
                     Spacer()
                 }
-                .listRowBackground(Fuel.cardGrad)
+                .listRowBackground(Fuel.card)
 
                 ProgressView(value: min(acqua, acquaGoal), total: acquaGoal)
                     .tint(Fuel.red)
                     .animation(.easeOut(duration: 0.35), value: acqua)
-                    .listRowBackground(Fuel.cardGrad)
+                    .listRowBackground(Fuel.card)
 
                 HStack(spacing: 6) {
                     acquaButton("+250", 250)
@@ -63,11 +63,11 @@ struct ControlView: View {
                 let ok = passi >= passiGoal
                 HStack {
                     Text("\(Int(passi)) / 10.000")
-                        .font(.headline).foregroundStyle(ok ? Fuel.red : .white)
+                        .font(.headline).foregroundStyle(ok ? Fuel.red : Fuel.text)
                     if ok { Text("\u{2713}").foregroundStyle(Fuel.amber) }
                     Spacer()
                 }
-                .listRowBackground(Fuel.cardGrad)
+                .listRowBackground(Fuel.card)
                 Text("Si aggiornano da soli dal comando \u{201C}Passi Fuel\u{201D} sull'iPhone.")
                     .font(.caption2).foregroundStyle(Fuel.mute)
                     .listRowBackground(Color.clear)
@@ -96,10 +96,10 @@ struct ControlView: View {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(on ? Fuel.amber : Fuel.mute)
                     .bounce(on: on)
-                Text(label).foregroundStyle(.white)
+                Text(label).foregroundStyle(Fuel.text)
                 Spacer()
             }
         }
-        .listRowBackground(Fuel.cardGrad)
+        .listRowBackground(Fuel.card)
     }
 }

@@ -23,7 +23,7 @@ struct WeightEditorView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 10) {
-                Text(titolo).font(.caption).foregroundStyle(.white)
+                Text(titolo).font(.caption).foregroundStyle(Fuel.text)
                     .lineLimit(2).multilineTextAlignment(.center)
                 Text(sottotitolo).font(.caption2).foregroundStyle(Fuel.mute)
 
@@ -34,7 +34,7 @@ struct WeightEditorView: View {
                     .foregroundStyle(Fuel.red)
                     .padding(.vertical, 10)
                     .frame(maxWidth: .infinity)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(Fuel.cardGrad))
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Fuel.card))
                 Text("tocca per scrivere il peso").font(.system(size: 9)).foregroundStyle(Fuel.mute)
 
                 HStack(spacing: 8) {

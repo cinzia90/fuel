@@ -10,19 +10,15 @@ enum Fuel {
     static let amber   = Color(red: 0xFF/255.0, green: 0xB0/255.0, blue: 0x20/255.0) // record / spunte
     static let ember   = Color(red: 0x6E/255.0, green: 0x0A/255.0, blue: 0x1A/255.0) // giorno B (brace)
     static let bg      = Color(red: 0x0B/255.0, green: 0x0B/255.0, blue: 0x0C/255.0)
-    static let card    = Color(red: 0x1F/255.0, green: 0x1F/255.0, blue: 0x24/255.0)
-    static let mute    = Color(red: 0xAD/255.0, green: 0xAD/255.0, blue: 0xB6/255.0)
+    static let card    = Color(red: 0x1E/255.0, green: 0x1F/255.0, blue: 0x24/255.0) // box grafite pulito
+    static let mute    = Color(red: 0x9A/255.0, green: 0x9A/255.0, blue: 0xA4/255.0)
+    static let text    = Color(red: 0xEC/255.0, green: 0xEC/255.0, blue: 0xF0/255.0) // bianco morbido
 
-    static let cardHi  = Color(red: 0x2A/255.0, green: 0x2A/255.0, blue: 0x31/255.0) // alto box
-
-    // --- Gradienti fiamma (badge, numeri, tasti principali) ---
+    // --- Gradienti fiamma (solo accenti: badge giorno, numeri esercizio) ---
     static let redGrad = LinearGradient(colors: [orange, red],
                                         startPoint: .topLeading, endPoint: .bottomTrailing)
-    // Box con lieve profondità: un filo più chiaro in alto che sfuma nella card.
-    static let cardGrad = LinearGradient(colors: [cardHi, card],
-                                         startPoint: .top, endPoint: .bottom)
-    // Sfondo ambientale: alone fiamma in alto che sfuma nel nero.
-    static let ambient = RadialGradient(colors: [orange.opacity(0.16), Color.clear],
+    // Sfondo ambientale: alone fiamma tenue in alto che sfuma nel nero.
+    static let ambient = RadialGradient(colors: [orange.opacity(0.12), Color.clear],
                                         center: .top, startRadius: 0, endRadius: 190)
     // Badge giorno: A (alto) = fiamma rosso->arancio; B (basso) = brace scura.
     static func dayGrad(_ alto: Bool) -> LinearGradient {

@@ -10,7 +10,7 @@ struct DietView: View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(giorno.nome).font(.headline).foregroundStyle(.white)
+                    Text(giorno.nome).font(.headline).foregroundStyle(Fuel.text)
                     if let s = giorno.sottotitolo, !s.isEmpty {
                         Text(s).font(.caption2).foregroundStyle(tipo == "A" ? Fuel.red : Fuel.mute)
                     }
@@ -29,7 +29,7 @@ struct DietView: View {
             if let e = eaa, !e.isEmpty {
                 Section("EAA") {
                     Text(e).font(.caption2).foregroundStyle(Fuel.mute)
-                        .listRowBackground(Fuel.cardGrad)
+                        .listRowBackground(Fuel.card)
                 }
             }
         }
@@ -49,13 +49,13 @@ struct DietView: View {
                     } else {
                         HStack(alignment: .top, spacing: 4) {
                             Text("\u{2022}").font(.caption2).foregroundStyle(Fuel.mute)
-                            Text(v).font(.caption).foregroundStyle(.white)
+                            Text(v).font(.caption).foregroundStyle(Fuel.text)
                         }
                     }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .listRowBackground(Fuel.cardGrad)
+            .listRowBackground(Fuel.card)
         }
     }
 }

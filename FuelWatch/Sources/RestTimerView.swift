@@ -42,7 +42,7 @@ struct RestTimerView: View {
                             Text(fmt(rem))
                                 .font(.system(size: 34, weight: .bold, design: .rounded))
                                 .monospacedDigit()
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Fuel.text)
                                 .minimumScaleFactor(0.5)
                                 .lineLimit(1)
                             Text(finished ? "pronta!" : "recupero")
