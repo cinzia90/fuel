@@ -21,11 +21,13 @@ enum Fuel {
     // Sfondo ambientale: alone rosso molto tenue in alto.
     static let ambient = RadialGradient(colors: [red.opacity(0.07), Color.clear],
                                         center: .top, startRadius: 0, endRadius: 190)
-    // Badge giorno: A (alto) = rosso raffinato; B (basso) = oro tenue.
+    // Badge giorno: A (alto) = rosso raffinato; B (basso) = grafite neutro (niente giallo).
+    static let slate     = Color(red: 0x2A/255.0, green: 0x2B/255.0, blue: 0x31/255.0)
+    static let slateDark = Color(red: 0x1B/255.0, green: 0x1C/255.0, blue: 0x21/255.0)
     static func dayGrad(_ alto: Bool) -> LinearGradient {
         alto
         ? LinearGradient(colors: [red, redDark], startPoint: .leading, endPoint: .trailing)
-        : LinearGradient(colors: [gold, goldDark], startPoint: .leading, endPoint: .trailing)
+        : LinearGradient(colors: [slate, slateDark], startPoint: .leading, endPoint: .trailing)
     }
 
     // --- Vibrazione (feedback aptico): un unico punto, così è coerente ovunque ---

@@ -34,7 +34,7 @@ struct RestTimerView: View {
                         Circle().stroke(Fuel.card, lineWidth: 8)
                         Circle()
                             .trim(from: 0, to: prog)
-                            .stroke(finished ? Color.green : Fuel.red,
+                            .stroke(finished ? Fuel.text : Fuel.red,
                                     style: StrokeStyle(lineWidth: 8, lineCap: .round))
                             .rotationEffect(.degrees(-90))
                             .animation(.linear(duration: 1), value: prog)
@@ -47,7 +47,7 @@ struct RestTimerView: View {
                                 .lineLimit(1)
                             Text(finished ? "pronta!" : "recupero")
                                 .font(.caption2)
-                                .foregroundStyle(finished ? .green : Fuel.red)
+                                .foregroundStyle(finished ? Fuel.text : Fuel.red)
                         }
                         .padding(18)
                     }

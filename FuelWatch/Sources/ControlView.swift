@@ -34,7 +34,7 @@ struct ControlView: View {
                 HStack {
                     Text(String(format: "%.1f / 4 L", litri))
                         .font(.headline).foregroundStyle(ok ? Fuel.red : Fuel.text)
-                    if ok { Text("\u{2713}").foregroundStyle(Fuel.amber) }
+                    if ok { Text("\u{2713}").foregroundStyle(Fuel.red) }
                     Spacer()
                 }
                 .listRowBackground(Fuel.card)
@@ -64,7 +64,7 @@ struct ControlView: View {
                 HStack {
                     Text("\(Int(passi)) / 10.000")
                         .font(.headline).foregroundStyle(ok ? Fuel.red : Fuel.text)
-                    if ok { Text("\u{2713}").foregroundStyle(Fuel.amber) }
+                    if ok { Text("\u{2713}").foregroundStyle(Fuel.red) }
                     Spacer()
                 }
                 .listRowBackground(Fuel.card)
@@ -94,7 +94,7 @@ struct ControlView: View {
         } label: {
             HStack {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(on ? Fuel.amber : Fuel.mute)
+                    .foregroundStyle(on ? Fuel.red : Fuel.mute)
                     .bounce(on: on)
                 Text(label).foregroundStyle(Fuel.text)
                 Spacer()

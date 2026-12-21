@@ -9,10 +9,14 @@ struct DayWorkoutView: View {
     var body: some View {
         List {
             Section {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(giorno.nome).font(.headline).foregroundStyle(Fuel.text)
-                    if let f = giorno.focus, !f.isEmpty {
-                        Text(f).font(.caption2).foregroundStyle(Fuel.red)
+                HStack(spacing: 10) {
+                    Image(systemName: giorno.muscleSymbol)
+                        .font(.title3).foregroundStyle(Fuel.red)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(giorno.nome).font(.headline).foregroundStyle(Fuel.text)
+                        if let f = giorno.focus, !f.isEmpty {
+                            Text(f).font(.caption2).foregroundStyle(Fuel.red)
+                        }
                     }
                 }
                 .listRowBackground(Color.clear)

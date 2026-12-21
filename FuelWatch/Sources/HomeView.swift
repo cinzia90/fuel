@@ -32,7 +32,7 @@ struct HomeView: View {
                                 Text(g.nome).font(.footnote).foregroundStyle(Fuel.text).lineLimit(2)
                             }
                         } icon: {
-                            Image(systemName: "dumbbell.fill").foregroundStyle(Fuel.red)
+                            Image(systemName: g.muscleSymbol).foregroundStyle(Fuel.red)
                         }
                     }
                     .listRowBackground(Fuel.card)
@@ -84,7 +84,11 @@ struct HomeView: View {
                         NavigationLink {
                             DayWorkoutView(giorno: g, store: store, weights: weights)
                         } label: {
-                            Text(g.nome).font(.footnote).foregroundStyle(Fuel.text).lineLimit(2)
+                            Label {
+                                Text(g.nome).font(.footnote).foregroundStyle(Fuel.text).lineLimit(2)
+                            } icon: {
+                                Image(systemName: g.muscleSymbol).foregroundStyle(Fuel.red)
+                            }
                         }
                         .listRowBackground(Fuel.card)
                     }
