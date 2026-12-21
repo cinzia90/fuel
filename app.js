@@ -121,7 +121,7 @@ function wireControllo() {
   const pin = view().querySelector('.ctrl .passi-in');
   if (pin) pin.onchange = () => { ctrlSet('passi', String(parseInt(pin.value, 10) || 0)); renderOggi(); };
   const pw = view().querySelector('.ctrl [data-pwatch]');
-  if (pw) pw.onclick = () => alert('Per leggere i passi in automatico dal tuo Apple Watch creeremo un Comando “Passi Fuel” (azione Salute). Per ora scrivili a mano qui. 👟');
+  if (pw) pw.onclick = () => alert(FUEL_T('Per leggere i passi in automatico dal tuo Apple Watch creeremo un Comando “Passi Fuel” (azione Salute). Per ora scrivili a mano qui. 👟'));
 }
 
 // ---- OGGI ----
@@ -412,7 +412,7 @@ tbody tr:nth-child(even){background:#fafafa;-webkit-print-color-adjust:exact;pri
     const w = window.open(url, '_blank');
     if (!w) location.href = url;
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-  } catch { alert('Export non riuscito su questo dispositivo.'); }
+  } catch { alert(FUEL_T('Export non riuscito su questo dispositivo.')); }
 }
 
 // ---- REPORT COMPLETO PER IL COACH (PDF) ----
@@ -511,7 +511,7 @@ tbody tr:nth-child(even){background:#fafafa;-webkit-print-color-adjust:exact;pri
     const w = window.open(url, '_blank');
     if (!w) location.href = url;
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-  } catch { alert('Export non riuscito su questo dispositivo.'); }
+  } catch { alert(FUEL_T('Export non riuscito su questo dispositivo.')); }
 }
 
 // ---- NOTE ----
@@ -695,7 +695,7 @@ function mountUserBar() {
   if (!el) { el = document.createElement('button'); el.id = 'user-chip'; el.className = 'user-chip'; bar.appendChild(el); }
   el.textContent = USER.nome;
   el.title = 'Cambia utente / esci';
-  el.onclick = () => { if (confirm('Vuoi uscire e tornare alla schermata di accesso?')) logout(); };
+  el.onclick = () => { if (confirm(FUEL_T('Vuoi uscire e tornare alla schermata di accesso?'))) logout(); };
 }
 function showLogin(err) {
   const tb = document.querySelector('.tabbar'); if (tb) tb.style.display = 'none';
@@ -764,6 +764,175 @@ async function boot(user) {
     }).catch(() => {});
   }
 }
+
+// ===========================================================================
+// i18n - TRADUZIONE INTERFACCIA (italiano / inglese).
+// Traduce SOLO le etichette e i pulsanti dell'app. I contenuti del piano
+// (cibi, esercizi, note del coach, comandi Siri in italiano) restano invariati.
+// Lingua: auto dalla lingua del dispositivo + pulsante EN/IT in alto.
+// Tecnica: un MutationObserver traduce i testi noti ad ogni render, cosi non
+// serve modificare le funzioni di rendering (zero rischio di regressioni).
+// ===========================================================================
+let FUEL_T = s => s;   // helper per i messaggi JS (alert/confirm)
+(function () {
+  const KEY = 'fuel.lang';
+  function detect() {
+    try { const s = localStorage.getItem(KEY); if (s === 'it' || s === 'en') return s; } catch {}
+    try { return (navigator.language || 'it').toLowerCase().indexOf('en') === 0 ? 'en' : 'it'; } catch {}
+    return 'it';
+  }
+  const LANG = detect();
+  window.FUEL_LANG = LANG;
+  try { document.documentElement.lang = LANG; } catch {}
+
+  // Testo italiano ESATTO -> inglese (match sull'intero nodo di testo)
+  const MAP = {
+    // tab bar + struttura
+    'Oggi': 'Today', 'Allenamento': 'Workout', 'Note': 'Notes', 'Voce': 'Voice', 'Archivio': 'Archive',
+    'Carico il piano\u2026': 'Loading your plan\u2026',
+    'Errore nel caricamento dei dati.': 'Error loading data.',
+    'Cambia utente / esci': 'Switch user / log out',
+    // OGGI / alimentazione
+    'Alimentazione': 'Nutrition',
+    '\u2705 Controllo di oggi': '\u2705 Today\u2019s check',
+    '\uD83D\uDCA7 Acqua': '\uD83D\uDCA7 Water', '\uD83C\uDFC3 Cardio': '\uD83C\uDFC3 Cardio', '\uD83D\uDC5F Passi': '\uD83D\uDC5F Steps',
+    'Mattutino 30\'': 'Morning 30\'', '\u2713 Mattutino 30\'': '\u2713 Morning 30\'',
+    'Post 20\'': 'Post 20\'', '\u2713 Post 20\'': '\u2713 Post 20\'',
+    'dal Watch': 'from Watch',
+    'Allenamento di oggi': 'Today\u2019s workout',
+    'Apri \u203a': 'Open \u203a',
+    '\uD83D\uDE34 Oggi riposo (nessun allenamento)': '\uD83D\uDE34 Rest day (no workout)',
+    'Proteine': 'Protein', 'Carboidrati': 'Carbs', 'Grassi': 'Fats',
+    // ALLENAMENTO (panoramica + strumenti)
+    'Scegli il giorno.': 'Choose the day.',
+    '\u23f1 Cronometro': '\u23f1 Stopwatch', '\u25b6 Avvia cronometro': '\u25b6 Start stopwatch',
+    '\uD83D\uDCC4 Invia al coach': '\uD83D\uDCC4 Send to coach',
+    'Crea un PDF da inviare al coach.': 'Create a PDF to send to your coach.',
+    '\uD83D\uDCCB Report completo (allenamento + dieta + acqua/cardio/passi)': '\uD83D\uDCCB Full report (workout + diet + water/cardio/steps)',
+    'Solo pesi (PDF)': 'Weights only (PDF)',
+    '\uD83C\uDF99 Appunti vocali': '\uD83C\uDF99 Voice notes',
+    'Elimina': 'Delete', 'Chiudi': 'Close',
+    '\u22ef Strumenti, PDF pesi e appunti': '\u22ef Tools, weights PDF & notes',
+    // scheda esercizio
+    'Recupero': 'Rest', '\u23f1 Avvia': '\u23f1 Start',
+    'Pesi \u00b7 settimana per settimana': 'Weights \u00b7 week by week',
+    'Ultimo': 'Last', '+ settimana': '+ week', '\uD83D\uDCC8 Andamento': '\uD83D\uDCC8 Trend',
+    '\u2713 Salvato (sincronizzato)': '\u2713 Saved (synced)', '\u2713 Salvato': '\u2713 Saved',
+    // timer
+    '\u23f1 Recupero': '\u23f1 Rest',
+    // NOTE
+    'Note & Integrazione': 'Notes & Supplements',
+    'Note importanti': 'Important notes',
+    'Idratazione': 'Hydration', 'Sale': 'Salt', 'Verdure': 'Vegetables',
+    'Dolcificanti & bevande zero': 'Sweeteners & zero drinks', 'Approccio': 'Approach',
+    'Integrazione consigliata': 'Recommended supplements',
+    'Note esecutive': 'Execution notes',
+    'Serie di avvicinamento': 'Warm-up sets', 'Carico interno': 'Internal load',
+    // VOCE (solo intestazioni: i comandi vocali restano in italiano)
+    'Voce & Calendario': 'Voice & Calendar',
+    'Due modi per avere il piano su iPhone e Apple Watch, anche a voce.': 'Two ways to get your plan on iPhone and Apple Watch, by voice too.',
+    '\uD83C\uDF99 Comandi vocali (un tocco)': '\uD83C\uDF99 Voice commands (one tap)',
+    '\uD83D\uDCCB I tuoi comandi vocali (esempi)': '\uD83D\uDCCB Your voice commands (examples)',
+    '\uD83C\uDF99 Comandi vocali': '\uD83C\uDF99 Voice commands',
+    '\uD83D\uDCC5 Calendario (consigliato)': '\uD83D\uDCC5 Calendar (recommended)',
+    '\uD83C\uDF99 Comandi Siri su misura': '\uD83C\uDF99 Custom Siri commands',
+    'Abbonati al calendario': 'Subscribe to calendar',
+    'Link da copiare (per i comandi)': 'Links to copy (for the commands)',
+    'Copia': 'Copy', 'Copiato \u2713': 'Copied \u2713', 'Seleziona e copia': 'Select and copy',
+    // ARCHIVIO
+    'I tuoi piani precedenti, in sola lettura. Apri o scarica i PDF all\u2019occorrenza.': 'Your previous plans, read-only. Open or download the PDFs as needed.',
+    'Ancora nessun piano archiviato. Quando aggiorniamo l\u2019allenamento o l\u2019alimentazione, la versione precedente viene salvata qui.': 'No archived plan yet. When we update your workout or nutrition, the previous version is saved here.',
+    '\uD83C\uDF7D\uFE0F Alimentazione (PDF)': '\uD83C\uDF7D\uFE0F Nutrition (PDF)', '\uD83C\uDFCB\uFE0F Allenamento (PDF)': '\uD83C\uDFCB\uFE0F Workout (PDF)',
+    '\uD83D\uDD04 Ciclizzazione (PDF)': '\uD83D\uDD04 Cycling (PDF)', '\uD83D\uDCDD Pesi (storico)': '\uD83D\uDCDD Weights (history)',
+    // LOGIN
+    'Accedi al tuo piano': 'Sign in to your plan', 'Codice': 'Code',
+    'Entra': 'Enter', 'Accesso\u2026': 'Signing in\u2026',
+    'Codice non trovato. Controlla con il tuo coach.': 'Code not found. Check with your coach.',
+    'PIN errato.': 'Wrong PIN.',
+    'Vuoi solo dare un\'occhiata? Prova la demo:': 'Just want a look? Try the demo:',
+    // placeholder / attributi
+    'es. 90s': 'e.g. 90s', 'es. demo': 'e.g. demo', '4 cifre': '4 digits',
+    'segna i passi': 'log your steps',
+    // messaggi JS (alert/confirm) via FUEL_T
+    'Vuoi uscire e tornare alla schermata di accesso?': 'Log out and go back to the sign-in screen?',
+    'Export non riuscito su questo dispositivo.': 'Export failed on this device.',
+    'Per leggere i passi in automatico dal tuo Apple Watch creeremo un Comando \u201cPassi Fuel\u201d (azione Salute). Per ora scrivili a mano qui. \uD83D\uDC5F': 'To read steps automatically from your Apple Watch we\u2019ll create a \u201cPassi Fuel\u201d Shortcut (Health action). For now type them here. \uD83D\uDC5F',
+  };
+  // Sostituzioni PARZIALI per testi con valori dinamici (data, giorno, nomi)
+  const SUB = [
+    ['Oggi: Giorno ', 'Today: Day '],
+    [' (alto)', ' (high)'],
+    [' (basso)', ' (low)'],
+    ['Giorno A', 'Day A'], ['Giorno B', 'Day B'],
+    ['Oggi (', 'Today ('],
+    ['Domani (', 'Tomorrow ('],
+    [' \u00b7 oggi', ' \u00b7 today'],
+    ['Vai all\u2019allenamento di oggi:', 'Go to today\u2019s workout:'],
+    ['Oggi a voce:', 'Today by voice:'],
+  ];
+  const ATTRS = ['placeholder', 'title', 'aria-label'];
+
+  FUEL_T = s => (LANG === 'en' && Object.prototype.hasOwnProperty.call(MAP, s)) ? MAP[s] : s;
+
+  function tText(s) {
+    const key = s.trim();
+    if (!key) return s;
+    if (Object.prototype.hasOwnProperty.call(MAP, key)) return s.replace(key, MAP[key]);
+    let out = s;
+    for (const [a, b] of SUB) if (out.indexOf(a) >= 0) out = out.split(a).join(b);
+    return out;
+  }
+
+  function pass(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        const p = n.parentNode; if (!p) return NodeFilter.FILTER_REJECT;
+        const tag = p.nodeName; if (tag === 'SCRIPT' || tag === 'STYLE') return NodeFilter.FILTER_REJECT;
+        return (n.nodeValue && n.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const n of nodes) { const nv = tText(n.nodeValue); if (nv !== n.nodeValue) n.nodeValue = nv; }
+    root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el => ATTRS.forEach(a => {
+      const v = el.getAttribute(a); if (!v) return;
+      const k = v.trim();
+      if (Object.prototype.hasOwnProperty.call(MAP, k)) el.setAttribute(a, v.replace(k, MAP[k]));
+    }));
+  }
+
+  let busy = false, obs = null;
+  function translateAll() {
+    if (busy) return;
+    busy = true;
+    if (obs) obs.disconnect();
+    try { pass(document.body); } catch {}
+    if (obs) obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    busy = false;
+  }
+
+  function mountToggle() {
+    const bar = document.querySelector('.topbar'); if (!bar) return;
+    let b = document.getElementById('lang-toggle');
+    if (!b) { b = document.createElement('button'); b.id = 'lang-toggle'; b.className = 'lang-toggle'; b.type = 'button'; bar.appendChild(b); }
+    b.textContent = LANG === 'it' ? 'EN' : 'IT';
+    b.setAttribute('aria-label', LANG === 'it' ? 'Switch to English' : 'Torna in italiano');
+    b.onclick = () => { try { localStorage.setItem(KEY, LANG === 'it' ? 'en' : 'it'); } catch {} location.reload(); };
+  }
+
+  function start() {
+    mountToggle();
+    // il bottone utente/topbar viene (ri)montato dopo il login: assicura il toggle
+    const mo = new MutationObserver(() => mountToggle());
+    try { mo.observe(document.querySelector('.topbar'), { childList: true }); } catch {}
+    if (LANG === 'en') {
+      obs = new MutationObserver(() => translateAll());
+      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+      pass(document.body);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
 
 (async function init() {
   let saved = null; try { saved = localStorage.getItem('fuel.user'); } catch {}

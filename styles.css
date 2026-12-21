@@ -43,7 +43,9 @@ body {
   backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 18px; font-style: italic; letter-spacing: .5px; text-transform: uppercase; margin-right: auto; }
-.user-chip { background: var(--card-solid); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 12px; font-family: var(--font); max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-chip { background: var(--card-solid); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 12px; font-family: var(--font); max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 8px; }
+.lang-toggle { margin-left: 8px; background: var(--card-solid); color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-weight: 800; font-size: 11px; letter-spacing: .5px; font-family: var(--font); cursor: pointer; }
+.lang-toggle:active { transform: scale(.94); }
 
 /* ---- Login ---- */
 .login { min-height: 70vh; display: flex; align-items: center; justify-content: center; padding: 20px 0; }
