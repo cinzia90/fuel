@@ -41,6 +41,7 @@ struct ControlView: View {
 
                 ProgressView(value: min(acqua, acquaGoal), total: acquaGoal)
                     .tint(Fuel.red)
+                    .animation(.easeOut(duration: 0.35), value: acqua)
                     .listRowBackground(Fuel.card)
 
                 HStack(spacing: 6) {
@@ -78,6 +79,7 @@ struct ControlView: View {
 
     private func acquaButton(_ label: String, _ delta: Double) -> some View {
         Button(label) {
+            Fuel.tap(delta > 0 ? .click : .directionDown)
             let nv = max(0, acqua + delta)
             Task { await weights.set(exId: "ctrl", field: "acqua|\(iso)", value: String(Int(nv))) }
         }
@@ -87,11 +89,13 @@ struct ControlView: View {
     private func cardioToggle(_ label: String, _ field: String) -> some View {
         let on = flag(field)
         return Button {
+            Fuel.tap(on ? .click : .success)
             Task { await weights.set(exId: "ctrl", field: field, value: on ? "" : "1") }
         } label: {
             HStack {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(on ? Fuel.red : Fuel.mute)
+                    .bounce(on: on)
                 Text(label).foregroundStyle(.white)
                 Spacer()
             }

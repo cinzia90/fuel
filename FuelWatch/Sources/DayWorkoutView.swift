@@ -29,7 +29,7 @@ struct DayWorkoutView: View {
                                 .font(.system(.footnote, design: .rounded)).bold()
                                 .foregroundStyle(.white)
                                 .frame(width: 24, height: 24)
-                                .background(Circle().fill(ex.isSuperset ? Fuel.redDark : Fuel.red))
+                                .background(Circle().fill(ex.isSuperset ? AnyShapeStyle(Fuel.redDark) : AnyShapeStyle(Fuel.redGrad)))
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(ex.nome).font(.footnote).foregroundStyle(.white).lineLimit(2)
                                 Text("\(ex.serieView)  \u{00B7}  \(pesoCorrente(ex))")

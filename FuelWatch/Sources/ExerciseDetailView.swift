@@ -53,7 +53,9 @@ struct ExerciseDetailView: View {
                 }
 
                 if ex.isSuperset {
-                    Text("\u{1F501} SUPERSET").font(.caption2).bold().foregroundStyle(Fuel.red)
+                    Text("\u{1F501} SUPERSET").font(.caption2).bold().foregroundStyle(.white)
+                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .background(Capsule().fill(Fuel.redDark))
                 }
 
                 if !ex.noteText.isEmpty {
@@ -67,7 +69,7 @@ struct ExerciseDetailView: View {
                     weightRow(label: "S\(i + 1)", field: f)
                 }
 
-                Button { showTimer = true } label: {
+                Button { Fuel.tap(.start); showTimer = true } label: {
                     Label("Avvia recupero \(fmt(ex.recuperoSec))", systemImage: "timer")
                         .frame(maxWidth: .infinity)
                 }
@@ -99,6 +101,7 @@ struct ExerciseDetailView: View {
         let val = weights.value(exId: ex.id, field: field, base: baseValue(field))
         let changed = weights.has(exId: ex.id, field: field)
         return Button {
+            Fuel.tap(.click)
             editingField = field
         } label: {
             HStack {

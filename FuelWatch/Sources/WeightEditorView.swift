@@ -45,6 +45,7 @@ struct WeightEditorView: View {
                 }
 
                 Button {
+                    Fuel.tap(.success)
                     onSave(text.trimmingCharacters(in: .whitespaces))
                     dismiss()
                 } label: {
@@ -66,6 +67,7 @@ struct WeightEditorView: View {
 
     // Aggiusta il primo numero presente nel testo (comodo per cambi rapidi).
     private func nudge(_ delta: Double) {
+        Fuel.tap(delta > 0 ? .click : .directionDown)
         let n = max(0, Self.firstNumber(text) + delta)
         text = Self.format(n)
     }

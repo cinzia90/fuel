@@ -19,7 +19,7 @@ struct HomeView: View {
                         .foregroundStyle(.white)
                     Spacer()
                 }
-                .listRowBackground(tipoOggi == "A" ? Fuel.red : Fuel.redDark)
+                .listRowBackground(Fuel.dayGrad(tipoOggi == "A"))
 
                 // Allenamento di oggi (o riposo)
                 if let g = store.todayGiorno() {
