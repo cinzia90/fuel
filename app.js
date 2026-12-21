@@ -245,7 +245,17 @@ function renderAllenamento() {
 const DUMBBELL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M4 8.5v7M17.5 6.5v11M20 8.5v7M6.5 12h11"/></svg>`;
 function serieCountApp(serie) { if (!serie) return 0; let n = 0; for (const p of serie.split('+')) { const m = p.match(/(\d+)\s*x/i); if (m) n += parseInt(m[1], 10); } return n; }
 function oggiLocale() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
-function exWeeks(ex) { return Math.max(DATA.allenamento.settimaneCount || 4, parseInt(Store.raw(ex.id, 'weeks') || '0', 10) || 0); }
+function lastPopulatedWeek(ex) {
+  let last = 0;
+  const maxCheck = Math.max(DATA.allenamento.settimaneCount || 4, parseInt(Store.raw(ex.id, 'weeks') || '0', 10) || 0, 30);
+  for (let w = 1; w <= maxCheck; w++) { if (displayVal(ex, 'w' + w)) last = w; }
+  return last;
+}
+// Mostra fino all'ultima settimana popolata + 1 vuota; il pulsante "+ settimana" alza il minimo
+function exWeeks(ex) {
+  const stored = parseInt(Store.raw(ex.id, 'weeks') || '0', 10) || 0;
+  return Math.max(lastPopulatedWeek(ex) + 1, stored, 1);
+}
 function exerciseCard(ex) {
   const count = exWeeks(ex);
   const img = ex.immagine ? `<img src="${ESC(ex.immagine)}" alt="" />` : `<span class="ph">${DUMBBELL}</span>`;
@@ -294,7 +304,10 @@ function wireExercise(root) {
   });
   root.querySelectorAll('.add-week').forEach(btn => btn.onclick = () => {
     const exId = btn.dataset.ex;
-    Store.set(exId, 'weeks', String(Math.max(DATA.allenamento.settimaneCount || 4, parseInt(Store.raw(exId, 'weeks') || '0', 10) || 0) + 1));
+    let ex = null;
+    for (const d of DATA.allenamento.giorni) { const f = d.esercizi.find(e => e.id === exId); if (f) { ex = f; break; } }
+    const cur = ex ? exWeeks(ex) : (parseInt(Store.raw(exId, 'weeks') || '0', 10) || 0);
+    Store.set(exId, 'weeks', String(cur + 1));
     renderAllenamento();
   });
 }
