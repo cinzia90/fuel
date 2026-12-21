@@ -84,7 +84,7 @@ function fuelPopup(msg, opts) {
     const ov = document.createElement('div');
     ov.className = 'fuel-pop';
     ov.innerHTML = `<div class="pop-card" role="dialog" aria-modal="true">
-      <img src="brand/logo.png" alt="" class="pop-logo" />
+      <img src="brand/fuel-icon.png" alt="" class="pop-logo" />
       <div class="pop-msg">${ESC(T(msg))}</div>
       <div class="pop-actions">
         ${cancelTxt ? `<button type="button" class="pop-cancel">${ESC(T(cancelTxt))}</button>` : ''}
@@ -739,9 +739,8 @@ function showLogin(err) {
   view().innerHTML = `
     <div class="login">
       <div class="login-card">
-        <img src="brand/logo.png" alt="" class="login-logo" />
-        <h1 class="page" style="margin:0">Fuel</h1>
-        <p class="sub" style="margin:2px 0 16px">Accedi al tuo piano</p>
+        <img src="brand/fuel-icon.png" alt="Fuel" class="login-logo" />
+        <p class="sub" style="margin:2px 0 18px">Accedi al tuo piano</p>
         <label class="lg-lab">Codice</label>
         <input id="lg-code" class="lg-inp" type="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="es. demo" />
         <label class="lg-lab">PIN</label>
