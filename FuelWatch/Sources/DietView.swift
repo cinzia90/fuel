@@ -29,7 +29,7 @@ struct DietView: View {
             if let e = eaa, !e.isEmpty {
                 Section("EAA") {
                     Text(e).font(.caption2).foregroundStyle(Fuel.mute)
-                        .listRowBackground(Fuel.card)
+                        .listRowBackground(Fuel.cardGrad)
                 }
             }
         }
@@ -55,7 +55,7 @@ struct DietView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .listRowBackground(Fuel.card)
+            .listRowBackground(Fuel.cardGrad)
         }
     }
 }

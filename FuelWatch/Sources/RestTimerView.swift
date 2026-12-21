@@ -34,21 +34,22 @@ struct RestTimerView: View {
                         Circle().stroke(Fuel.card, lineWidth: 8)
                         Circle()
                             .trim(from: 0, to: prog)
-                            .stroke(finished ? Color.green : Fuel.red,
+                            .stroke(finished ? Color.green : Fuel.orange,
                                     style: StrokeStyle(lineWidth: 8, lineCap: .round))
                             .rotationEffect(.degrees(-90))
+                            .animation(.linear(duration: 1), value: prog)
                         VStack(spacing: 1) {
                             Text(fmt(rem))
-                                .font(.system(size: 36, weight: .bold, design: .rounded))
+                                .font(.system(size: 34, weight: .bold, design: .rounded))
                                 .monospacedDigit()
                                 .foregroundStyle(.white)
                                 .minimumScaleFactor(0.5)
                                 .lineLimit(1)
                             Text(finished ? "pronta!" : "recupero")
                                 .font(.caption2)
-                                .foregroundStyle(finished ? .green : Fuel.red)
+                                .foregroundStyle(finished ? .green : Fuel.orange)
                         }
-                        .padding(14)
+                        .padding(18)
                     }
                     .aspectRatio(1, contentMode: .fit)
                     .frame(maxWidth: .infinity)

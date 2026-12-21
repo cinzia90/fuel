@@ -37,12 +37,12 @@ struct ControlView: View {
                     if ok { Text("\u{2713}").foregroundStyle(Fuel.amber) }
                     Spacer()
                 }
-                .listRowBackground(Fuel.card)
+                .listRowBackground(Fuel.cardGrad)
 
                 ProgressView(value: min(acqua, acquaGoal), total: acquaGoal)
                     .tint(Fuel.red)
                     .animation(.easeOut(duration: 0.35), value: acqua)
-                    .listRowBackground(Fuel.card)
+                    .listRowBackground(Fuel.cardGrad)
 
                 HStack(spacing: 6) {
                     acquaButton("+250", 250)
@@ -67,7 +67,7 @@ struct ControlView: View {
                     if ok { Text("\u{2713}").foregroundStyle(Fuel.amber) }
                     Spacer()
                 }
-                .listRowBackground(Fuel.card)
+                .listRowBackground(Fuel.cardGrad)
                 Text("Si aggiornano da soli dal comando \u{201C}Passi Fuel\u{201D} sull'iPhone.")
                     .font(.caption2).foregroundStyle(Fuel.mute)
                     .listRowBackground(Color.clear)
@@ -100,6 +100,6 @@ struct ControlView: View {
                 Spacer()
             }
         }
-        .listRowBackground(Fuel.card)
+        .listRowBackground(Fuel.cardGrad)
     }
 }

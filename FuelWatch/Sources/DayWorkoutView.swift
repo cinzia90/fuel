@@ -37,7 +37,7 @@ struct DayWorkoutView: View {
                             }
                         }
                     }
-                    .listRowBackground(Fuel.card)
+                    .listRowBackground(Fuel.cardGrad)
                 }
             }
         }

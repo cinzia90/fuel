@@ -9,6 +9,7 @@ struct ContentView: View {
         NavigationStack {
             ZStack {
                 Fuel.bg.ignoresSafeArea()
+                Fuel.ambient.ignoresSafeArea()
                 content
             }
             .navigationTitle("\u{1F525} Fuel")

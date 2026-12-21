@@ -34,7 +34,7 @@ struct WeightEditorView: View {
                     .foregroundStyle(Fuel.red)
                     .padding(.vertical, 10)
                     .frame(maxWidth: .infinity)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(Fuel.card))
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Fuel.cardGrad))
                 Text("tocca per scrivere il peso").font(.system(size: 9)).foregroundStyle(Fuel.mute)
 
                 HStack(spacing: 8) {

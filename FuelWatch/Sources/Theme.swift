@@ -13,9 +13,17 @@ enum Fuel {
     static let card    = Color(red: 0x1F/255.0, green: 0x1F/255.0, blue: 0x24/255.0)
     static let mute    = Color(red: 0xAD/255.0, green: 0xAD/255.0, blue: 0xB6/255.0)
 
+    static let cardHi  = Color(red: 0x2A/255.0, green: 0x2A/255.0, blue: 0x31/255.0) // alto box
+
     // --- Gradienti fiamma (badge, numeri, tasti principali) ---
     static let redGrad = LinearGradient(colors: [orange, red],
                                         startPoint: .topLeading, endPoint: .bottomTrailing)
+    // Box con lieve profondità: un filo più chiaro in alto che sfuma nella card.
+    static let cardGrad = LinearGradient(colors: [cardHi, card],
+                                         startPoint: .top, endPoint: .bottom)
+    // Sfondo ambientale: alone fiamma in alto che sfuma nel nero.
+    static let ambient = RadialGradient(colors: [orange.opacity(0.16), Color.clear],
+                                        center: .top, startRadius: 0, endRadius: 190)
     // Badge giorno: A (alto) = fiamma rosso->arancio; B (basso) = brace scura.
     static func dayGrad(_ alto: Bool) -> LinearGradient {
         alto

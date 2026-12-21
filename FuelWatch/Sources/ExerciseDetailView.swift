@@ -120,7 +120,7 @@ struct ExerciseDetailView: View {
                 Image(systemName: "pencil").font(.caption2).foregroundStyle(Fuel.mute)
             }
             .padding(8)
-            .background(RoundedRectangle(cornerRadius: 8).fill(Fuel.card))
+            .background(RoundedRectangle(cornerRadius: 8).fill(Fuel.cardGrad))
         }
         .buttonStyle(.plain)
     }
@@ -142,7 +142,7 @@ struct ExerciseDetailView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(6)
-        .background(RoundedRectangle(cornerRadius: 8).fill(Fuel.card))
+        .background(RoundedRectangle(cornerRadius: 8).fill(Fuel.cardGrad))
     }
 
     // Ultimo peso inserito: settimana popolata piu recente, altrimenti "Ultimo".

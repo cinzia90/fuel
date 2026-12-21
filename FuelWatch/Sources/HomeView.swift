@@ -35,7 +35,7 @@ struct HomeView: View {
                             Image(systemName: "dumbbell.fill").foregroundStyle(Fuel.red)
                         }
                     }
-                    .listRowBackground(Fuel.card)
+                    .listRowBackground(Fuel.cardGrad)
                 } else {
                     HStack(spacing: 8) {
                         Text("\u{1F634}").font(.title3)
@@ -44,7 +44,7 @@ struct HomeView: View {
                             Text("Goditi il recupero \u{1F4AA}").font(.caption2).foregroundStyle(Fuel.mute)
                         }
                     }
-                    .listRowBackground(Fuel.card)
+                    .listRowBackground(Fuel.cardGrad)
                 }
 
                 // Dieta di oggi
@@ -61,7 +61,7 @@ struct HomeView: View {
                             Image(systemName: "fork.knife").foregroundStyle(Fuel.red)
                         }
                     }
-                    .listRowBackground(Fuel.card)
+                    .listRowBackground(Fuel.cardGrad)
                 }
 
                 // Controllo di oggi (acqua, cardio, passi)
@@ -74,7 +74,7 @@ struct HomeView: View {
                         Image(systemName: "checkmark.seal.fill").foregroundStyle(Fuel.red)
                     }
                 }
-                .listRowBackground(Fuel.card)
+                .listRowBackground(Fuel.cardGrad)
             }
 
             // ---- TUTTI GLI ALLENAMENTI ----
@@ -86,7 +86,7 @@ struct HomeView: View {
                         } label: {
                             Text(g.nome).font(.footnote).foregroundStyle(.white).lineLimit(2)
                         }
-                        .listRowBackground(Fuel.card)
+                        .listRowBackground(Fuel.cardGrad)
                     }
                 }
             }
@@ -101,7 +101,7 @@ struct HomeView: View {
                             } label: {
                                 Text(gd.nome).font(.footnote).foregroundStyle(.white).lineLimit(1)
                             }
-                            .listRowBackground(Fuel.card)
+                            .listRowBackground(Fuel.cardGrad)
                         }
                     }
                 }
