@@ -193,7 +193,9 @@ function renderAllenamento() {
     }
     h += `</div>`;
     h += `<div class="card tools"><h2>⏱ Cronometro</h2><div class="tool-btns"><button data-tool="chrono">▶ Avvia cronometro</button></div></div>`;
-    h += `<div class="card"><h2>📄 Invia i pesi al coach</h2><p class="meta" style="margin:4px 0 10px">Crea un PDF con i tuoi pesi aggiornati, pronto da inviare.</p><button class="lg-btn" data-export="1" style="margin:0">Esporta pesi (PDF)</button></div>`;
+    h += `<div class="card"><h2>📄 Invia al coach</h2><p class="meta" style="margin:4px 0 10px">Crea un PDF da inviare al coach.</p>` +
+      `<button class="lg-btn" data-report="1" style="margin:0 0 8px">📋 Report completo (allenamento + dieta + acqua/cardio/passi)</button>` +
+      `<button class="lg-btn" data-export="1" style="margin:0;background:#2a2a30">Solo pesi (PDF)</button></div>`;
     const c = DATA.allenamento.complementare;
     h += `<div class="card"><h2>${ESC(c.titolo)}</h2><div class="meta">${ESC(c.sottotitolo)}</div>`;
     for (const v of c.voci) h += `<div class="intg"><span class="n">${ESC(v.nome)}</span><span class="dose">${ESC(v.volume)} &middot; ${ESC(v.note)}</span></div>`;
@@ -219,6 +221,7 @@ function renderAllenamento() {
     view().querySelectorAll('.daypick button').forEach(b => b.onclick = () => { selGiorno = DATA.allenamento.giorni.find(x => x.id === b.dataset.g); window.scrollTo(0, 0); renderAllenamento(); });
     view().querySelectorAll('[data-tool]').forEach(b => b.onclick = () => Timer.startChrono());
     const expBtn = view().querySelector('[data-export]'); if (expBtn) expBtn.onclick = esportaPesi;
+    const repBtn = view().querySelector('[data-report]'); if (repBtn) repBtn.onclick = esportaReportCoach;
     return;
   }
 
@@ -387,6 +390,105 @@ tbody tr:nth-child(even){background:#fafafa;-webkit-print-color-adjust:exact;pri
 .ft{margin:16px 20px 26px;color:#999;font-size:11px;text-align:center}
 @media print{.hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
   const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fuel — Pesi ${ESC(USER.nome)}</title><style>${css}</style></head><body><div class="hd"><div class="logo">FUEL</div><div class="who"><b>${ESC(USER.nome)}</b><br>Pesi aggiornati · ${ESC(oggi)}</div></div>${body}<div class="ft">Generato da Fuel — da inviare al coach</div><script>setTimeout(function(){try{window.print()}catch(e){}},500)<\/script></body></html>`;
+  try {
+    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    const w = window.open(url, '_blank');
+    if (!w) location.href = url;
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch { alert('Export non riuscito su questo dispositivo.'); }
+}
+
+// ---- REPORT COMPLETO PER IL COACH (PDF) ----
+function macroLineHTML(titolo, voci) {
+  if (!voci || !voci.length) return '';
+  return `<div class="ml"><span class="mt">${ESC(titolo)}</span> ${voci.map(v => ESC(v)).join(' &middot; ')}</div>`;
+}
+function esportaReportCoach() {
+  const oggi = new Date().toLocaleDateString('it-IT');
+  const tdy = todayType();
+
+  // --- ALLENAMENTI (pesi settimana per settimana + record) ---
+  let allen = '';
+  for (const d of DATA.allenamento.giorni) {
+    let maxW = DATA.allenamento.settimaneCount || 4;
+    for (const ex of d.esercizi) maxW = Math.max(maxW, exWeeks(ex));
+    let head = `<th>Esercizio</th><th>Serie</th><th>Ultimo</th>`;
+    for (let w = 1; w <= maxW; w++) head += `<th>S${w}</th>`;
+    head += `<th>Record</th>`;
+    let rows = '';
+    for (const ex of d.esercizi) {
+      const pr = exPR(ex);
+      let r = `<tr><td class="ex">${ESC(ex.nome)}</td><td>${ESC(ex.serie || '')}</td><td>${ESC(displayVal(ex, 'ultimo'))}</td>`;
+      for (let w = 1; w <= maxW; w++) r += `<td>${ESC(displayVal(ex, 'w' + w))}</td>`;
+      r += `<td>${pr != null ? pr + ' kg' : ''}</td>`;
+      rows += r + `</tr>`;
+    }
+    allen += `<h2>${ESC(d.nome)}</h2><div class="sub">${ESC(d.focus || '')}</div><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  // --- ALIMENTAZIONE (giorno A e B) ---
+  let dieta = '';
+  for (const t of ['A', 'B']) {
+    const g = DATA.alimentazione.giorni[t];
+    if (!g) continue;
+    dieta += `<h2>Alimentazione &mdash; ${ESC(g.nome)}</h2><div class="sub">${ESC(g.sottotitolo || '')}</div><div class="meals">`;
+    for (const pasto of g.pasti) {
+      dieta += `<div class="meal"><div class="mn">${ESC(pasto.nome)}</div>`;
+      dieta += macroLineHTML('Proteine', pasto.proteine) + macroLineHTML('Carboidrati', pasto.carboidrati) + macroLineHTML('Grassi', pasto.grassi);
+      dieta += `</div>`;
+    }
+    dieta += `</div>`;
+  }
+  if (DATA.alimentazione.eaa) dieta += `<div class="sub">${ESC(DATA.alimentazione.eaa)}</div>`;
+
+  // --- CONTROLLO & ABITUDINI (acqua / cardio / passi, ultimi 14 giorni) ---
+  const N = 14;
+  let crows = '', sumA = 0, nA = 0, sumP = 0, nP = 0, nCardio = 0;
+  for (let i = N - 1; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000);
+    const iso = isoDay(d);
+    const aml = ctrlNum('acqua', iso), pas = ctrlNum('passi', iso);
+    const cAM = ctrlRaw('cardioAM', iso) === '1', cP = ctrlRaw('cardioPost', iso) === '1';
+    const cardio = [cAM ? 'Mattutino' : '', cP ? 'Post' : ''].filter(Boolean).join(' + ') || '\u2014';
+    if (aml > 0) { sumA += aml; nA++; }
+    if (pas > 0) { sumP += pas; nP++; }
+    if (cAM || cP) nCardio++;
+    const dlab = d.toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: '2-digit' });
+    crows += `<tr><td class="ex">${ESC(dlab)}</td><td>${aml ? (aml / 1000).toFixed(1) + ' L' : '\u2014'}</td><td>${ESC(cardio)}</td><td>${pas ? pas.toLocaleString('it-IT') : '\u2014'}</td></tr>`;
+  }
+  const avgA = nA ? (sumA / nA / 1000).toFixed(1) : '\u2014';
+  const avgP = nP ? Math.round(sumP / nP).toLocaleString('it-IT') : '\u2014';
+  let controllo = `<h2>Controllo &amp; abitudini &mdash; ultimi ${N} giorni</h2>`;
+  controllo += `<div class="sub">Media acqua: <b>${avgA} L/giorno</b> &middot; Media passi: <b>${avgP}/giorno</b> &middot; Giorni con cardio: <b>${nCardio}/${N}</b></div>`;
+  controllo += `<table><thead><tr><th>Giorno</th><th>Acqua</th><th>Cardio</th><th>Passi</th></tr></thead><tbody>${crows}</tbody></table>`;
+
+  const css = `*{box-sizing:border-box}body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;color:#141416;background:#fff}
+.hd{background:#0b0b0c;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.hd .logo{font-weight:800;font-style:italic;letter-spacing:1px;font-size:22px;color:#e11d38}
+.hd .who{font-size:13px;color:#ddd;text-align:right}
+.sec{margin-top:10px;page-break-inside:avoid}
+h2{margin:16px 20px 2px;font-size:16px;color:#b30d27;border-top:2px solid #f0f0f2;padding-top:10px}
+.sub{margin:0 20px 8px;color:#666;font-size:12px}
+table{width:calc(100% - 40px);margin:0 20px 12px;border-collapse:collapse;font-size:11.5px}
+th,td{border:1px solid #ddd;padding:5px 7px;text-align:center}
+th{background:#f3f3f5;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+td.ex{text-align:left;font-weight:600;white-space:nowrap}
+tbody tr:nth-child(even){background:#fafafa;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.meals{margin:0 20px}
+.meal{border:1px solid #eee;border-radius:8px;padding:8px 10px;margin-bottom:8px;page-break-inside:avoid}
+.meal .mn{font-weight:700;font-size:13px;margin-bottom:3px;color:#222}
+.ml{font-size:12px;margin:2px 0;color:#333}
+.ml .mt{display:inline-block;min-width:92px;font-weight:700;color:#b30d27}
+.ft{margin:16px 20px 26px;color:#999;font-size:11px;text-align:center}
+@media print{.hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2{page-break-after:avoid}}`;
+
+  const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fuel \u2014 Report ${ESC(USER.nome)}</title><style>${css}</style></head><body>` +
+    `<div class="hd"><div class="logo">FUEL</div><div class="who"><b>${ESC(USER.nome)}</b><br>Report completo per il coach &middot; ${ESC(oggi)}<br>Oggi: giorno <b>${ESC(tdy)}</b> (${tdy === 'A' ? 'carbo alti' : 'carbo bassi'})</div></div>` +
+    `<div class="sec">${allen}</div>` +
+    `<div class="sec">${dieta}</div>` +
+    `<div class="sec">${controllo}</div>` +
+    `<div class="ft">Generato da Fuel &middot; dati allenamento, alimentazione e abitudini (acqua/cardio/passi)</div>` +
+    `<script>setTimeout(function(){try{window.print()}catch(e){}},500)<\/script></body></html>`;
   try {
     const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
     const w = window.open(url, '_blank');
