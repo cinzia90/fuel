@@ -119,16 +119,22 @@ function dayGoals(iso) {
   const passi = ctrlNum('passi', iso) >= PASSI_GOAL;
   return { acqua, cardio, passi, tutti: acqua && cardio && passi, qualche: acqua || cardio || passi };
 }
-function controlloCard() {
+// Acqua: card a se (va nella sezione Alimentazione)
+function acquaCard() {
   const iso = isoDay(new Date());
   const ml = ctrlNum('acqua', iso), L = (ml / 1000).toFixed(1);
   const pct = Math.min(100, Math.round(ml / ACQUA_GOAL * 100));
+  return `<div class="card ctrl"><h2>💧 Acqua</h2>` +
+    `<div class="ctrl-row"><div class="ctrl-top"><span>Obiettivo giornaliero</span><b class="${ml >= ACQUA_GOAL ? 'ok' : ''}">${L} / 4 L${ml >= ACQUA_GOAL ? ' ✓' : ''}</b></div>` +
+    `<div class="bar"><span style="width:${pct}%"></span></div>` +
+    `<div class="ctrl-btns"><button data-w="250">+250</button><button data-w="500">+500 ml</button><button data-w="-250" class="minus">−250</button></div></div></div>`;
+}
+// Cardio + passi + aderenza settimanale (va nella sezione Allenamento)
+function attivitaCard() {
+  const iso = isoDay(new Date());
   const cAM = ctrlRaw('cardioAM', iso) === '1', cP = ctrlRaw('cardioPost', iso) === '1';
   const passi = ctrlNum('passi', iso), pOk = passi >= PASSI_GOAL;
   let h = `<div class="card ctrl"><h2>✅ Controllo di oggi</h2>`;
-  h += `<div class="ctrl-row"><div class="ctrl-top"><span>💧 Acqua</span><b class="${ml >= ACQUA_GOAL ? 'ok' : ''}">${L} / 4 L${ml >= ACQUA_GOAL ? ' ✓' : ''}</b></div>
-    <div class="bar"><span style="width:${pct}%"></span></div>
-    <div class="ctrl-btns"><button data-w="250">+250</button><button data-w="500">+500 ml</button><button data-w="-250" class="minus">−250</button></div></div>`;
   h += `<div class="ctrl-row"><div class="ctrl-top"><span>🏃 Cardio</span></div>
     <div class="ctrl-btns"><button data-c="cardioAM" class="chk ${cAM ? 'on' : ''}">${cAM ? '✓ ' : ''}Mattutino 30'</button>
     <button data-c="cardioPost" class="chk ${cP ? 'on' : ''}">${cP ? '✓ ' : ''}Post 20'</button></div></div>`;
@@ -175,7 +181,7 @@ function renderOggi() {
     } else {
       h += `<div class="card"><div class="meta">😴 Oggi riposo (nessun allenamento)</div></div>`;
     }
-    h += controlloCard();
+    h += attivitaCard();
   } else {
     // alimentazione del giorno (con selettore A / B / domani)
     const pills = [
@@ -186,6 +192,7 @@ function renderOggi() {
     h += `<div class="switcher daypills">` + pills.map(p =>
       `<button class="${(oggiSel || null) === p.id ? 'active' : ''}" data-sel="${p.id ?? ''}">${ESC(p.label)}</button>`).join('') + `</div>`;
     h += `<div class="card"><h2>${ESC(g.nome)}</h2><div class="meta">${ESC(g.sottotitolo)}</div></div>`;
+    h += acquaCard();
     for (const pasto of g.pasti) {
       h += `<div class="card meal"><h2>${ESC(pasto.nome)}</h2>`;
       h += macroBlock('Proteine', pasto.proteine) + macroBlock('Carboidrati', pasto.carboidrati) + macroBlock('Grassi', pasto.grassi);
@@ -197,8 +204,8 @@ function renderOggi() {
   view().innerHTML = h;
   view().querySelectorAll('[data-tool]').forEach(b => b.onclick = () => Timer.startChrono());
   view().querySelectorAll('[data-otab]').forEach(b => b.onclick = () => { oggiTab = b.dataset.otab; window.scrollTo(0, 0); renderOggi(); });
+  wireControllo();   // acqua (Alimentazione) + cardio/passi (Allenamento)
   if (oggiTab === 'allen') {
-    wireControllo();
     const tw = view().querySelector('.today-wk');
     if (tw) tw.onclick = () => { selGiorno = DATA.allenamento.giorni.find(x => x.id === tw.dataset.gid); window.scrollTo(0, 0); go('allenamento'); };
   } else {
@@ -824,6 +831,7 @@ let FUEL_T = s => s;   // helper per i messaggi JS (alert/confirm)
     'Alimentazione': 'Nutrition',
     '\u2705 Controllo di oggi': '\u2705 Today\u2019s check',
     '\uD83D\uDCA7 Acqua': '\uD83D\uDCA7 Water', '\uD83C\uDFC3 Cardio': '\uD83C\uDFC3 Cardio', '\uD83D\uDC5F Passi': '\uD83D\uDC5F Steps',
+    'Obiettivo giornaliero': 'Daily goal',
     'Mattutino 30\'': 'Morning 30\'', '\u2713 Mattutino 30\'': '\u2713 Morning 30\'',
     'Post 20\'': 'Post 20\'', '\u2713 Post 20\'': '\u2713 Post 20\'',
     'dal Watch': 'from Watch',
