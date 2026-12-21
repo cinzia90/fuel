@@ -11,7 +11,7 @@ struct ContentView: View {
                 Fuel.bg.ignoresSafeArea()
                 content
             }
-            .navigationTitle("Fuel")
+            .navigationTitle("\u{1F525} Fuel")
         }
         .tint(Fuel.red)
         .task { await reload() }

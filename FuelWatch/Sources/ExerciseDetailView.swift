@@ -10,10 +10,21 @@ struct ExerciseDetailView: View {
     @State private var showTimer = false
     @State private var editingField: String? = nil   // "ultimo" | "w1"...
 
+    // Ultima settimana con un valore (override o dato iniziale); controlla anche oltre S5.
+    private var lastPopulatedWeek: Int {
+        var last = 0
+        let maxCheck = max(store.settimaneCount, 30)
+        for i in 1...maxCheck {
+            let base = ex.settimane?[String(i)] ?? ""
+            if !weights.value(exId: ex.id, field: "w\(i)", base: base).isEmpty { last = i }
+        }
+        return last
+    }
+
+    // Mostra fino all'ultima popolata + 1 vuota (così aggiungi settimane riempiendole, anche oltre S5).
     private var weekFields: [String] {
-        var f: [String] = []
-        for w in 1...store.settimaneCount { f.append("w\(w)") }
-        return f
+        let n = max(lastPopulatedWeek + 1, 1)
+        return (1...n).map { "w\($0)" }
     }
 
     var body: some View {
@@ -94,7 +105,9 @@ struct ExerciseDetailView: View {
                 Text(label)
                     .font(.caption).bold()
                     .foregroundStyle(ref ? Fuel.red : Fuel.mute)
-                    .frame(width: 42, alignment: .leading)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .frame(width: 56, alignment: .leading)
                 Text(val.isEmpty ? "\u{2014}" : val)
                     .font(.footnote)
                     .foregroundStyle(val.isEmpty ? Fuel.mute : .white)

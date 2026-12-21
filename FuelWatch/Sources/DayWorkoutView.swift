@@ -48,7 +48,7 @@ struct DayWorkoutView: View {
     // Mostra l'ultimo peso valorizzato (override o dato iniziale) per anteprima nella lista.
     private func pesoCorrente(_ ex: Exercise) -> String {
         var fields = ["ultimo"]
-        for w in 1...store.settimaneCount { fields.append("w\(w)") }
+        for w in 1...max(store.settimaneCount, 30) { fields.append("w\(w)") }
         var last = ""
         for f in fields {
             let base = baseValue(ex, f)

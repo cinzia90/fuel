@@ -1,7 +1,8 @@
 import SwiftUI
 
-// Editor peso per Apple Watch: gira la CORONA per cambiare il numero,
-// oppure usa i pulsanti. Salva nel cloud (si vede su iPhone).
+// Editor peso per Apple Watch: TOCCA il campo e scrivi col tastierino (o detta),
+// oppure usa i pulsanti −2.5 / +2.5. Salva nel cloud (si vede su iPhone).
+// Niente corona qui: su watchOS la corona serve a scorrere la pagina.
 struct WeightEditorView: View {
     let titolo: String
     let sottotitolo: String
@@ -9,17 +10,14 @@ struct WeightEditorView: View {
     let onSave: (String) -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @State private var val: Double = 0
-    @State private var crown: Double = 0
+    @State private var text: String
 
     init(titolo: String, sottotitolo: String, current: String, onSave: @escaping (String) -> Void) {
         self.titolo = titolo
         self.sottotitolo = sottotitolo
         self.current = current
         self.onSave = onSave
-        let start = Self.firstNumber(current)
-        _val = State(initialValue: start)
-        _crown = State(initialValue: start)
+        _text = State(initialValue: current)
     }
 
     var body: some View {
@@ -29,21 +27,25 @@ struct WeightEditorView: View {
                     .lineLimit(2).multilineTextAlignment(.center)
                 Text(sottotitolo).font(.caption2).foregroundStyle(Fuel.mute)
 
-                Text(format(val))
-                    .font(.system(size: 44, weight: .bold, design: .rounded))
+                // Campo scrivibile: tocca per aprire il tastierino / dettatura.
+                TextField("peso", text: $text)
+                    .font(.system(size: 26, weight: .bold, design: .rounded))
+                    .multilineTextAlignment(.center)
                     .foregroundStyle(Fuel.red)
-                    .monospacedDigit()
-                Text("kg \u{00B7} gira la corona").font(.system(size: 9)).foregroundStyle(Fuel.mute)
+                    .padding(.vertical, 10)
+                    .frame(maxWidth: .infinity)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Fuel.card))
+                Text("tocca per scrivere il peso").font(.system(size: 9)).foregroundStyle(Fuel.mute)
 
                 HStack(spacing: 8) {
-                    Button { setVal(val - 2.5) } label: { Text("\u{2212}2.5").frame(maxWidth: .infinity) }
+                    Button { nudge(-2.5) } label: { Text("\u{2212}2.5").frame(maxWidth: .infinity) }
                         .tint(Fuel.redDark)
-                    Button { setVal(val + 2.5) } label: { Text("+2.5").frame(maxWidth: .infinity) }
+                    Button { nudge(2.5) } label: { Text("+2.5").frame(maxWidth: .infinity) }
                         .tint(Fuel.red)
                 }
 
                 Button {
-                    onSave(format(val))
+                    onSave(text.trimmingCharacters(in: .whitespaces))
                     dismiss()
                 } label: {
                     Label("Salva", systemImage: "checkmark").frame(maxWidth: .infinity)
@@ -59,20 +61,13 @@ struct WeightEditorView: View {
             }
             .padding(.horizontal, 4)
         }
-        .focusable(true)
-        .digitalCrownRotation($crown, from: 0, through: 500, by: 0.5,
-                              sensitivity: .medium, isContinuous: false,
-                              isHapticFeedbackEnabled: true)
-        .onChange(of: crown) { newVal in
-            val = (newVal * 2).rounded() / 2   // passo 0,5
-        }
         .navigationTitle("Peso")
     }
 
-    private func setVal(_ v: Double) {
-        let clamped = min(max(v, 0), 500)
-        val = clamped
-        crown = clamped
+    // Aggiusta il primo numero presente nel testo (comodo per cambi rapidi).
+    private func nudge(_ delta: Double) {
+        let n = max(0, Self.firstNumber(text) + delta)
+        text = Self.format(n)
     }
 
     // "142,5" / "142.5" / "140 150" -> primo numero come Double.
@@ -87,7 +82,7 @@ struct WeightEditorView: View {
     }
 
     // Intero senza decimali, mezzo con virgola (stile italiano): 140 / 142,5
-    private func format(_ v: Double) -> String {
+    private static func format(_ v: Double) -> String {
         if v == v.rounded() { return String(Int(v)) }
         return String(format: "%.1f", v).replacingOccurrences(of: ".", with: ",")
     }
