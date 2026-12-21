@@ -259,6 +259,14 @@ function exWeeks(ex) {
   const stored = parseInt(Store.raw(ex.id, 'weeks') || '0', 10) || 0;
   return Math.max(lastPopulatedWeek(ex) + 1, stored, 1);
 }
+function exById(id) { for (const d of DATA.allenamento.giorni) { const f = d.esercizi.find(e => e.id === id); if (f) return f; } return null; }
+// Ultimo peso inserito: settimana popolata piu recente, altrimenti "Ultimo".
+function lastWeightFor(ex) {
+  let last = displayVal(ex, 'ultimo') || '';
+  const n = exWeeks(ex);
+  for (let w = 1; w <= n; w++) { const v = displayVal(ex, 'w' + w); if (v) last = v; }
+  return last;
+}
 function exerciseCard(ex) {
   const count = exWeeks(ex);
   const img = ex.immagine ? `<img src="${ESC(ex.immagine)}" alt="" />` : `<span class="ph">${DUMBBELL}</span>`;
@@ -288,6 +296,15 @@ function exerciseCard(ex) {
   return h;
 }
 function wireExercise(root) {
+  // Auto-popolamento: toccando una settimana VUOTA la riempie con l'ultimo peso inserito (poi la ritocchi).
+  root.querySelectorAll('.ex input.winput[data-f^="w"]').forEach(inp => {
+    inp.addEventListener('focus', () => {
+      if (inp.value) return;
+      const ex = exById(inp.closest('.ex').dataset.ex);
+      const seed = ex ? lastWeightFor(ex) : '';
+      if (seed) { inp.value = seed; try { inp.select(); } catch {} }
+    });
+  });
   root.querySelectorAll('.ex input[data-f]').forEach(inp => {
     inp.addEventListener('change', () => {
       const exEl = inp.closest('.ex');
